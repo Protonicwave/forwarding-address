@@ -1,6 +1,4 @@
 using System.Net;
-using AngleSharp.Dom;
-using AngleSharp.Html.Parser;
 using Aldermouth.Web.Data;
 
 namespace Aldermouth.Web.Tests;
@@ -8,16 +6,10 @@ namespace Aldermouth.Web.Tests;
 [Collection(SiteCollection.Name)]
 public class CoursePageTests(AldermouthSite site)
 {
-    private async Task<IDocument> Open(string address) =>
-        new HtmlParser().ParseDocument(await site.CreateClient().GetStringAsync(address));
-
-    private static string[] Texts(IParentNode parent, string selector) =>
-        [.. parent.QuerySelectorAll(selector).Select(element => element.TextContent.Replace('\u00a0', ' ').Trim())];
-
     [Fact]
     public async Task Head_describes_the_course()
     {
-        var page = await Open("/courses/computer-science");
+        var page = await site.CreateClient().Open("/courses/computer-science");
 
         Assert.Equal("Computer Science BSc (Hons), University of Aldermouth", page.Title);
         Assert.Equal(
@@ -28,42 +20,42 @@ public class CoursePageTests(AldermouthSite site)
     [Fact]
     public async Task Summary_gives_one_clear_offer()
     {
-        var page = await Open("/courses/computer-science");
+        var page = await site.CreateClient().Open("/courses/computer-science");
 
-        Assert.Equal(["Computer Science"], Texts(page, "h1"));
+        Assert.Equal(["Computer Science"], page.Texts("h1"));
         Assert.Equal(
             ["AAB, with an A in Maths", "3 years, full time", "September 2027", "G40A", "Computing building"],
-            Texts(page, ".facts dd"));
+            page.Texts(".facts dd"));
     }
 
     [Fact]
     public async Task Every_offer_shows_when_scripts_are_off()
     {
-        var page = await Open("/courses/computer-science");
+        var page = await site.CreateClient().Open("/courses/computer-science");
 
-        Assert.Equal(["A levels", "BTEC", "International Baccalaureate", "Scottish Highers"], Texts(page, ".offer:not([hidden]) h3"));
+        Assert.Equal(["A levels", "BTEC", "International Baccalaureate", "Scottish Highers"], page.Texts(".offer:not([hidden]) h3"));
         Assert.True(page.QuerySelector(".pick")!.HasAttribute("hidden"));
     }
 
     [Fact]
     public async Task Modules_are_grouped_by_year()
     {
-        var page = await Open("/courses/computer-science");
+        var page = await site.CreateClient().Open("/courses/computer-science");
 
         Assert.Equal(
             ["Year 1: the foundations", "Year 2: working with others", "Year 3: your own question"],
-            Texts(page, ".modules caption"));
+            page.Texts(".modules caption"));
         var firstYear = page.QuerySelector(".modules")!;
         Assert.Equal(
             ["Programming", "Algorithms and data structures", "Computer systems", "Discrete maths"],
-            Texts(firstYear, "tbody th"));
-        Assert.Equal(["70%", "30%"], Texts(firstYear, "tbody tr:first-child td"));
+            firstYear.Texts("tbody th"));
+        Assert.Equal(["70%", "30%"], firstYear.Texts("tbody tr:first-child td"));
     }
 
     [Fact]
     public async Task Nearby_courses_link_to_tidy_addresses()
     {
-        var page = await Open("/courses/computer-science");
+        var page = await site.CreateClient().Open("/courses/computer-science");
 
         Assert.Equal(
             ["/courses/computer-science-with-a-year-in-industry", "/courses/data-science", "/courses/mathematics-and-computer-science"],
@@ -92,10 +84,10 @@ public class CoursePageTests(AldermouthSite site)
             await catalogue.SaveChangesAsync();
         });
 
-        var page = await Open("/courses/law");
+        var page = await site.CreateClient().Open("/courses/law");
 
-        Assert.Equal(["Law"], Texts(page, "h1"));
-        Assert.Equal(["AAB"], Texts(page, ".offer strong"));
+        Assert.Equal(["Law"], page.Texts("h1"));
+        Assert.Equal(["AAB"], page.Texts(".offer strong"));
     }
 
     [Fact]

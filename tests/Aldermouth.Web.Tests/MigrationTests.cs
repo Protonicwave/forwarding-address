@@ -10,7 +10,7 @@ public class MigrationTests
     public async Task Migrations_store_the_content_and_can_be_undone()
     {
         var options = new DbContextOptionsBuilder<CatalogueContext>()
-            .UseSqlServer(AldermouthSite.TestDatabase("AldermouthMigrationTests"))
+            .UseSqlServer(AldermouthSite.ConnectionTo("AldermouthMigrationTests"))
             .Options;
         await using var catalogue = new CatalogueContext(options);
         await catalogue.Database.EnsureDeletedAsync();
