@@ -16,7 +16,8 @@ public class CourseModel(CatalogueContext catalogue, OldSiteForwarder oldSite) :
             .Include(c => c.Offers.OrderBy(offer => offer.Id))
             .Include(c => c.StudyYears.OrderBy(year => year.Number))
             .ThenInclude(year => year.Modules.OrderBy(module => module.Id))
-            .Include(c => c.NearbyCourses.OrderBy(nearby => nearby.Id))
+            .Include(c => c.NearbyCourses.OrderBy(link => link.Id))
+            .ThenInclude(link => link.Nearby)
             .AsSplitQuery()
             .SingleOrDefaultAsync(c => c.Slug == slug);
 

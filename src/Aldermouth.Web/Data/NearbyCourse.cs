@@ -1,11 +1,10 @@
 namespace Aldermouth.Web.Data;
 
-/// <summary>A link to a similar course, which may not have its own page yet.</summary>
+/// <summary>Says that one course is similar to another.</summary>
 public class NearbyCourse
 {
     public int Id { get; set; }
     public required int CourseId { get; set; }
-    public required string Slug { get; set; }
-    public required string Name { get; set; }
-    public required int LengthInYears { get; set; }
+    public required int NearbyId { get; set; }
+    public Course? Nearby { get; }
 }

@@ -1,5 +1,6 @@
 using System.Net;
 using System.Text.Json;
+using Aldermouth.Web.Data;
 using Baseline;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -36,6 +37,18 @@ public class ForwardingTests(AldermouthSite site) : IClassFixture<OldSite>
 
         Assert.Equal(HttpStatusCode.MovedPermanently, response.StatusCode);
         Assert.Equal("/courses/computer-science", response.Headers.Location!.ToString());
+    }
+
+    [Fact]
+    public async Task Every_number_address_forwards_to_its_course()
+    {
+        foreach (var course in OldCatalogueContent.Courses)
+        {
+            var response = await WithoutFollowing().GetAsync($"/course.php?id={course.Id}");
+
+            Assert.Equal(HttpStatusCode.MovedPermanently, response.StatusCode);
+            Assert.Equal($"/courses/{course.Slug}", response.Headers.Location!.ToString());
+        }
     }
 
     [Theory]

@@ -10,6 +10,9 @@ public class Course
     /// <summary>The end of the course's address, such as "computer-science".</summary>
     public required string Slug { get; set; }
 
+    /// <summary>Decides which building the map marks, such as "computing".</summary>
+    public required string Subject { get; set; }
+
     public required string Name { get; set; }
     public required string Award { get; set; }
     public required string Summary { get; set; }

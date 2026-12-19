@@ -5,23 +5,18 @@ namespace Aldermouth.Web;
 
 public static class OldCourseLinks
 {
-    /// <summary>Forwards /course.php?id=214 for good once that course has moved. Until then the old site answers.</summary>
+    /// <summary>Forwards /course.php?id=214 to its tidy address for good. The old site answers for a number it never had.</summary>
     public static async Task AnswerAsync(HttpContext context, CatalogueContext catalogue, OldSiteForwarder oldSite, string? id)
     {
-        var slug = int.TryParse(id, out var number)
-            ? await catalogue.OldCourses
-                .Where(old => old.Id == number && catalogue.Courses.Any(course => course.Slug == old.Slug))
-                .Select(old => old.Slug)
-                .SingleOrDefaultAsync()
-            : null;
+        var course = int.TryParse(id, out var number) ? await catalogue.OldCourses.FindAsync(number) : null;
 
-        if (slug is null)
+        if (course is null)
         {
             await oldSite.AnswerAsync(context);
         }
         else
         {
-            context.Response.Redirect($"/courses/{slug}", permanent: true);
+            context.Response.Redirect($"/courses/{course.Slug}", permanent: true);
         }
     }
 }

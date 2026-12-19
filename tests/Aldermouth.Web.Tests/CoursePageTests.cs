@@ -69,6 +69,7 @@ public class CoursePageTests(AldermouthSite site)
         {
             var folklore = new Course
             {
+                Subject = "history",
                 Slug = "folklore",
                 Name = "Folklore",
                 Award = "BA (Hons)",
@@ -88,6 +89,32 @@ public class CoursePageTests(AldermouthSite site)
 
         Assert.Equal(["Folklore"], page.Texts("h1"));
         Assert.Equal(["AAB"], page.Texts(".offer strong"));
+    }
+
+    [Fact]
+    public async Task Every_course_has_a_full_page()
+    {
+        foreach (var course in CatalogueContent.Courses)
+        {
+            var page = await site.CreateClient().Open($"/courses/{course.Slug}");
+
+            Assert.Equal([course.Name], page.Texts("h1"));
+            Assert.Equal(4, page.QuerySelectorAll(".offer").Length);
+            Assert.Equal(course.LengthInYears, page.QuerySelectorAll(".modules").Length);
+            Assert.Equal(3, page.QuerySelectorAll(".near a").Length);
+            Assert.Single(page.QuerySelectorAll(".map .here"));
+        }
+    }
+
+    [Fact]
+    public async Task Closed_course_says_so_and_offers_others()
+    {
+        var page = await site.CreateClient().Open("/courses/ceramics");
+
+        Assert.Equal("Ceramics BA (Hons), closed to new students, University of Aldermouth", page.Title);
+        Assert.Equal(["/courses/fine-art", "/courses/product-design"], page.QuerySelectorAll(".near a").Select(link => link.GetAttribute("href")));
+        Assert.Equal(["Offer BBC", "Offer BBC"], page.Texts(".near .grades"));
+        Assert.Empty(page.QuerySelectorAll(".map .here"));
     }
 
     [Fact]

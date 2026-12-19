@@ -3,8 +3,7 @@ using Microsoft.EntityFrameworkCore;
 namespace Aldermouth.Web.Data;
 
 /// <summary>
-/// A course as the old PHP site stores it. This table belongs to the old site, and goes when that does.
-/// A course has a row in Courses as well once it has moved to the new site.
+/// A course as the old PHP site stores it. The new site uses it only to forward the numbered addresses.
 /// </summary>
 [Index(nameof(Slug), IsUnique = true)]
 public class OldCourse
