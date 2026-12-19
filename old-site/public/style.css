@@ -1,0 +1,21 @@
+* { box-sizing: border-box }
+body { margin: 0; background: #fff; color: #444; font: 11px/1.45 Verdana, Geneva, sans-serif }
+table { border-collapse: collapse; font-size: 11px }
+td { vertical-align: top; padding: 0 }
+p { margin: 0 0 8px }
+form { margin: 0 }
+.frame { width: 900px; border: 1px solid #999; margin-bottom: 8px }
+.top { background: #336699; color: #fff; padding: 12px 10px; font: bold 22px "Times New Roman", serif }
+.top small { font: 10px Verdana, sans-serif; display: block; color: #cde }
+.tabs td { background: #cc9933; border-right: 1px solid #fff; padding: 4px 9px; font-weight: bold }
+.tabs a { color: #fff; text-decoration: none }
+.side { width: 150px; background: #e6e6d8; padding: 8px; border-right: 1px solid #999 }
+.side a, .news a { display: block; color: #336699; margin: 0 0 6px }
+.side b, .news b { display: block; background: #336699; color: #fff; padding: 2px 4px; margin: 0 0 6px }
+.body { padding: 10px 14px }
+.body a { color: #336699 }
+.h { font-size: 15px; font-weight: bold; color: #336699 }
+.news { width: 160px; padding: 10px 10px 10px 0 }
+.grid td { border: 1px solid #aaa; padding: 3px 6px }
+.grey { color: #999 }
+.flash { background: #f00; color: #ff0; font-weight: bold; padding: 0 3px }

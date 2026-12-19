@@ -16,5 +16,17 @@ services:
       timeout: 5s
       retries: 30
 
+  old-site:
+    build: old-site
+    environment:
+      DB_DSN: "sqlsrv:Server=database;Database=Aldermouth;TrustServerCertificate=yes"
+      DB_USER: sa
+      DB_PASSWORD: Aldermouth-local-1
+    ports:
+      - "127.0.0.1:5272:80"
+    depends_on:
+      database:
+        condition: service_healthy
+
 volumes:
   database:

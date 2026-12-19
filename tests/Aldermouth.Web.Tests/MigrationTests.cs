@@ -24,6 +24,8 @@ public class MigrationTests
             Assert.Equivalent(CatalogueContent.StudyYears, await catalogue.StudyYears.AsNoTracking().ToArrayAsync(), strict: true);
             Assert.Equivalent(CatalogueContent.Modules, await catalogue.Modules.AsNoTracking().ToArrayAsync(), strict: true);
             Assert.Equivalent(CatalogueContent.NearbyCourses, await catalogue.NearbyCourses.AsNoTracking().ToArrayAsync(), strict: true);
+            Assert.Equivalent(OldCatalogueContent.Departments, await catalogue.OldDepartments.AsNoTracking().ToArrayAsync(), strict: true);
+            Assert.Equivalent(OldCatalogueContent.Courses, await catalogue.OldCourses.AsNoTracking().ToArrayAsync(), strict: true);
 
             await catalogue.Database.MigrateAsync("0");
             await Assert.ThrowsAsync<SqlException>(() => catalogue.Courses.CountAsync());
