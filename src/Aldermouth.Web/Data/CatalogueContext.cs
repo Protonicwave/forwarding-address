@@ -22,6 +22,10 @@ public class CatalogueContext(DbContextOptions<CatalogueContext> options) : DbCo
         model.Entity<Offer>().HasData(CatalogueContent.Offers);
         model.Entity<StudyYear>().HasData(CatalogueContent.StudyYears);
         model.Entity<Module>().HasData(CatalogueContent.Modules);
+
+        // Two links to the same table. SQL Server allows only one of them to delete rows automatically.
+        model.Entity<Course>().HasMany(course => course.NearbyCourses).WithOne().HasForeignKey(link => link.CourseId);
+        model.Entity<NearbyCourse>().HasOne(link => link.Nearby).WithMany().HasForeignKey(link => link.NearbyId).OnDelete(DeleteBehavior.Restrict);
         model.Entity<NearbyCourse>().HasData(CatalogueContent.NearbyCourses);
 
         model.Entity<OldDepartment>().HasData(OldCatalogueContent.Departments);

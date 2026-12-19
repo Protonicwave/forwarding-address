@@ -63,6 +63,11 @@ namespace Aldermouth.Web.Data.Migrations
                         .HasMaxLength(300)
                         .HasColumnType("nvarchar(300)");
 
+                    b.Property<string>("Subject")
+                        .IsRequired()
+                        .HasMaxLength(300)
+                        .HasColumnType("nvarchar(300)");
+
                     b.Property<string>("Summary")
                         .IsRequired()
                         .HasMaxLength(300)
@@ -91,8 +96,527 @@ namespace Aldermouth.Web.Data.Migrations
                             Name = "Computer Science",
                             Slug = "computer-science",
                             Starts = "September 2027",
+                            Subject = "computing",
                             Summary = "Learn to build software that other people can rely on, and to explain why it works.",
                             UcasCode = "G40A"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Award = "BSc (Hons)",
+                            Building = "Station Road, Old town",
+                            EntryNote = "You do not need to have studied Accounting before.",
+                            LengthInYears = 3,
+                            Name = "Accounting and Finance",
+                            Slug = "accounting-and-finance",
+                            Starts = "September 2027",
+                            Subject = "business",
+                            Summary = "Learn what a set of accounts shows, what it can hide, and how to tell the difference.",
+                            UcasCode = "N420"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Award = "BSc (Hons)",
+                            Building = "Quayside campus",
+                            EntryNote = "We will ask you to come for an interview.",
+                            LengthInYears = 3,
+                            Name = "Adult Nursing",
+                            Slug = "adult-nursing",
+                            Starts = "September 2027",
+                            Subject = "nursing",
+                            Summary = "Learn to look after adults safely, spending half of the course on placement.",
+                            UcasCode = "B740"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Award = "BSc (Hons)",
+                            Building = "Computing building",
+                            EntryNote = "You do not need to have studied Computer Science before.",
+                            LengthInYears = 3,
+                            Name = "Artificial Intelligence",
+                            Slug = "artificial-intelligence",
+                            Starts = "September 2027",
+                            Subject = "computing",
+                            Summary = "Learn how machines find patterns, make decisions and get things wrong.",
+                            UcasCode = "G700"
+                        },
+                        new
+                        {
+                            Id = 5,
+                            Award = "BSc (Hons)",
+                            Building = "Quayside campus",
+                            EntryNote = "Biology helps, but you can catch up in the first term.",
+                            LengthInYears = 3,
+                            Name = "Biochemistry",
+                            Slug = "biochemistry",
+                            Starts = "September 2027",
+                            Subject = "biology",
+                            Summary = "Study the chemical reactions that keep living things alive, and what happens when they fail.",
+                            UcasCode = "C700"
+                        },
+                        new
+                        {
+                            Id = 6,
+                            Award = "BSc (Hons)",
+                            Building = "Quayside campus",
+                            EntryNote = "Any two other subjects are fine alongside Biology.",
+                            LengthInYears = 3,
+                            Name = "Biology",
+                            Slug = "biology",
+                            Starts = "September 2027",
+                            Subject = "biology",
+                            Summary = "Study life from single cells to whole estuaries, in the laboratory and on the mud flats.",
+                            UcasCode = "C100"
+                        },
+                        new
+                        {
+                            Id = 7,
+                            Award = "BSc (Hons)",
+                            Building = "Station Road, Old town",
+                            EntryNote = "You do not need to have studied Business before.",
+                            LengthInYears = 3,
+                            Name = "Business Management",
+                            Slug = "business-management",
+                            Starts = "September 2027",
+                            Subject = "business",
+                            Summary = "Find out how organisations work by studying real ones, including firms in the town.",
+                            UcasCode = "N200"
+                        },
+                        new
+                        {
+                            Id = 8,
+                            Award = "BEng (Hons)",
+                            Building = "Quayside campus",
+                            EntryNote = "Physics helps, but we do not ask for it.",
+                            LengthInYears = 3,
+                            Name = "Civil Engineering",
+                            Slug = "civil-engineering",
+                            Starts = "September 2027",
+                            Subject = "engineering",
+                            Summary = "Learn to design the bridges, roads and buildings that people use without thinking about them.",
+                            UcasCode = "H200"
+                        },
+                        new
+                        {
+                            Id = 9,
+                            Award = "BEng (Hons)",
+                            Building = "Quayside campus",
+                            EntryNote = "Geography or Physics helps, but we do not ask for either.",
+                            LengthInYears = 3,
+                            Name = "Coastal and Flood Engineering",
+                            Slug = "coastal-and-flood-engineering",
+                            Starts = "September 2027",
+                            Subject = "engineering",
+                            Summary = "Learn to protect people from rivers and the sea, beside an estuary that floods.",
+                            UcasCode = "H250"
+                        },
+                        new
+                        {
+                            Id = 10,
+                            Award = "BSc (Hons)",
+                            Building = "Computing building",
+                            EntryNote = "You do not need to have studied Computer Science before.",
+                            LengthInYears = 4,
+                            Name = "Computer Science with a Year in Industry",
+                            Slug = "computer-science-with-a-year-in-industry",
+                            Starts = "September 2027",
+                            Subject = "computing",
+                            Summary = "Study Computer Science, then spend a paid year doing it before you finish your degree.",
+                            UcasCode = "G40B"
+                        },
+                        new
+                        {
+                            Id = 11,
+                            Award = "BSc (Hons)",
+                            Building = "Computing building",
+                            EntryNote = "You do not need to have studied Computer Science before.",
+                            LengthInYears = 3,
+                            Name = "Cyber Security",
+                            Slug = "cyber-security",
+                            Starts = "September 2027",
+                            Subject = "computing",
+                            Summary = "Learn how computer systems are attacked, and how to defend them within the law.",
+                            UcasCode = "G550"
+                        },
+                        new
+                        {
+                            Id = 12,
+                            Award = "BSc (Hons)",
+                            Building = "Computing building",
+                            EntryNote = "You do not need to have studied Statistics or Computer Science before.",
+                            LengthInYears = 3,
+                            Name = "Data Science",
+                            Slug = "data-science",
+                            Starts = "September 2027",
+                            Subject = "computing",
+                            Summary = "Learn to collect data, question it and explain what it does and does not show.",
+                            UcasCode = "G300"
+                        },
+                        new
+                        {
+                            Id = 13,
+                            Award = "BSc (Hons)",
+                            Building = "Station Road, Old town",
+                            EntryNote = "You do not need to have studied Economics before.",
+                            LengthInYears = 3,
+                            Name = "Economics",
+                            Slug = "economics",
+                            Starts = "September 2027",
+                            Subject = "business",
+                            Summary = "Learn why prices, wages and jobs change, and how to test what people claim about them.",
+                            UcasCode = "L100"
+                        },
+                        new
+                        {
+                            Id = 14,
+                            Award = "MEng (Hons)",
+                            Building = "Quayside campus",
+                            EntryNote = "Physics or Electronics helps, but we do not ask for either.",
+                            LengthInYears = 4,
+                            Name = "Electrical and Electronic Engineering",
+                            Slug = "electrical-and-electronic-engineering",
+                            Starts = "September 2027",
+                            Subject = "engineering",
+                            Summary = "Design the circuits and power systems that other engineers depend on, over four years.",
+                            UcasCode = "H600"
+                        },
+                        new
+                        {
+                            Id = 15,
+                            Award = "BA (Hons)",
+                            Building = "Bridge Street, Old town",
+                            EntryNote = "English Language and Literature counts as English Literature.",
+                            LengthInYears = 3,
+                            Name = "English Literature",
+                            Slug = "english-literature",
+                            Starts = "September 2027",
+                            Subject = "english",
+                            Summary = "Read widely from the Renaissance to last year, and learn to argue about what you read.",
+                            UcasCode = "Q320"
+                        },
+                        new
+                        {
+                            Id = 16,
+                            Award = "BA (Hons)",
+                            Building = "Bridge Street, Old town",
+                            EntryNote = "You can start a language from scratch. We teach French, Spanish and German.",
+                            LengthInYears = 4,
+                            Name = "English Literature and Creative Writing with Modern Languages and a Year Abroad",
+                            Slug = "english-literature-and-creative-writing-with-modern-languages-and-a-year-abroad",
+                            Starts = "September 2027",
+                            Subject = "english",
+                            Summary = "Read, write and learn a language, then spend a year living in it.",
+                            UcasCode = "QW38"
+                        },
+                        new
+                        {
+                            Id = 17,
+                            Award = "BSc (Hons)",
+                            Building = "Tidal Laboratory, Ferry Bank",
+                            EntryNote = "One science subject helps, but we do not ask for it.",
+                            LengthInYears = 3,
+                            Name = "Environmental Science",
+                            Slug = "environmental-science",
+                            Starts = "September 2027",
+                            Subject = "geography",
+                            Summary = "Measure what is happening to air, land and water, and work out what can be done about it.",
+                            UcasCode = "F750"
+                        },
+                        new
+                        {
+                            Id = 18,
+                            Award = "BA (Hons)",
+                            Building = "Boat Sheds, Ferry Bank",
+                            EntryNote = "We will ask to see ten pieces of your work.",
+                            LengthInYears = 3,
+                            Name = "Fine Art",
+                            Slug = "fine-art",
+                            Starts = "September 2027",
+                            Subject = "art",
+                            Summary = "Make your own work in the Boat Sheds, with a studio space from the first week.",
+                            UcasCode = "W100"
+                        },
+                        new
+                        {
+                            Id = 19,
+                            Award = "BA (Hons)",
+                            Building = "Bridge Street, Old town",
+                            EntryNote = "You need one of the two languages. You can start the other from scratch.",
+                            LengthInYears = 4,
+                            Name = "French and Spanish",
+                            Slug = "french-and-spanish",
+                            Starts = "September 2027",
+                            Subject = "english",
+                            Summary = "Study both languages to the same level, with a year living where they are spoken.",
+                            UcasCode = "RR14"
+                        },
+                        new
+                        {
+                            Id = 20,
+                            Award = "BA (Hons)",
+                            Building = "Tidal Laboratory, Ferry Bank",
+                            EntryNote = "Any two other subjects are fine alongside Geography.",
+                            LengthInYears = 3,
+                            Name = "Geography",
+                            Slug = "geography",
+                            Starts = "September 2027",
+                            Subject = "geography",
+                            Summary = "Study how land, water and people shape each other, starting with the estuary outside.",
+                            UcasCode = "L700"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            Award = "BA (Hons)",
+                            Building = "Boat Sheds, Ferry Bank",
+                            EntryNote = "We will ask to see ten pieces of your work.",
+                            LengthInYears = 3,
+                            Name = "Graphic Design",
+                            Slug = "graphic-design",
+                            Starts = "September 2027",
+                            Subject = "art",
+                            Summary = "Learn to make words and pictures clear, on paper, on screens and on signs.",
+                            UcasCode = "W210"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            Award = "BA (Hons)",
+                            Building = "Market Hall, Old town",
+                            EntryNote = "Any two other subjects are fine alongside History.",
+                            LengthInYears = 3,
+                            Name = "History",
+                            Slug = "history",
+                            Starts = "September 2027",
+                            Subject = "history",
+                            Summary = "Work with original records from the first term, including those kept in the Market Hall.",
+                            UcasCode = "V100"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            Award = "BA (Hons)",
+                            Building = "Market Hall, Old town",
+                            EntryNote = "You do not need to have studied Politics before.",
+                            LengthInYears = 3,
+                            Name = "History and Politics",
+                            Slug = "history-and-politics",
+                            Starts = "September 2027",
+                            Subject = "history",
+                            Summary = "Study how power was won in the past and how it is used now.",
+                            UcasCode = "VL12"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            Award = "LLB (Hons)",
+                            Building = "Old Courthouse, Old town",
+                            EntryNote = "You do not need to have studied Law before.",
+                            LengthInYears = 3,
+                            Name = "Law",
+                            Slug = "law",
+                            Starts = "September 2027",
+                            Subject = "law",
+                            Summary = "Learn how rules are made, argued over and applied, with mock trials in the old courthouse.",
+                            UcasCode = "M100"
+                        },
+                        new
+                        {
+                            Id = 25,
+                            Award = "LLB (Hons)",
+                            Building = "Old Courthouse, Old town",
+                            EntryNote = "You do not need to have studied Law before.",
+                            LengthInYears = 4,
+                            Name = "Law with French",
+                            Slug = "law-with-french",
+                            Starts = "September 2027",
+                            Subject = "law",
+                            Summary = "Study English law and French law, with a year at a French-speaking university.",
+                            UcasCode = "M1R1"
+                        },
+                        new
+                        {
+                            Id = 26,
+                            Award = "BSc (Hons)",
+                            Building = "Quayside campus",
+                            EntryNote = "You do not need to be able to dive.",
+                            LengthInYears = 3,
+                            Name = "Marine Biology",
+                            Slug = "marine-biology",
+                            Starts = "September 2027",
+                            Subject = "biology",
+                            Summary = "Study life in the estuary and the open sea, with fieldwork timed around the tide.",
+                            UcasCode = "C160"
+                        },
+                        new
+                        {
+                            Id = 27,
+                            Award = "BSc (Hons)",
+                            Building = "Quayside campus",
+                            EntryNote = "Further Maths helps, but we do not ask for it.",
+                            LengthInYears = 3,
+                            Name = "Mathematics",
+                            Slug = "mathematics",
+                            Starts = "September 2027",
+                            Subject = "maths",
+                            Summary = "Move from solving problems to proving why the answers are true.",
+                            UcasCode = "G100"
+                        },
+                        new
+                        {
+                            Id = 28,
+                            Award = "BSc (Hons)",
+                            Building = "Quayside campus",
+                            EntryNote = "You do not need to have studied Computer Science before.",
+                            LengthInYears = 3,
+                            Name = "Mathematics and Computer Science",
+                            Slug = "mathematics-and-computer-science",
+                            Starts = "September 2027",
+                            Subject = "maths",
+                            Summary = "Study the maths that makes computing possible, and the computing that helps with the maths.",
+                            UcasCode = "GG14"
+                        },
+                        new
+                        {
+                            Id = 29,
+                            Award = "BEng (Hons)",
+                            Building = "Quayside campus",
+                            EntryNote = "Physics helps, but we do not ask for it.",
+                            LengthInYears = 3,
+                            Name = "Mechanical Engineering",
+                            Slug = "mechanical-engineering",
+                            Starts = "September 2027",
+                            Subject = "engineering",
+                            Summary = "Learn to design machines that work, can be made and can be mended.",
+                            UcasCode = "H300"
+                        },
+                        new
+                        {
+                            Id = 30,
+                            Award = "BSc (Hons)",
+                            Building = "Quayside campus",
+                            EntryNote = "We will ask you to come for an interview.",
+                            LengthInYears = 3,
+                            Name = "Mental Health Nursing",
+                            Slug = "mental-health-nursing",
+                            Starts = "September 2027",
+                            Subject = "nursing",
+                            Summary = "Learn to support people with their mental health, spending half of the course on placement.",
+                            UcasCode = "B760"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            Award = "BSc (Hons)",
+                            Building = "Tidal Laboratory, Ferry Bank",
+                            EntryNote = "You do not need any experience with boats.",
+                            LengthInYears = 3,
+                            Name = "Ocean Science",
+                            Slug = "ocean-science",
+                            Starts = "September 2027",
+                            Subject = "geography",
+                            Summary = "Study how the sea moves and changes, from the Tidal Laboratory beside the mud flats.",
+                            UcasCode = "F700"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            Award = "BSc (Hons)",
+                            Building = "Quayside campus",
+                            EntryNote = "Any third subject is fine alongside Maths and Physics.",
+                            LengthInYears = 3,
+                            Name = "Physics",
+                            Slug = "physics",
+                            Starts = "September 2027",
+                            Subject = "maths",
+                            Summary = "Learn to explain the world with a few rules, then test them in the laboratory.",
+                            UcasCode = "F300"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            Award = "MPhys (Hons)",
+                            Building = "Quayside campus",
+                            EntryNote = "Any third subject is fine alongside Maths and Physics.",
+                            LengthInYears = 4,
+                            Name = "Physics with Astronomy",
+                            Slug = "physics-with-astronomy",
+                            Starts = "September 2027",
+                            Subject = "maths",
+                            Summary = "Study physics for four years and use it to understand stars, planets and galaxies.",
+                            UcasCode = "F3F5"
+                        },
+                        new
+                        {
+                            Id = 34,
+                            Award = "BSc (Hons)",
+                            Building = "Quayside campus",
+                            EntryNote = "We count Physical Education as a second subject, but not in place of Biology.",
+                            LengthInYears = 3,
+                            Name = "Physiotherapy",
+                            Slug = "physiotherapy",
+                            Starts = "September 2027",
+                            Subject = "nursing",
+                            Summary = "Learn to help people move again after injury, illness or a stroke.",
+                            UcasCode = "B160"
+                        },
+                        new
+                        {
+                            Id = 35,
+                            Award = "BA (Hons)",
+                            Building = "Market Hall, Old town",
+                            EntryNote = "You do not need to have studied Politics before.",
+                            LengthInYears = 3,
+                            Name = "Politics and International Relations",
+                            Slug = "politics-and-international-relations",
+                            Starts = "September 2027",
+                            Subject = "history",
+                            Summary = "Learn how decisions are made, in town halls as well as between countries.",
+                            UcasCode = "L290"
+                        },
+                        new
+                        {
+                            Id = 36,
+                            Award = "BA (Hons)",
+                            Building = "Boat Sheds, Ferry Bank",
+                            EntryNote = "We will ask to see ten pieces of your work.",
+                            LengthInYears = 3,
+                            Name = "Product Design",
+                            Slug = "product-design",
+                            Starts = "September 2027",
+                            Subject = "art",
+                            Summary = "Design useful things, then make them yourself in the Boat Sheds workshops.",
+                            UcasCode = "W240"
+                        },
+                        new
+                        {
+                            Id = 37,
+                            Award = "BSc (Hons)",
+                            Building = "Quayside campus",
+                            EntryNote = "You do not need to have studied Psychology before.",
+                            LengthInYears = 3,
+                            Name = "Psychology",
+                            Slug = "psychology",
+                            Starts = "September 2027",
+                            Subject = "psychology",
+                            Summary = "Find out why people think and act as they do, and how to test it fairly.",
+                            UcasCode = "C800"
+                        },
+                        new
+                        {
+                            Id = 38,
+                            Award = "BSc (Hons)",
+                            Building = "Quayside campus",
+                            EntryNote = "You do not need to have studied Psychology or Sociology before.",
+                            LengthInYears = 3,
+                            Name = "Psychology with Criminology",
+                            Slug = "psychology-with-criminology",
+                            Starts = "September 2027",
+                            Subject = "psychology",
+                            Summary = "Study why people commit crimes, how it affects others and what reduces it.",
+                            UcasCode = "C8M9"
                         });
                 });
 
@@ -124,87 +648,3216 @@ namespace Aldermouth.Web.Data.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
+                            Id = 111,
                             CourseworkPercent = 70,
                             Name = "Programming",
-                            StudyYearId = 1
+                            StudyYearId = 11
                         },
                         new
                         {
-                            Id = 2,
+                            Id = 112,
                             CourseworkPercent = 40,
                             Name = "Algorithms and data structures",
-                            StudyYearId = 1
+                            StudyYearId = 11
                         },
                         new
                         {
-                            Id = 3,
+                            Id = 113,
                             CourseworkPercent = 50,
                             Name = "Computer systems",
-                            StudyYearId = 1
+                            StudyYearId = 11
                         },
                         new
                         {
-                            Id = 4,
+                            Id = 114,
                             CourseworkPercent = 20,
                             Name = "Discrete maths",
-                            StudyYearId = 1
+                            StudyYearId = 11
                         },
                         new
                         {
-                            Id = 5,
+                            Id = 121,
                             CourseworkPercent = 60,
                             Name = "Databases",
-                            StudyYearId = 2
+                            StudyYearId = 12
                         },
                         new
                         {
-                            Id = 6,
+                            Id = 122,
                             CourseworkPercent = 40,
                             Name = "Networks",
-                            StudyYearId = 2
+                            StudyYearId = 12
                         },
                         new
                         {
-                            Id = 7,
+                            Id = 123,
                             CourseworkPercent = 100,
                             Name = "Software project, in a team of six",
-                            StudyYearId = 2
+                            StudyYearId = 12
                         },
                         new
                         {
-                            Id = 8,
+                            Id = 124,
                             CourseworkPercent = 20,
                             Name = "Theory of computation",
-                            StudyYearId = 2
+                            StudyYearId = 12
                         },
                         new
                         {
-                            Id = 9,
+                            Id = 131,
                             CourseworkPercent = 100,
                             Name = "Dissertation",
-                            StudyYearId = 3
+                            StudyYearId = 13
                         },
                         new
                         {
-                            Id = 10,
+                            Id = 132,
                             CourseworkPercent = 50,
                             Name = "Security (option)",
-                            StudyYearId = 3
+                            StudyYearId = 13
                         },
                         new
                         {
-                            Id = 11,
+                            Id = 133,
                             CourseworkPercent = 60,
                             Name = "Machine learning (option)",
-                            StudyYearId = 3
+                            StudyYearId = 13
                         },
                         new
                         {
-                            Id = 12,
+                            Id = 134,
                             CourseworkPercent = 70,
                             Name = "Graphics (option)",
-                            StudyYearId = 3
+                            StudyYearId = 13
+                        },
+                        new
+                        {
+                            Id = 211,
+                            CourseworkPercent = 30,
+                            Name = "Financial accounting",
+                            StudyYearId = 21
+                        },
+                        new
+                        {
+                            Id = 212,
+                            CourseworkPercent = 40,
+                            Name = "Management accounting",
+                            StudyYearId = 21
+                        },
+                        new
+                        {
+                            Id = 213,
+                            CourseworkPercent = 30,
+                            Name = "Microeconomics",
+                            StudyYearId = 21
+                        },
+                        new
+                        {
+                            Id = 214,
+                            CourseworkPercent = 100,
+                            Name = "Business writing",
+                            StudyYearId = 21
+                        },
+                        new
+                        {
+                            Id = 221,
+                            CourseworkPercent = 50,
+                            Name = "Auditing",
+                            StudyYearId = 22
+                        },
+                        new
+                        {
+                            Id = 222,
+                            CourseworkPercent = 30,
+                            Name = "Taxation",
+                            StudyYearId = 22
+                        },
+                        new
+                        {
+                            Id = 223,
+                            CourseworkPercent = 40,
+                            Name = "Corporate finance",
+                            StudyYearId = 22
+                        },
+                        new
+                        {
+                            Id = 224,
+                            CourseworkPercent = 100,
+                            Name = "Accounting software",
+                            StudyYearId = 22
+                        },
+                        new
+                        {
+                            Id = 231,
+                            CourseworkPercent = 100,
+                            Name = "Dissertation",
+                            StudyYearId = 23
+                        },
+                        new
+                        {
+                            Id = 232,
+                            CourseworkPercent = 60,
+                            Name = "Forensic accounting (option)",
+                            StudyYearId = 23
+                        },
+                        new
+                        {
+                            Id = 233,
+                            CourseworkPercent = 40,
+                            Name = "Investment (option)",
+                            StudyYearId = 23
+                        },
+                        new
+                        {
+                            Id = 234,
+                            CourseworkPercent = 50,
+                            Name = "Financial regulation (option)",
+                            StudyYearId = 23
+                        },
+                        new
+                        {
+                            Id = 311,
+                            CourseworkPercent = 20,
+                            Name = "Anatomy and physiology",
+                            StudyYearId = 31
+                        },
+                        new
+                        {
+                            Id = 312,
+                            CourseworkPercent = 60,
+                            Name = "Care skills",
+                            StudyYearId = 31
+                        },
+                        new
+                        {
+                            Id = 313,
+                            CourseworkPercent = 100,
+                            Name = "First placement",
+                            StudyYearId = 31
+                        },
+                        new
+                        {
+                            Id = 314,
+                            CourseworkPercent = 70,
+                            Name = "Health and society",
+                            StudyYearId = 31
+                        },
+                        new
+                        {
+                            Id = 321,
+                            CourseworkPercent = 30,
+                            Name = "Medicines and how they work",
+                            StudyYearId = 32
+                        },
+                        new
+                        {
+                            Id = 322,
+                            CourseworkPercent = 50,
+                            Name = "Acute care",
+                            StudyYearId = 32
+                        },
+                        new
+                        {
+                            Id = 323,
+                            CourseworkPercent = 100,
+                            Name = "Second placement",
+                            StudyYearId = 32
+                        },
+                        new
+                        {
+                            Id = 324,
+                            CourseworkPercent = 60,
+                            Name = "Long-term conditions",
+                            StudyYearId = 32
+                        },
+                        new
+                        {
+                            Id = 331,
+                            CourseworkPercent = 70,
+                            Name = "Leading a care team",
+                            StudyYearId = 33
+                        },
+                        new
+                        {
+                            Id = 332,
+                            CourseworkPercent = 100,
+                            Name = "Final placement",
+                            StudyYearId = 33
+                        },
+                        new
+                        {
+                            Id = 411,
+                            CourseworkPercent = 70,
+                            Name = "Programming",
+                            StudyYearId = 41
+                        },
+                        new
+                        {
+                            Id = 412,
+                            CourseworkPercent = 60,
+                            Name = "Introduction to artificial intelligence",
+                            StudyYearId = 41
+                        },
+                        new
+                        {
+                            Id = 413,
+                            CourseworkPercent = 20,
+                            Name = "Discrete maths",
+                            StudyYearId = 41
+                        },
+                        new
+                        {
+                            Id = 414,
+                            CourseworkPercent = 50,
+                            Name = "Computer systems",
+                            StudyYearId = 41
+                        },
+                        new
+                        {
+                            Id = 421,
+                            CourseworkPercent = 60,
+                            Name = "Machine learning",
+                            StudyYearId = 42
+                        },
+                        new
+                        {
+                            Id = 422,
+                            CourseworkPercent = 20,
+                            Name = "Logic and reasoning",
+                            StudyYearId = 42
+                        },
+                        new
+                        {
+                            Id = 423,
+                            CourseworkPercent = 100,
+                            Name = "Software project, in a team of six",
+                            StudyYearId = 42
+                        },
+                        new
+                        {
+                            Id = 424,
+                            CourseworkPercent = 60,
+                            Name = "Language and computers",
+                            StudyYearId = 42
+                        },
+                        new
+                        {
+                            Id = 431,
+                            CourseworkPercent = 100,
+                            Name = "Dissertation",
+                            StudyYearId = 43
+                        },
+                        new
+                        {
+                            Id = 432,
+                            CourseworkPercent = 80,
+                            Name = "Robotics (option)",
+                            StudyYearId = 43
+                        },
+                        new
+                        {
+                            Id = 433,
+                            CourseworkPercent = 60,
+                            Name = "Computer vision (option)",
+                            StudyYearId = 43
+                        },
+                        new
+                        {
+                            Id = 434,
+                            CourseworkPercent = 100,
+                            Name = "Ethics of AI (option)",
+                            StudyYearId = 43
+                        },
+                        new
+                        {
+                            Id = 511,
+                            CourseworkPercent = 30,
+                            Name = "Cells",
+                            StudyYearId = 51
+                        },
+                        new
+                        {
+                            Id = 512,
+                            CourseworkPercent = 30,
+                            Name = "Biological chemistry",
+                            StudyYearId = 51
+                        },
+                        new
+                        {
+                            Id = 513,
+                            CourseworkPercent = 30,
+                            Name = "Organic chemistry",
+                            StudyYearId = 51
+                        },
+                        new
+                        {
+                            Id = 514,
+                            CourseworkPercent = 30,
+                            Name = "Genetics",
+                            StudyYearId = 51
+                        },
+                        new
+                        {
+                            Id = 521,
+                            CourseworkPercent = 30,
+                            Name = "Enzymes",
+                            StudyYearId = 52
+                        },
+                        new
+                        {
+                            Id = 522,
+                            CourseworkPercent = 30,
+                            Name = "Metabolism",
+                            StudyYearId = 52
+                        },
+                        new
+                        {
+                            Id = 523,
+                            CourseworkPercent = 100,
+                            Name = "Laboratory skills",
+                            StudyYearId = 52
+                        },
+                        new
+                        {
+                            Id = 524,
+                            CourseworkPercent = 40,
+                            Name = "Proteins",
+                            StudyYearId = 52
+                        },
+                        new
+                        {
+                            Id = 531,
+                            CourseworkPercent = 100,
+                            Name = "Research project",
+                            StudyYearId = 53
+                        },
+                        new
+                        {
+                            Id = 532,
+                            CourseworkPercent = 50,
+                            Name = "Drug design (option)",
+                            StudyYearId = 53
+                        },
+                        new
+                        {
+                            Id = 533,
+                            CourseworkPercent = 40,
+                            Name = "The chemistry of disease (option)",
+                            StudyYearId = 53
+                        },
+                        new
+                        {
+                            Id = 534,
+                            CourseworkPercent = 50,
+                            Name = "Plant biochemistry (option)",
+                            StudyYearId = 53
+                        },
+                        new
+                        {
+                            Id = 611,
+                            CourseworkPercent = 30,
+                            Name = "Cells",
+                            StudyYearId = 61
+                        },
+                        new
+                        {
+                            Id = 612,
+                            CourseworkPercent = 30,
+                            Name = "Genetics",
+                            StudyYearId = 61
+                        },
+                        new
+                        {
+                            Id = 613,
+                            CourseworkPercent = 50,
+                            Name = "Ecology",
+                            StudyYearId = 61
+                        },
+                        new
+                        {
+                            Id = 614,
+                            CourseworkPercent = 40,
+                            Name = "Plants",
+                            StudyYearId = 61
+                        },
+                        new
+                        {
+                            Id = 621,
+                            CourseworkPercent = 40,
+                            Name = "Evolution",
+                            StudyYearId = 62
+                        },
+                        new
+                        {
+                            Id = 622,
+                            CourseworkPercent = 30,
+                            Name = "Physiology",
+                            StudyYearId = 62
+                        },
+                        new
+                        {
+                            Id = 623,
+                            CourseworkPercent = 100,
+                            Name = "Laboratory skills",
+                            StudyYearId = 62
+                        },
+                        new
+                        {
+                            Id = 624,
+                            CourseworkPercent = 40,
+                            Name = "Microbes",
+                            StudyYearId = 62
+                        },
+                        new
+                        {
+                            Id = 631,
+                            CourseworkPercent = 100,
+                            Name = "Research project",
+                            StudyYearId = 63
+                        },
+                        new
+                        {
+                            Id = 632,
+                            CourseworkPercent = 60,
+                            Name = "Conservation (option)",
+                            StudyYearId = 63
+                        },
+                        new
+                        {
+                            Id = 633,
+                            CourseworkPercent = 50,
+                            Name = "Animal behaviour (option)",
+                            StudyYearId = 63
+                        },
+                        new
+                        {
+                            Id = 634,
+                            CourseworkPercent = 40,
+                            Name = "Infection (option)",
+                            StudyYearId = 63
+                        },
+                        new
+                        {
+                            Id = 711,
+                            CourseworkPercent = 60,
+                            Name = "How organisations work",
+                            StudyYearId = 71
+                        },
+                        new
+                        {
+                            Id = 712,
+                            CourseworkPercent = 70,
+                            Name = "Marketing",
+                            StudyYearId = 71
+                        },
+                        new
+                        {
+                            Id = 713,
+                            CourseworkPercent = 30,
+                            Name = "Financial accounting",
+                            StudyYearId = 71
+                        },
+                        new
+                        {
+                            Id = 714,
+                            CourseworkPercent = 40,
+                            Name = "Economics for managers",
+                            StudyYearId = 71
+                        },
+                        new
+                        {
+                            Id = 721,
+                            CourseworkPercent = 60,
+                            Name = "Managing people",
+                            StudyYearId = 72
+                        },
+                        new
+                        {
+                            Id = 722,
+                            CourseworkPercent = 50,
+                            Name = "Running operations",
+                            StudyYearId = 72
+                        },
+                        new
+                        {
+                            Id = 723,
+                            CourseworkPercent = 30,
+                            Name = "Business law",
+                            StudyYearId = 72
+                        },
+                        new
+                        {
+                            Id = 724,
+                            CourseworkPercent = 80,
+                            Name = "Project management",
+                            StudyYearId = 72
+                        },
+                        new
+                        {
+                            Id = 731,
+                            CourseworkPercent = 100,
+                            Name = "Dissertation",
+                            StudyYearId = 73
+                        },
+                        new
+                        {
+                            Id = 732,
+                            CourseworkPercent = 60,
+                            Name = "Strategy",
+                            StudyYearId = 73
+                        },
+                        new
+                        {
+                            Id = 733,
+                            CourseworkPercent = 100,
+                            Name = "Starting a business (option)",
+                            StudyYearId = 73
+                        },
+                        new
+                        {
+                            Id = 734,
+                            CourseworkPercent = 50,
+                            Name = "International business (option)",
+                            StudyYearId = 73
+                        },
+                        new
+                        {
+                            Id = 735,
+                            CourseworkPercent = 60,
+                            Name = "Managing change (option)",
+                            StudyYearId = 73
+                        },
+                        new
+                        {
+                            Id = 811,
+                            CourseworkPercent = 20,
+                            Name = "Engineering maths",
+                            StudyYearId = 81
+                        },
+                        new
+                        {
+                            Id = 812,
+                            CourseworkPercent = 40,
+                            Name = "Mechanics of materials",
+                            StudyYearId = 81
+                        },
+                        new
+                        {
+                            Id = 813,
+                            CourseworkPercent = 70,
+                            Name = "Surveying",
+                            StudyYearId = 81
+                        },
+                        new
+                        {
+                            Id = 814,
+                            CourseworkPercent = 100,
+                            Name = "Drawing and modelling",
+                            StudyYearId = 81
+                        },
+                        new
+                        {
+                            Id = 821,
+                            CourseworkPercent = 40,
+                            Name = "Structures",
+                            StudyYearId = 82
+                        },
+                        new
+                        {
+                            Id = 822,
+                            CourseworkPercent = 40,
+                            Name = "Soil mechanics",
+                            StudyYearId = 82
+                        },
+                        new
+                        {
+                            Id = 823,
+                            CourseworkPercent = 40,
+                            Name = "Hydraulics",
+                            StudyYearId = 82
+                        },
+                        new
+                        {
+                            Id = 824,
+                            CourseworkPercent = 50,
+                            Name = "Building materials",
+                            StudyYearId = 82
+                        },
+                        new
+                        {
+                            Id = 831,
+                            CourseworkPercent = 100,
+                            Name = "Individual project",
+                            StudyYearId = 83
+                        },
+                        new
+                        {
+                            Id = 832,
+                            CourseworkPercent = 100,
+                            Name = "Design project, in a team",
+                            StudyYearId = 83
+                        },
+                        new
+                        {
+                            Id = 833,
+                            CourseworkPercent = 50,
+                            Name = "Bridges (option)",
+                            StudyYearId = 83
+                        },
+                        new
+                        {
+                            Id = 834,
+                            CourseworkPercent = 50,
+                            Name = "Railways (option)",
+                            StudyYearId = 83
+                        },
+                        new
+                        {
+                            Id = 835,
+                            CourseworkPercent = 50,
+                            Name = "Water supply (option)",
+                            StudyYearId = 83
+                        },
+                        new
+                        {
+                            Id = 911,
+                            CourseworkPercent = 20,
+                            Name = "Engineering maths",
+                            StudyYearId = 91
+                        },
+                        new
+                        {
+                            Id = 912,
+                            CourseworkPercent = 40,
+                            Name = "Mechanics of materials",
+                            StudyYearId = 91
+                        },
+                        new
+                        {
+                            Id = 913,
+                            CourseworkPercent = 40,
+                            Name = "Tides",
+                            StudyYearId = 91
+                        },
+                        new
+                        {
+                            Id = 914,
+                            CourseworkPercent = 100,
+                            Name = "Drawing and modelling",
+                            StudyYearId = 91
+                        },
+                        new
+                        {
+                            Id = 921,
+                            CourseworkPercent = 40,
+                            Name = "Hydraulics",
+                            StudyYearId = 92
+                        },
+                        new
+                        {
+                            Id = 922,
+                            CourseworkPercent = 50,
+                            Name = "How sediment moves",
+                            StudyYearId = 92
+                        },
+                        new
+                        {
+                            Id = 923,
+                            CourseworkPercent = 60,
+                            Name = "Flood risk",
+                            StudyYearId = 92
+                        },
+                        new
+                        {
+                            Id = 924,
+                            CourseworkPercent = 40,
+                            Name = "Soil mechanics",
+                            StudyYearId = 92
+                        },
+                        new
+                        {
+                            Id = 931,
+                            CourseworkPercent = 100,
+                            Name = "Individual project",
+                            StudyYearId = 93
+                        },
+                        new
+                        {
+                            Id = 932,
+                            CourseworkPercent = 100,
+                            Name = "Coastal design",
+                            StudyYearId = 93
+                        },
+                        new
+                        {
+                            Id = 933,
+                            CourseworkPercent = 60,
+                            Name = "Sea walls and harbours (option)",
+                            StudyYearId = 93
+                        },
+                        new
+                        {
+                            Id = 934,
+                            CourseworkPercent = 70,
+                            Name = "Working with natural defences (option)",
+                            StudyYearId = 93
+                        },
+                        new
+                        {
+                            Id = 935,
+                            CourseworkPercent = 50,
+                            Name = "Flood forecasting (option)",
+                            StudyYearId = 93
+                        },
+                        new
+                        {
+                            Id = 1011,
+                            CourseworkPercent = 70,
+                            Name = "Programming",
+                            StudyYearId = 101
+                        },
+                        new
+                        {
+                            Id = 1012,
+                            CourseworkPercent = 40,
+                            Name = "Algorithms and data structures",
+                            StudyYearId = 101
+                        },
+                        new
+                        {
+                            Id = 1013,
+                            CourseworkPercent = 50,
+                            Name = "Computer systems",
+                            StudyYearId = 101
+                        },
+                        new
+                        {
+                            Id = 1014,
+                            CourseworkPercent = 20,
+                            Name = "Discrete maths",
+                            StudyYearId = 101
+                        },
+                        new
+                        {
+                            Id = 1021,
+                            CourseworkPercent = 60,
+                            Name = "Databases",
+                            StudyYearId = 102
+                        },
+                        new
+                        {
+                            Id = 1022,
+                            CourseworkPercent = 40,
+                            Name = "Networks",
+                            StudyYearId = 102
+                        },
+                        new
+                        {
+                            Id = 1023,
+                            CourseworkPercent = 100,
+                            Name = "Software project, in a team of six",
+                            StudyYearId = 102
+                        },
+                        new
+                        {
+                            Id = 1024,
+                            CourseworkPercent = 20,
+                            Name = "Theory of computation",
+                            StudyYearId = 102
+                        },
+                        new
+                        {
+                            Id = 1031,
+                            CourseworkPercent = 100,
+                            Name = "Industrial placement",
+                            StudyYearId = 103
+                        },
+                        new
+                        {
+                            Id = 1041,
+                            CourseworkPercent = 100,
+                            Name = "Dissertation",
+                            StudyYearId = 104
+                        },
+                        new
+                        {
+                            Id = 1042,
+                            CourseworkPercent = 50,
+                            Name = "Security (option)",
+                            StudyYearId = 104
+                        },
+                        new
+                        {
+                            Id = 1043,
+                            CourseworkPercent = 60,
+                            Name = "Machine learning (option)",
+                            StudyYearId = 104
+                        },
+                        new
+                        {
+                            Id = 1044,
+                            CourseworkPercent = 70,
+                            Name = "Graphics (option)",
+                            StudyYearId = 104
+                        },
+                        new
+                        {
+                            Id = 1111,
+                            CourseworkPercent = 70,
+                            Name = "Programming",
+                            StudyYearId = 111
+                        },
+                        new
+                        {
+                            Id = 1112,
+                            CourseworkPercent = 50,
+                            Name = "Computer systems",
+                            StudyYearId = 111
+                        },
+                        new
+                        {
+                            Id = 1113,
+                            CourseworkPercent = 50,
+                            Name = "Introduction to security",
+                            StudyYearId = 111
+                        },
+                        new
+                        {
+                            Id = 1114,
+                            CourseworkPercent = 20,
+                            Name = "Discrete maths",
+                            StudyYearId = 111
+                        },
+                        new
+                        {
+                            Id = 1121,
+                            CourseworkPercent = 40,
+                            Name = "Networks",
+                            StudyYearId = 112
+                        },
+                        new
+                        {
+                            Id = 1122,
+                            CourseworkPercent = 30,
+                            Name = "Cryptography",
+                            StudyYearId = 112
+                        },
+                        new
+                        {
+                            Id = 1123,
+                            CourseworkPercent = 100,
+                            Name = "Software project, in a team of six",
+                            StudyYearId = 112
+                        },
+                        new
+                        {
+                            Id = 1124,
+                            CourseworkPercent = 80,
+                            Name = "Attack and defence",
+                            StudyYearId = 112
+                        },
+                        new
+                        {
+                            Id = 1131,
+                            CourseworkPercent = 100,
+                            Name = "Dissertation",
+                            StudyYearId = 113
+                        },
+                        new
+                        {
+                            Id = 1132,
+                            CourseworkPercent = 70,
+                            Name = "Digital forensics",
+                            StudyYearId = 113
+                        },
+                        new
+                        {
+                            Id = 1133,
+                            CourseworkPercent = 70,
+                            Name = "Security and the law (option)",
+                            StudyYearId = 113
+                        },
+                        new
+                        {
+                            Id = 1134,
+                            CourseworkPercent = 60,
+                            Name = "Safer software (option)",
+                            StudyYearId = 113
+                        },
+                        new
+                        {
+                            Id = 1135,
+                            CourseworkPercent = 80,
+                            Name = "Security for small firms (option)",
+                            StudyYearId = 113
+                        },
+                        new
+                        {
+                            Id = 1211,
+                            CourseworkPercent = 70,
+                            Name = "Programming",
+                            StudyYearId = 121
+                        },
+                        new
+                        {
+                            Id = 1212,
+                            CourseworkPercent = 30,
+                            Name = "Probability and statistics",
+                            StudyYearId = 121
+                        },
+                        new
+                        {
+                            Id = 1213,
+                            CourseworkPercent = 20,
+                            Name = "Discrete maths",
+                            StudyYearId = 121
+                        },
+                        new
+                        {
+                            Id = 1214,
+                            CourseworkPercent = 100,
+                            Name = "Telling stories with data",
+                            StudyYearId = 121
+                        },
+                        new
+                        {
+                            Id = 1221,
+                            CourseworkPercent = 60,
+                            Name = "Databases",
+                            StudyYearId = 122
+                        },
+                        new
+                        {
+                            Id = 1222,
+                            CourseworkPercent = 60,
+                            Name = "Machine learning",
+                            StudyYearId = 122
+                        },
+                        new
+                        {
+                            Id = 1223,
+                            CourseworkPercent = 50,
+                            Name = "Linear models",
+                            StudyYearId = 122
+                        },
+                        new
+                        {
+                            Id = 1224,
+                            CourseworkPercent = 100,
+                            Name = "Data in practice, in a team",
+                            StudyYearId = 122
+                        },
+                        new
+                        {
+                            Id = 1231,
+                            CourseworkPercent = 100,
+                            Name = "Dissertation",
+                            StudyYearId = 123
+                        },
+                        new
+                        {
+                            Id = 1232,
+                            CourseworkPercent = 50,
+                            Name = "Forecasting (option)",
+                            StudyYearId = 123
+                        },
+                        new
+                        {
+                            Id = 1233,
+                            CourseworkPercent = 80,
+                            Name = "Data and privacy (option)",
+                            StudyYearId = 123
+                        },
+                        new
+                        {
+                            Id = 1234,
+                            CourseworkPercent = 60,
+                            Name = "Health data (option)",
+                            StudyYearId = 123
+                        },
+                        new
+                        {
+                            Id = 1311,
+                            CourseworkPercent = 30,
+                            Name = "Microeconomics",
+                            StudyYearId = 131
+                        },
+                        new
+                        {
+                            Id = 1312,
+                            CourseworkPercent = 30,
+                            Name = "Macroeconomics",
+                            StudyYearId = 131
+                        },
+                        new
+                        {
+                            Id = 1313,
+                            CourseworkPercent = 20,
+                            Name = "Maths and statistics for economists",
+                            StudyYearId = 131
+                        },
+                        new
+                        {
+                            Id = 1314,
+                            CourseworkPercent = 60,
+                            Name = "Economic history",
+                            StudyYearId = 131
+                        },
+                        new
+                        {
+                            Id = 1321,
+                            CourseworkPercent = 30,
+                            Name = "Microeconomics: markets and choices",
+                            StudyYearId = 132
+                        },
+                        new
+                        {
+                            Id = 1322,
+                            CourseworkPercent = 40,
+                            Name = "Macroeconomics: growth and crises",
+                            StudyYearId = 132
+                        },
+                        new
+                        {
+                            Id = 1323,
+                            CourseworkPercent = 60,
+                            Name = "Econometrics",
+                            StudyYearId = 132
+                        },
+                        new
+                        {
+                            Id = 1324,
+                            CourseworkPercent = 60,
+                            Name = "Public policy",
+                            StudyYearId = 132
+                        },
+                        new
+                        {
+                            Id = 1331,
+                            CourseworkPercent = 100,
+                            Name = "Dissertation",
+                            StudyYearId = 133
+                        },
+                        new
+                        {
+                            Id = 1332,
+                            CourseworkPercent = 40,
+                            Name = "Money and banking (option)",
+                            StudyYearId = 133
+                        },
+                        new
+                        {
+                            Id = 1333,
+                            CourseworkPercent = 50,
+                            Name = "Environmental economics (option)",
+                            StudyYearId = 133
+                        },
+                        new
+                        {
+                            Id = 1334,
+                            CourseworkPercent = 50,
+                            Name = "Labour and pay (option)",
+                            StudyYearId = 133
+                        },
+                        new
+                        {
+                            Id = 1411,
+                            CourseworkPercent = 20,
+                            Name = "Engineering maths",
+                            StudyYearId = 141
+                        },
+                        new
+                        {
+                            Id = 1412,
+                            CourseworkPercent = 40,
+                            Name = "Circuits",
+                            StudyYearId = 141
+                        },
+                        new
+                        {
+                            Id = 1413,
+                            CourseworkPercent = 50,
+                            Name = "Digital logic",
+                            StudyYearId = 141
+                        },
+                        new
+                        {
+                            Id = 1414,
+                            CourseworkPercent = 70,
+                            Name = "Programming for engineers",
+                            StudyYearId = 141
+                        },
+                        new
+                        {
+                            Id = 1421,
+                            CourseworkPercent = 30,
+                            Name = "Signals",
+                            StudyYearId = 142
+                        },
+                        new
+                        {
+                            Id = 1422,
+                            CourseworkPercent = 40,
+                            Name = "Power",
+                            StudyYearId = 142
+                        },
+                        new
+                        {
+                            Id = 1423,
+                            CourseworkPercent = 40,
+                            Name = "Control",
+                            StudyYearId = 142
+                        },
+                        new
+                        {
+                            Id = 1424,
+                            CourseworkPercent = 80,
+                            Name = "Electronic design",
+                            StudyYearId = 142
+                        },
+                        new
+                        {
+                            Id = 1431,
+                            CourseworkPercent = 100,
+                            Name = "Individual project",
+                            StudyYearId = 143
+                        },
+                        new
+                        {
+                            Id = 1432,
+                            CourseworkPercent = 40,
+                            Name = "Communications",
+                            StudyYearId = 143
+                        },
+                        new
+                        {
+                            Id = 1441,
+                            CourseworkPercent = 100,
+                            Name = "Group project",
+                            StudyYearId = 144
+                        },
+                        new
+                        {
+                            Id = 1442,
+                            CourseworkPercent = 50,
+                            Name = "Renewable power (option)",
+                            StudyYearId = 144
+                        },
+                        new
+                        {
+                            Id = 1443,
+                            CourseworkPercent = 80,
+                            Name = "Robotics (option)",
+                            StudyYearId = 144
+                        },
+                        new
+                        {
+                            Id = 1444,
+                            CourseworkPercent = 60,
+                            Name = "Chip design (option)",
+                            StudyYearId = 144
+                        },
+                        new
+                        {
+                            Id = 1511,
+                            CourseworkPercent = 60,
+                            Name = "Poetry",
+                            StudyYearId = 151
+                        },
+                        new
+                        {
+                            Id = 1512,
+                            CourseworkPercent = 60,
+                            Name = "The novel",
+                            StudyYearId = 151
+                        },
+                        new
+                        {
+                            Id = 1513,
+                            CourseworkPercent = 60,
+                            Name = "Drama",
+                            StudyYearId = 151
+                        },
+                        new
+                        {
+                            Id = 1514,
+                            CourseworkPercent = 80,
+                            Name = "Reading closely",
+                            StudyYearId = 151
+                        },
+                        new
+                        {
+                            Id = 1521,
+                            CourseworkPercent = 50,
+                            Name = "Renaissance writing",
+                            StudyYearId = 152
+                        },
+                        new
+                        {
+                            Id = 1522,
+                            CourseworkPercent = 50,
+                            Name = "The Romantics",
+                            StudyYearId = 152
+                        },
+                        new
+                        {
+                            Id = 1523,
+                            CourseworkPercent = 50,
+                            Name = "The Victorians",
+                            StudyYearId = 152
+                        },
+                        new
+                        {
+                            Id = 1524,
+                            CourseworkPercent = 60,
+                            Name = "Writing and empire",
+                            StudyYearId = 152
+                        },
+                        new
+                        {
+                            Id = 1531,
+                            CourseworkPercent = 100,
+                            Name = "Dissertation",
+                            StudyYearId = 153
+                        },
+                        new
+                        {
+                            Id = 1532,
+                            CourseworkPercent = 60,
+                            Name = "Writing about the sea (option)",
+                            StudyYearId = 153
+                        },
+                        new
+                        {
+                            Id = 1533,
+                            CourseworkPercent = 60,
+                            Name = "Modern poetry (option)",
+                            StudyYearId = 153
+                        },
+                        new
+                        {
+                            Id = 1534,
+                            CourseworkPercent = 60,
+                            Name = "Books for children (option)",
+                            StudyYearId = 153
+                        },
+                        new
+                        {
+                            Id = 1611,
+                            CourseworkPercent = 60,
+                            Name = "Poetry",
+                            StudyYearId = 161
+                        },
+                        new
+                        {
+                            Id = 1612,
+                            CourseworkPercent = 100,
+                            Name = "Writing workshop",
+                            StudyYearId = 161
+                        },
+                        new
+                        {
+                            Id = 1613,
+                            CourseworkPercent = 50,
+                            Name = "Language, first level",
+                            StudyYearId = 161
+                        },
+                        new
+                        {
+                            Id = 1614,
+                            CourseworkPercent = 60,
+                            Name = "The novel",
+                            StudyYearId = 161
+                        },
+                        new
+                        {
+                            Id = 1621,
+                            CourseworkPercent = 50,
+                            Name = "The Romantics",
+                            StudyYearId = 162
+                        },
+                        new
+                        {
+                            Id = 1622,
+                            CourseworkPercent = 100,
+                            Name = "Second writing workshop",
+                            StudyYearId = 162
+                        },
+                        new
+                        {
+                            Id = 1623,
+                            CourseworkPercent = 50,
+                            Name = "Language, second level",
+                            StudyYearId = 162
+                        },
+                        new
+                        {
+                            Id = 1624,
+                            CourseworkPercent = 80,
+                            Name = "Translation",
+                            StudyYearId = 162
+                        },
+                        new
+                        {
+                            Id = 1631,
+                            CourseworkPercent = 100,
+                            Name = "Year abroad",
+                            StudyYearId = 163
+                        },
+                        new
+                        {
+                            Id = 1641,
+                            CourseworkPercent = 100,
+                            Name = "Dissertation",
+                            StudyYearId = 164
+                        },
+                        new
+                        {
+                            Id = 1642,
+                            CourseworkPercent = 100,
+                            Name = "Writing portfolio",
+                            StudyYearId = 164
+                        },
+                        new
+                        {
+                            Id = 1643,
+                            CourseworkPercent = 50,
+                            Name = "Language, third level",
+                            StudyYearId = 164
+                        },
+                        new
+                        {
+                            Id = 1711,
+                            CourseworkPercent = 40,
+                            Name = "Earth systems",
+                            StudyYearId = 171
+                        },
+                        new
+                        {
+                            Id = 1712,
+                            CourseworkPercent = 40,
+                            Name = "Climate",
+                            StudyYearId = 171
+                        },
+                        new
+                        {
+                            Id = 1713,
+                            CourseworkPercent = 50,
+                            Name = "Ecology",
+                            StudyYearId = 171
+                        },
+                        new
+                        {
+                            Id = 1714,
+                            CourseworkPercent = 40,
+                            Name = "Chemistry of the environment",
+                            StudyYearId = 171
+                        },
+                        new
+                        {
+                            Id = 1721,
+                            CourseworkPercent = 50,
+                            Name = "Pollution",
+                            StudyYearId = 172
+                        },
+                        new
+                        {
+                            Id = 1722,
+                            CourseworkPercent = 100,
+                            Name = "Mapping with computers",
+                            StudyYearId = 172
+                        },
+                        new
+                        {
+                            Id = 1723,
+                            CourseworkPercent = 100,
+                            Name = "Field course",
+                            StudyYearId = 172
+                        },
+                        new
+                        {
+                            Id = 1724,
+                            CourseworkPercent = 60,
+                            Name = "Rivers and wetlands",
+                            StudyYearId = 172
+                        },
+                        new
+                        {
+                            Id = 1731,
+                            CourseworkPercent = 100,
+                            Name = "Dissertation",
+                            StudyYearId = 173
+                        },
+                        new
+                        {
+                            Id = 1732,
+                            CourseworkPercent = 60,
+                            Name = "Environmental law (option)",
+                            StudyYearId = 173
+                        },
+                        new
+                        {
+                            Id = 1733,
+                            CourseworkPercent = 70,
+                            Name = "Restoring habitats (option)",
+                            StudyYearId = 173
+                        },
+                        new
+                        {
+                            Id = 1734,
+                            CourseworkPercent = 50,
+                            Name = "Energy (option)",
+                            StudyYearId = 173
+                        },
+                        new
+                        {
+                            Id = 1811,
+                            CourseworkPercent = 100,
+                            Name = "Drawing",
+                            StudyYearId = 181
+                        },
+                        new
+                        {
+                            Id = 1812,
+                            CourseworkPercent = 100,
+                            Name = "Painting",
+                            StudyYearId = 181
+                        },
+                        new
+                        {
+                            Id = 1813,
+                            CourseworkPercent = 60,
+                            Name = "History of art",
+                            StudyYearId = 181
+                        },
+                        new
+                        {
+                            Id = 1814,
+                            CourseworkPercent = 100,
+                            Name = "Sculpture",
+                            StudyYearId = 181
+                        },
+                        new
+                        {
+                            Id = 1821,
+                            CourseworkPercent = 100,
+                            Name = "Studio practice",
+                            StudyYearId = 182
+                        },
+                        new
+                        {
+                            Id = 1822,
+                            CourseworkPercent = 100,
+                            Name = "Printmaking",
+                            StudyYearId = 182
+                        },
+                        new
+                        {
+                            Id = 1823,
+                            CourseworkPercent = 100,
+                            Name = "Art in public places",
+                            StudyYearId = 182
+                        },
+                        new
+                        {
+                            Id = 1831,
+                            CourseworkPercent = 100,
+                            Name = "Final show",
+                            StudyYearId = 183
+                        },
+                        new
+                        {
+                            Id = 1832,
+                            CourseworkPercent = 100,
+                            Name = "Essay",
+                            StudyYearId = 183
+                        },
+                        new
+                        {
+                            Id = 1833,
+                            CourseworkPercent = 100,
+                            Name = "Working as an artist (option)",
+                            StudyYearId = 183
+                        },
+                        new
+                        {
+                            Id = 1834,
+                            CourseworkPercent = 100,
+                            Name = "Curating (option)",
+                            StudyYearId = 183
+                        },
+                        new
+                        {
+                            Id = 1911,
+                            CourseworkPercent = 50,
+                            Name = "French, first level",
+                            StudyYearId = 191
+                        },
+                        new
+                        {
+                            Id = 1912,
+                            CourseworkPercent = 50,
+                            Name = "Spanish, first level",
+                            StudyYearId = 191
+                        },
+                        new
+                        {
+                            Id = 1913,
+                            CourseworkPercent = 50,
+                            Name = "How languages work",
+                            StudyYearId = 191
+                        },
+                        new
+                        {
+                            Id = 1914,
+                            CourseworkPercent = 60,
+                            Name = "France and Spain today",
+                            StudyYearId = 191
+                        },
+                        new
+                        {
+                            Id = 1921,
+                            CourseworkPercent = 50,
+                            Name = "French, second level",
+                            StudyYearId = 192
+                        },
+                        new
+                        {
+                            Id = 1922,
+                            CourseworkPercent = 50,
+                            Name = "Spanish, second level",
+                            StudyYearId = 192
+                        },
+                        new
+                        {
+                            Id = 1923,
+                            CourseworkPercent = 80,
+                            Name = "Translation",
+                            StudyYearId = 192
+                        },
+                        new
+                        {
+                            Id = 1931,
+                            CourseworkPercent = 100,
+                            Name = "Year abroad",
+                            StudyYearId = 193
+                        },
+                        new
+                        {
+                            Id = 1941,
+                            CourseworkPercent = 50,
+                            Name = "French, third level",
+                            StudyYearId = 194
+                        },
+                        new
+                        {
+                            Id = 1942,
+                            CourseworkPercent = 50,
+                            Name = "Spanish, third level",
+                            StudyYearId = 194
+                        },
+                        new
+                        {
+                            Id = 1943,
+                            CourseworkPercent = 100,
+                            Name = "Dissertation",
+                            StudyYearId = 194
+                        },
+                        new
+                        {
+                            Id = 1944,
+                            CourseworkPercent = 60,
+                            Name = "French cinema (option)",
+                            StudyYearId = 194
+                        },
+                        new
+                        {
+                            Id = 1945,
+                            CourseworkPercent = 60,
+                            Name = "Writing from Latin America (option)",
+                            StudyYearId = 194
+                        },
+                        new
+                        {
+                            Id = 1946,
+                            CourseworkPercent = 70,
+                            Name = "Interpreting (option)",
+                            StudyYearId = 194
+                        },
+                        new
+                        {
+                            Id = 2011,
+                            CourseworkPercent = 40,
+                            Name = "Earth systems",
+                            StudyYearId = 201
+                        },
+                        new
+                        {
+                            Id = 2012,
+                            CourseworkPercent = 60,
+                            Name = "Human geography",
+                            StudyYearId = 201
+                        },
+                        new
+                        {
+                            Id = 2013,
+                            CourseworkPercent = 80,
+                            Name = "Maps",
+                            StudyYearId = 201
+                        },
+                        new
+                        {
+                            Id = 2014,
+                            CourseworkPercent = 40,
+                            Name = "Climate",
+                            StudyYearId = 201
+                        },
+                        new
+                        {
+                            Id = 2021,
+                            CourseworkPercent = 100,
+                            Name = "Mapping with computers",
+                            StudyYearId = 202
+                        },
+                        new
+                        {
+                            Id = 2022,
+                            CourseworkPercent = 60,
+                            Name = "Cities",
+                            StudyYearId = 202
+                        },
+                        new
+                        {
+                            Id = 2023,
+                            CourseworkPercent = 100,
+                            Name = "Field course",
+                            StudyYearId = 202
+                        },
+                        new
+                        {
+                            Id = 2024,
+                            CourseworkPercent = 50,
+                            Name = "Coasts and rivers",
+                            StudyYearId = 202
+                        },
+                        new
+                        {
+                            Id = 2031,
+                            CourseworkPercent = 100,
+                            Name = "Dissertation",
+                            StudyYearId = 203
+                        },
+                        new
+                        {
+                            Id = 2032,
+                            CourseworkPercent = 50,
+                            Name = "Flood and drought (option)",
+                            StudyYearId = 203
+                        },
+                        new
+                        {
+                            Id = 2033,
+                            CourseworkPercent = 60,
+                            Name = "Migration (option)",
+                            StudyYearId = 203
+                        },
+                        new
+                        {
+                            Id = 2034,
+                            CourseworkPercent = 70,
+                            Name = "Planning towns (option)",
+                            StudyYearId = 203
+                        },
+                        new
+                        {
+                            Id = 2111,
+                            CourseworkPercent = 100,
+                            Name = "Drawing",
+                            StudyYearId = 211
+                        },
+                        new
+                        {
+                            Id = 2112,
+                            CourseworkPercent = 100,
+                            Name = "Type",
+                            StudyYearId = 211
+                        },
+                        new
+                        {
+                            Id = 2113,
+                            CourseworkPercent = 100,
+                            Name = "Image making",
+                            StudyYearId = 211
+                        },
+                        new
+                        {
+                            Id = 2114,
+                            CourseworkPercent = 100,
+                            Name = "Printing",
+                            StudyYearId = 211
+                        },
+                        new
+                        {
+                            Id = 2121,
+                            CourseworkPercent = 100,
+                            Name = "Page layout",
+                            StudyYearId = 212
+                        },
+                        new
+                        {
+                            Id = 2122,
+                            CourseworkPercent = 100,
+                            Name = "Design for screens",
+                            StudyYearId = 212
+                        },
+                        new
+                        {
+                            Id = 2123,
+                            CourseworkPercent = 100,
+                            Name = "Signs and wayfinding",
+                            StudyYearId = 212
+                        },
+                        new
+                        {
+                            Id = 2131,
+                            CourseworkPercent = 100,
+                            Name = "Final show",
+                            StudyYearId = 213
+                        },
+                        new
+                        {
+                            Id = 2132,
+                            CourseworkPercent = 100,
+                            Name = "Essay",
+                            StudyYearId = 213
+                        },
+                        new
+                        {
+                            Id = 2133,
+                            CourseworkPercent = 100,
+                            Name = "Working for a client (option)",
+                            StudyYearId = 213
+                        },
+                        new
+                        {
+                            Id = 2134,
+                            CourseworkPercent = 100,
+                            Name = "Animation (option)",
+                            StudyYearId = 213
+                        },
+                        new
+                        {
+                            Id = 2211,
+                            CourseworkPercent = 50,
+                            Name = "Medieval Europe",
+                            StudyYearId = 221
+                        },
+                        new
+                        {
+                            Id = 2212,
+                            CourseworkPercent = 50,
+                            Name = "Modern Britain",
+                            StudyYearId = 221
+                        },
+                        new
+                        {
+                            Id = 2213,
+                            CourseworkPercent = 100,
+                            Name = "Working with sources",
+                            StudyYearId = 221
+                        },
+                        new
+                        {
+                            Id = 2214,
+                            CourseworkPercent = 50,
+                            Name = "The ancient world",
+                            StudyYearId = 221
+                        },
+                        new
+                        {
+                            Id = 2221,
+                            CourseworkPercent = 50,
+                            Name = "Empire",
+                            StudyYearId = 222
+                        },
+                        new
+                        {
+                            Id = 2222,
+                            CourseworkPercent = 100,
+                            Name = "Local history",
+                            StudyYearId = 222
+                        },
+                        new
+                        {
+                            Id = 2223,
+                            CourseworkPercent = 50,
+                            Name = "The Cold War",
+                            StudyYearId = 222
+                        },
+                        new
+                        {
+                            Id = 2224,
+                            CourseworkPercent = 60,
+                            Name = "The history of medicine",
+                            StudyYearId = 222
+                        },
+                        new
+                        {
+                            Id = 2231,
+                            CourseworkPercent = 100,
+                            Name = "Dissertation",
+                            StudyYearId = 223
+                        },
+                        new
+                        {
+                            Id = 2232,
+                            CourseworkPercent = 60,
+                            Name = "Aldermouth and the sea (option)",
+                            StudyYearId = 223
+                        },
+                        new
+                        {
+                            Id = 2233,
+                            CourseworkPercent = 50,
+                            Name = "Revolutions (option)",
+                            StudyYearId = 223
+                        },
+                        new
+                        {
+                            Id = 2234,
+                            CourseworkPercent = 80,
+                            Name = "Museums and archives (option)",
+                            StudyYearId = 223
+                        },
+                        new
+                        {
+                            Id = 2311,
+                            CourseworkPercent = 50,
+                            Name = "Modern Britain",
+                            StudyYearId = 231
+                        },
+                        new
+                        {
+                            Id = 2312,
+                            CourseworkPercent = 100,
+                            Name = "Working with sources",
+                            StudyYearId = 231
+                        },
+                        new
+                        {
+                            Id = 2313,
+                            CourseworkPercent = 50,
+                            Name = "Government",
+                            StudyYearId = 231
+                        },
+                        new
+                        {
+                            Id = 2314,
+                            CourseworkPercent = 50,
+                            Name = "World politics",
+                            StudyYearId = 231
+                        },
+                        new
+                        {
+                            Id = 2321,
+                            CourseworkPercent = 50,
+                            Name = "The Cold War",
+                            StudyYearId = 232
+                        },
+                        new
+                        {
+                            Id = 2322,
+                            CourseworkPercent = 40,
+                            Name = "Political theory",
+                            StudyYearId = 232
+                        },
+                        new
+                        {
+                            Id = 2323,
+                            CourseworkPercent = 70,
+                            Name = "Elections",
+                            StudyYearId = 232
+                        },
+                        new
+                        {
+                            Id = 2324,
+                            CourseworkPercent = 60,
+                            Name = "Political parties",
+                            StudyYearId = 232
+                        },
+                        new
+                        {
+                            Id = 2331,
+                            CourseworkPercent = 100,
+                            Name = "Dissertation",
+                            StudyYearId = 233
+                        },
+                        new
+                        {
+                            Id = 2332,
+                            CourseworkPercent = 50,
+                            Name = "Revolutions (option)",
+                            StudyYearId = 233
+                        },
+                        new
+                        {
+                            Id = 2333,
+                            CourseworkPercent = 60,
+                            Name = "Public policy (option)",
+                            StudyYearId = 233
+                        },
+                        new
+                        {
+                            Id = 2334,
+                            CourseworkPercent = 60,
+                            Name = "Propaganda (option)",
+                            StudyYearId = 233
+                        },
+                        new
+                        {
+                            Id = 2411,
+                            CourseworkPercent = 30,
+                            Name = "Contract law",
+                            StudyYearId = 241
+                        },
+                        new
+                        {
+                            Id = 2412,
+                            CourseworkPercent = 30,
+                            Name = "Criminal law",
+                            StudyYearId = 241
+                        },
+                        new
+                        {
+                            Id = 2413,
+                            CourseworkPercent = 50,
+                            Name = "The legal system",
+                            StudyYearId = 241
+                        },
+                        new
+                        {
+                            Id = 2414,
+                            CourseworkPercent = 100,
+                            Name = "Legal writing",
+                            StudyYearId = 241
+                        },
+                        new
+                        {
+                            Id = 2421,
+                            CourseworkPercent = 30,
+                            Name = "Tort law",
+                            StudyYearId = 242
+                        },
+                        new
+                        {
+                            Id = 2422,
+                            CourseworkPercent = 30,
+                            Name = "Land law",
+                            StudyYearId = 242
+                        },
+                        new
+                        {
+                            Id = 2423,
+                            CourseworkPercent = 40,
+                            Name = "European Union law",
+                            StudyYearId = 242
+                        },
+                        new
+                        {
+                            Id = 2424,
+                            CourseworkPercent = 50,
+                            Name = "Human rights",
+                            StudyYearId = 242
+                        },
+                        new
+                        {
+                            Id = 2431,
+                            CourseworkPercent = 30,
+                            Name = "Equity and trusts",
+                            StudyYearId = 243
+                        },
+                        new
+                        {
+                            Id = 2432,
+                            CourseworkPercent = 40,
+                            Name = "Family law (option)",
+                            StudyYearId = 243
+                        },
+                        new
+                        {
+                            Id = 2433,
+                            CourseworkPercent = 40,
+                            Name = "Company law (option)",
+                            StudyYearId = 243
+                        },
+                        new
+                        {
+                            Id = 2434,
+                            CourseworkPercent = 50,
+                            Name = "Law of the sea (option)",
+                            StudyYearId = 243
+                        },
+                        new
+                        {
+                            Id = 2511,
+                            CourseworkPercent = 30,
+                            Name = "Contract law",
+                            StudyYearId = 251
+                        },
+                        new
+                        {
+                            Id = 2512,
+                            CourseworkPercent = 50,
+                            Name = "The legal system",
+                            StudyYearId = 251
+                        },
+                        new
+                        {
+                            Id = 2513,
+                            CourseworkPercent = 50,
+                            Name = "French, first level",
+                            StudyYearId = 251
+                        },
+                        new
+                        {
+                            Id = 2514,
+                            CourseworkPercent = 100,
+                            Name = "Legal writing",
+                            StudyYearId = 251
+                        },
+                        new
+                        {
+                            Id = 2521,
+                            CourseworkPercent = 30,
+                            Name = "Tort law",
+                            StudyYearId = 252
+                        },
+                        new
+                        {
+                            Id = 2522,
+                            CourseworkPercent = 30,
+                            Name = "Land law",
+                            StudyYearId = 252
+                        },
+                        new
+                        {
+                            Id = 2523,
+                            CourseworkPercent = 50,
+                            Name = "French, second level",
+                            StudyYearId = 252
+                        },
+                        new
+                        {
+                            Id = 2524,
+                            CourseworkPercent = 50,
+                            Name = "French law",
+                            StudyYearId = 252
+                        },
+                        new
+                        {
+                            Id = 2531,
+                            CourseworkPercent = 100,
+                            Name = "Year abroad",
+                            StudyYearId = 253
+                        },
+                        new
+                        {
+                            Id = 2541,
+                            CourseworkPercent = 30,
+                            Name = "Equity and trusts",
+                            StudyYearId = 254
+                        },
+                        new
+                        {
+                            Id = 2542,
+                            CourseworkPercent = 40,
+                            Name = "European Union law",
+                            StudyYearId = 254
+                        },
+                        new
+                        {
+                            Id = 2543,
+                            CourseworkPercent = 50,
+                            Name = "French, third level",
+                            StudyYearId = 254
+                        },
+                        new
+                        {
+                            Id = 2611,
+                            CourseworkPercent = 30,
+                            Name = "Cells",
+                            StudyYearId = 261
+                        },
+                        new
+                        {
+                            Id = 2612,
+                            CourseworkPercent = 50,
+                            Name = "Ecology",
+                            StudyYearId = 261
+                        },
+                        new
+                        {
+                            Id = 2613,
+                            CourseworkPercent = 40,
+                            Name = "Tides",
+                            StudyYearId = 261
+                        },
+                        new
+                        {
+                            Id = 2614,
+                            CourseworkPercent = 30,
+                            Name = "Genetics",
+                            StudyYearId = 261
+                        },
+                        new
+                        {
+                            Id = 2621,
+                            CourseworkPercent = 50,
+                            Name = "Marine invertebrates",
+                            StudyYearId = 262
+                        },
+                        new
+                        {
+                            Id = 2622,
+                            CourseworkPercent = 60,
+                            Name = "Fisheries",
+                            StudyYearId = 262
+                        },
+                        new
+                        {
+                            Id = 2623,
+                            CourseworkPercent = 100,
+                            Name = "Laboratory skills",
+                            StudyYearId = 262
+                        },
+                        new
+                        {
+                            Id = 2624,
+                            CourseworkPercent = 80,
+                            Name = "Life on the shore",
+                            StudyYearId = 262
+                        },
+                        new
+                        {
+                            Id = 2631,
+                            CourseworkPercent = 100,
+                            Name = "Research project",
+                            StudyYearId = 263
+                        },
+                        new
+                        {
+                            Id = 2632,
+                            CourseworkPercent = 50,
+                            Name = "Whales, dolphins and seals (option)",
+                            StudyYearId = 263
+                        },
+                        new
+                        {
+                            Id = 2633,
+                            CourseworkPercent = 60,
+                            Name = "Seaweeds (option)",
+                            StudyYearId = 263
+                        },
+                        new
+                        {
+                            Id = 2634,
+                            CourseworkPercent = 70,
+                            Name = "Protecting the sea (option)",
+                            StudyYearId = 263
+                        },
+                        new
+                        {
+                            Id = 2711,
+                            CourseworkPercent = 20,
+                            Name = "Calculus",
+                            StudyYearId = 271
+                        },
+                        new
+                        {
+                            Id = 2712,
+                            CourseworkPercent = 20,
+                            Name = "Linear algebra",
+                            StudyYearId = 271
+                        },
+                        new
+                        {
+                            Id = 2713,
+                            CourseworkPercent = 30,
+                            Name = "Probability and statistics",
+                            StudyYearId = 271
+                        },
+                        new
+                        {
+                            Id = 2714,
+                            CourseworkPercent = 100,
+                            Name = "Mathematical writing",
+                            StudyYearId = 271
+                        },
+                        new
+                        {
+                            Id = 2721,
+                            CourseworkPercent = 10,
+                            Name = "Analysis",
+                            StudyYearId = 272
+                        },
+                        new
+                        {
+                            Id = 2722,
+                            CourseworkPercent = 10,
+                            Name = "Groups",
+                            StudyYearId = 272
+                        },
+                        new
+                        {
+                            Id = 2723,
+                            CourseworkPercent = 20,
+                            Name = "Differential equations",
+                            StudyYearId = 272
+                        },
+                        new
+                        {
+                            Id = 2724,
+                            CourseworkPercent = 30,
+                            Name = "Statistics",
+                            StudyYearId = 272
+                        },
+                        new
+                        {
+                            Id = 2731,
+                            CourseworkPercent = 100,
+                            Name = "Project",
+                            StudyYearId = 273
+                        },
+                        new
+                        {
+                            Id = 2732,
+                            CourseworkPercent = 10,
+                            Name = "Number theory (option)",
+                            StudyYearId = 273
+                        },
+                        new
+                        {
+                            Id = 2733,
+                            CourseworkPercent = 60,
+                            Name = "Modelling (option)",
+                            StudyYearId = 273
+                        },
+                        new
+                        {
+                            Id = 2734,
+                            CourseworkPercent = 20,
+                            Name = "Codes (option)",
+                            StudyYearId = 273
+                        },
+                        new
+                        {
+                            Id = 2811,
+                            CourseworkPercent = 20,
+                            Name = "Calculus",
+                            StudyYearId = 281
+                        },
+                        new
+                        {
+                            Id = 2812,
+                            CourseworkPercent = 20,
+                            Name = "Discrete maths",
+                            StudyYearId = 281
+                        },
+                        new
+                        {
+                            Id = 2813,
+                            CourseworkPercent = 70,
+                            Name = "Programming",
+                            StudyYearId = 281
+                        },
+                        new
+                        {
+                            Id = 2814,
+                            CourseworkPercent = 20,
+                            Name = "Linear algebra",
+                            StudyYearId = 281
+                        },
+                        new
+                        {
+                            Id = 2821,
+                            CourseworkPercent = 10,
+                            Name = "Groups",
+                            StudyYearId = 282
+                        },
+                        new
+                        {
+                            Id = 2822,
+                            CourseworkPercent = 40,
+                            Name = "Algorithms and data structures",
+                            StudyYearId = 282
+                        },
+                        new
+                        {
+                            Id = 2823,
+                            CourseworkPercent = 60,
+                            Name = "Databases",
+                            StudyYearId = 282
+                        },
+                        new
+                        {
+                            Id = 2824,
+                            CourseworkPercent = 20,
+                            Name = "Theory of computation",
+                            StudyYearId = 282
+                        },
+                        new
+                        {
+                            Id = 2831,
+                            CourseworkPercent = 100,
+                            Name = "Project",
+                            StudyYearId = 283
+                        },
+                        new
+                        {
+                            Id = 2832,
+                            CourseworkPercent = 20,
+                            Name = "Codes (option)",
+                            StudyYearId = 283
+                        },
+                        new
+                        {
+                            Id = 2833,
+                            CourseworkPercent = 70,
+                            Name = "Graphics (option)",
+                            StudyYearId = 283
+                        },
+                        new
+                        {
+                            Id = 2834,
+                            CourseworkPercent = 60,
+                            Name = "Modelling (option)",
+                            StudyYearId = 283
+                        },
+                        new
+                        {
+                            Id = 2911,
+                            CourseworkPercent = 20,
+                            Name = "Engineering maths",
+                            StudyYearId = 291
+                        },
+                        new
+                        {
+                            Id = 2912,
+                            CourseworkPercent = 40,
+                            Name = "Mechanics of materials",
+                            StudyYearId = 291
+                        },
+                        new
+                        {
+                            Id = 2913,
+                            CourseworkPercent = 30,
+                            Name = "Thermodynamics",
+                            StudyYearId = 291
+                        },
+                        new
+                        {
+                            Id = 2914,
+                            CourseworkPercent = 100,
+                            Name = "Drawing and modelling",
+                            StudyYearId = 291
+                        },
+                        new
+                        {
+                            Id = 2921,
+                            CourseworkPercent = 30,
+                            Name = "Dynamics",
+                            StudyYearId = 292
+                        },
+                        new
+                        {
+                            Id = 2922,
+                            CourseworkPercent = 30,
+                            Name = "Fluids",
+                            StudyYearId = 292
+                        },
+                        new
+                        {
+                            Id = 2923,
+                            CourseworkPercent = 70,
+                            Name = "Manufacturing",
+                            StudyYearId = 292
+                        },
+                        new
+                        {
+                            Id = 2924,
+                            CourseworkPercent = 40,
+                            Name = "Control",
+                            StudyYearId = 292
+                        },
+                        new
+                        {
+                            Id = 2931,
+                            CourseworkPercent = 100,
+                            Name = "Individual project",
+                            StudyYearId = 293
+                        },
+                        new
+                        {
+                            Id = 2932,
+                            CourseworkPercent = 100,
+                            Name = "Design project, in a team",
+                            StudyYearId = 293
+                        },
+                        new
+                        {
+                            Id = 2933,
+                            CourseworkPercent = 60,
+                            Name = "Wind and tidal turbines (option)",
+                            StudyYearId = 293
+                        },
+                        new
+                        {
+                            Id = 2934,
+                            CourseworkPercent = 60,
+                            Name = "Vehicles (option)",
+                            StudyYearId = 293
+                        },
+                        new
+                        {
+                            Id = 2935,
+                            CourseworkPercent = 70,
+                            Name = "Medical devices (option)",
+                            StudyYearId = 293
+                        },
+                        new
+                        {
+                            Id = 3011,
+                            CourseworkPercent = 20,
+                            Name = "Anatomy and physiology",
+                            StudyYearId = 301
+                        },
+                        new
+                        {
+                            Id = 3012,
+                            CourseworkPercent = 80,
+                            Name = "Communication skills",
+                            StudyYearId = 301
+                        },
+                        new
+                        {
+                            Id = 3013,
+                            CourseworkPercent = 100,
+                            Name = "First placement",
+                            StudyYearId = 301
+                        },
+                        new
+                        {
+                            Id = 3014,
+                            CourseworkPercent = 70,
+                            Name = "Health and society",
+                            StudyYearId = 301
+                        },
+                        new
+                        {
+                            Id = 3021,
+                            CourseworkPercent = 50,
+                            Name = "Mental health law",
+                            StudyYearId = 302
+                        },
+                        new
+                        {
+                            Id = 3022,
+                            CourseworkPercent = 70,
+                            Name = "Talking therapies",
+                            StudyYearId = 302
+                        },
+                        new
+                        {
+                            Id = 3023,
+                            CourseworkPercent = 100,
+                            Name = "Second placement",
+                            StudyYearId = 302
+                        },
+                        new
+                        {
+                            Id = 3024,
+                            CourseworkPercent = 60,
+                            Name = "Crisis care",
+                            StudyYearId = 302
+                        },
+                        new
+                        {
+                            Id = 3031,
+                            CourseworkPercent = 70,
+                            Name = "Leading a care team",
+                            StudyYearId = 303
+                        },
+                        new
+                        {
+                            Id = 3032,
+                            CourseworkPercent = 100,
+                            Name = "Final placement",
+                            StudyYearId = 303
+                        },
+                        new
+                        {
+                            Id = 3111,
+                            CourseworkPercent = 40,
+                            Name = "Tides",
+                            StudyYearId = 311
+                        },
+                        new
+                        {
+                            Id = 3112,
+                            CourseworkPercent = 40,
+                            Name = "Sea water",
+                            StudyYearId = 311
+                        },
+                        new
+                        {
+                            Id = 3113,
+                            CourseworkPercent = 40,
+                            Name = "Climate",
+                            StudyYearId = 311
+                        },
+                        new
+                        {
+                            Id = 3114,
+                            CourseworkPercent = 20,
+                            Name = "Maths for ocean science",
+                            StudyYearId = 311
+                        },
+                        new
+                        {
+                            Id = 3121,
+                            CourseworkPercent = 30,
+                            Name = "Waves",
+                            StudyYearId = 312
+                        },
+                        new
+                        {
+                            Id = 3122,
+                            CourseworkPercent = 40,
+                            Name = "Sediments",
+                            StudyYearId = 312
+                        },
+                        new
+                        {
+                            Id = 3123,
+                            CourseworkPercent = 100,
+                            Name = "Working from boats",
+                            StudyYearId = 312
+                        },
+                        new
+                        {
+                            Id = 3124,
+                            CourseworkPercent = 50,
+                            Name = "Life in the sea",
+                            StudyYearId = 312
+                        },
+                        new
+                        {
+                            Id = 3131,
+                            CourseworkPercent = 100,
+                            Name = "Dissertation",
+                            StudyYearId = 313
+                        },
+                        new
+                        {
+                            Id = 3132,
+                            CourseworkPercent = 50,
+                            Name = "Ocean and climate (option)",
+                            StudyYearId = 313
+                        },
+                        new
+                        {
+                            Id = 3133,
+                            CourseworkPercent = 80,
+                            Name = "Mapping the sea bed (option)",
+                            StudyYearId = 313
+                        },
+                        new
+                        {
+                            Id = 3134,
+                            CourseworkPercent = 60,
+                            Name = "Pollution at sea (option)",
+                            StudyYearId = 313
+                        },
+                        new
+                        {
+                            Id = 3211,
+                            CourseworkPercent = 20,
+                            Name = "Mechanics",
+                            StudyYearId = 321
+                        },
+                        new
+                        {
+                            Id = 3212,
+                            CourseworkPercent = 20,
+                            Name = "Electricity and magnetism",
+                            StudyYearId = 321
+                        },
+                        new
+                        {
+                            Id = 3213,
+                            CourseworkPercent = 20,
+                            Name = "Calculus",
+                            StudyYearId = 321
+                        },
+                        new
+                        {
+                            Id = 3214,
+                            CourseworkPercent = 80,
+                            Name = "Programming for physics",
+                            StudyYearId = 321
+                        },
+                        new
+                        {
+                            Id = 3221,
+                            CourseworkPercent = 20,
+                            Name = "Quantum physics",
+                            StudyYearId = 322
+                        },
+                        new
+                        {
+                            Id = 3222,
+                            CourseworkPercent = 20,
+                            Name = "Thermal physics",
+                            StudyYearId = 322
+                        },
+                        new
+                        {
+                            Id = 3223,
+                            CourseworkPercent = 100,
+                            Name = "Laboratory work",
+                            StudyYearId = 322
+                        },
+                        new
+                        {
+                            Id = 3224,
+                            CourseworkPercent = 30,
+                            Name = "Light",
+                            StudyYearId = 322
+                        },
+                        new
+                        {
+                            Id = 3231,
+                            CourseworkPercent = 100,
+                            Name = "Project",
+                            StudyYearId = 323
+                        },
+                        new
+                        {
+                            Id = 3232,
+                            CourseworkPercent = 20,
+                            Name = "Particles (option)",
+                            StudyYearId = 323
+                        },
+                        new
+                        {
+                            Id = 3233,
+                            CourseworkPercent = 30,
+                            Name = "Materials (option)",
+                            StudyYearId = 323
+                        },
+                        new
+                        {
+                            Id = 3234,
+                            CourseworkPercent = 40,
+                            Name = "Medical physics (option)",
+                            StudyYearId = 323
+                        },
+                        new
+                        {
+                            Id = 3311,
+                            CourseworkPercent = 20,
+                            Name = "Mechanics",
+                            StudyYearId = 331
+                        },
+                        new
+                        {
+                            Id = 3312,
+                            CourseworkPercent = 40,
+                            Name = "Introduction to astronomy",
+                            StudyYearId = 331
+                        },
+                        new
+                        {
+                            Id = 3313,
+                            CourseworkPercent = 20,
+                            Name = "Calculus",
+                            StudyYearId = 331
+                        },
+                        new
+                        {
+                            Id = 3314,
+                            CourseworkPercent = 80,
+                            Name = "Programming for physics",
+                            StudyYearId = 331
+                        },
+                        new
+                        {
+                            Id = 3321,
+                            CourseworkPercent = 20,
+                            Name = "Quantum physics",
+                            StudyYearId = 332
+                        },
+                        new
+                        {
+                            Id = 3322,
+                            CourseworkPercent = 30,
+                            Name = "Stars",
+                            StudyYearId = 332
+                        },
+                        new
+                        {
+                            Id = 3323,
+                            CourseworkPercent = 100,
+                            Name = "Laboratory work",
+                            StudyYearId = 332
+                        },
+                        new
+                        {
+                            Id = 3324,
+                            CourseworkPercent = 30,
+                            Name = "Light",
+                            StudyYearId = 332
+                        },
+                        new
+                        {
+                            Id = 3331,
+                            CourseworkPercent = 30,
+                            Name = "Cosmology",
+                            StudyYearId = 333
+                        },
+                        new
+                        {
+                            Id = 3332,
+                            CourseworkPercent = 100,
+                            Name = "Observing",
+                            StudyYearId = 333
+                        },
+                        new
+                        {
+                            Id = 3341,
+                            CourseworkPercent = 100,
+                            Name = "Project",
+                            StudyYearId = 334
+                        },
+                        new
+                        {
+                            Id = 3342,
+                            CourseworkPercent = 30,
+                            Name = "Galaxies (option)",
+                            StudyYearId = 334
+                        },
+                        new
+                        {
+                            Id = 3343,
+                            CourseworkPercent = 20,
+                            Name = "Particles (option)",
+                            StudyYearId = 334
+                        },
+                        new
+                        {
+                            Id = 3344,
+                            CourseworkPercent = 40,
+                            Name = "Planets (option)",
+                            StudyYearId = 334
+                        },
+                        new
+                        {
+                            Id = 3411,
+                            CourseworkPercent = 20,
+                            Name = "Anatomy and physiology",
+                            StudyYearId = 341
+                        },
+                        new
+                        {
+                            Id = 3412,
+                            CourseworkPercent = 50,
+                            Name = "Human movement",
+                            StudyYearId = 341
+                        },
+                        new
+                        {
+                            Id = 3413,
+                            CourseworkPercent = 100,
+                            Name = "First placement",
+                            StudyYearId = 341
+                        },
+                        new
+                        {
+                            Id = 3414,
+                            CourseworkPercent = 70,
+                            Name = "Health and society",
+                            StudyYearId = 341
+                        },
+                        new
+                        {
+                            Id = 3421,
+                            CourseworkPercent = 50,
+                            Name = "Neurological physiotherapy",
+                            StudyYearId = 342
+                        },
+                        new
+                        {
+                            Id = 3422,
+                            CourseworkPercent = 50,
+                            Name = "Heart and lung physiotherapy",
+                            StudyYearId = 342
+                        },
+                        new
+                        {
+                            Id = 3423,
+                            CourseworkPercent = 100,
+                            Name = "Second placement",
+                            StudyYearId = 342
+                        },
+                        new
+                        {
+                            Id = 3424,
+                            CourseworkPercent = 50,
+                            Name = "Muscles and joints",
+                            StudyYearId = 342
+                        },
+                        new
+                        {
+                            Id = 3431,
+                            CourseworkPercent = 100,
+                            Name = "Dissertation",
+                            StudyYearId = 343
+                        },
+                        new
+                        {
+                            Id = 3432,
+                            CourseworkPercent = 100,
+                            Name = "Final placement",
+                            StudyYearId = 343
+                        },
+                        new
+                        {
+                            Id = 3511,
+                            CourseworkPercent = 50,
+                            Name = "Government",
+                            StudyYearId = 351
+                        },
+                        new
+                        {
+                            Id = 3512,
+                            CourseworkPercent = 50,
+                            Name = "World politics",
+                            StudyYearId = 351
+                        },
+                        new
+                        {
+                            Id = 3513,
+                            CourseworkPercent = 50,
+                            Name = "Modern Britain",
+                            StudyYearId = 351
+                        },
+                        new
+                        {
+                            Id = 3514,
+                            CourseworkPercent = 100,
+                            Name = "Political argument",
+                            StudyYearId = 351
+                        },
+                        new
+                        {
+                            Id = 3521,
+                            CourseworkPercent = 40,
+                            Name = "Political theory",
+                            StudyYearId = 352
+                        },
+                        new
+                        {
+                            Id = 3522,
+                            CourseworkPercent = 60,
+                            Name = "Diplomacy",
+                            StudyYearId = 352
+                        },
+                        new
+                        {
+                            Id = 3523,
+                            CourseworkPercent = 50,
+                            Name = "The European Union",
+                            StudyYearId = 352
+                        },
+                        new
+                        {
+                            Id = 3524,
+                            CourseworkPercent = 50,
+                            Name = "War and peace",
+                            StudyYearId = 352
+                        },
+                        new
+                        {
+                            Id = 3531,
+                            CourseworkPercent = 100,
+                            Name = "Dissertation",
+                            StudyYearId = 353
+                        },
+                        new
+                        {
+                            Id = 3532,
+                            CourseworkPercent = 60,
+                            Name = "Politics of the sea (option)",
+                            StudyYearId = 353
+                        },
+                        new
+                        {
+                            Id = 3533,
+                            CourseworkPercent = 60,
+                            Name = "Public policy (option)",
+                            StudyYearId = 353
+                        },
+                        new
+                        {
+                            Id = 3534,
+                            CourseworkPercent = 50,
+                            Name = "Human rights (option)",
+                            StudyYearId = 353
+                        },
+                        new
+                        {
+                            Id = 3611,
+                            CourseworkPercent = 100,
+                            Name = "Drawing",
+                            StudyYearId = 361
+                        },
+                        new
+                        {
+                            Id = 3612,
+                            CourseworkPercent = 80,
+                            Name = "Materials",
+                            StudyYearId = 361
+                        },
+                        new
+                        {
+                            Id = 3613,
+                            CourseworkPercent = 100,
+                            Name = "Workshop practice",
+                            StudyYearId = 361
+                        },
+                        new
+                        {
+                            Id = 3614,
+                            CourseworkPercent = 100,
+                            Name = "Sketching and model making",
+                            StudyYearId = 361
+                        },
+                        new
+                        {
+                            Id = 3621,
+                            CourseworkPercent = 100,
+                            Name = "Furniture",
+                            StudyYearId = 362
+                        },
+                        new
+                        {
+                            Id = 3622,
+                            CourseworkPercent = 100,
+                            Name = "Computer-aided design",
+                            StudyYearId = 362
+                        },
+                        new
+                        {
+                            Id = 3623,
+                            CourseworkPercent = 100,
+                            Name = "Design for repair",
+                            StudyYearId = 362
+                        },
+                        new
+                        {
+                            Id = 3631,
+                            CourseworkPercent = 100,
+                            Name = "Final show",
+                            StudyYearId = 363
+                        },
+                        new
+                        {
+                            Id = 3632,
+                            CourseworkPercent = 100,
+                            Name = "Essay",
+                            StudyYearId = 363
+                        },
+                        new
+                        {
+                            Id = 3633,
+                            CourseworkPercent = 100,
+                            Name = "Working for a client (option)",
+                            StudyYearId = 363
+                        },
+                        new
+                        {
+                            Id = 3634,
+                            CourseworkPercent = 100,
+                            Name = "Design and ageing (option)",
+                            StudyYearId = 363
+                        },
+                        new
+                        {
+                            Id = 3711,
+                            CourseworkPercent = 30,
+                            Name = "Introduction to psychology",
+                            StudyYearId = 371
+                        },
+                        new
+                        {
+                            Id = 3712,
+                            CourseworkPercent = 80,
+                            Name = "Research methods",
+                            StudyYearId = 371
+                        },
+                        new
+                        {
+                            Id = 3713,
+                            CourseworkPercent = 40,
+                            Name = "Statistics",
+                            StudyYearId = 371
+                        },
+                        new
+                        {
+                            Id = 3714,
+                            CourseworkPercent = 30,
+                            Name = "Brain and behaviour",
+                            StudyYearId = 371
+                        },
+                        new
+                        {
+                            Id = 3721,
+                            CourseworkPercent = 40,
+                            Name = "Memory",
+                            StudyYearId = 372
+                        },
+                        new
+                        {
+                            Id = 3722,
+                            CourseworkPercent = 50,
+                            Name = "Social psychology",
+                            StudyYearId = 372
+                        },
+                        new
+                        {
+                            Id = 3723,
+                            CourseworkPercent = 50,
+                            Name = "How children develop",
+                            StudyYearId = 372
+                        },
+                        new
+                        {
+                            Id = 3724,
+                            CourseworkPercent = 50,
+                            Name = "Mental health",
+                            StudyYearId = 372
+                        },
+                        new
+                        {
+                            Id = 3731,
+                            CourseworkPercent = 100,
+                            Name = "Dissertation",
+                            StudyYearId = 373
+                        },
+                        new
+                        {
+                            Id = 3732,
+                            CourseworkPercent = 50,
+                            Name = "Sleep (option)",
+                            StudyYearId = 373
+                        },
+                        new
+                        {
+                            Id = 3733,
+                            CourseworkPercent = 60,
+                            Name = "Psychology at work (option)",
+                            StudyYearId = 373
+                        },
+                        new
+                        {
+                            Id = 3734,
+                            CourseworkPercent = 50,
+                            Name = "Language and thought (option)",
+                            StudyYearId = 373
+                        },
+                        new
+                        {
+                            Id = 3811,
+                            CourseworkPercent = 30,
+                            Name = "Introduction to psychology",
+                            StudyYearId = 381
+                        },
+                        new
+                        {
+                            Id = 3812,
+                            CourseworkPercent = 80,
+                            Name = "Research methods",
+                            StudyYearId = 381
+                        },
+                        new
+                        {
+                            Id = 3813,
+                            CourseworkPercent = 60,
+                            Name = "Crime and society",
+                            StudyYearId = 381
+                        },
+                        new
+                        {
+                            Id = 3814,
+                            CourseworkPercent = 30,
+                            Name = "Brain and behaviour",
+                            StudyYearId = 381
+                        },
+                        new
+                        {
+                            Id = 3821,
+                            CourseworkPercent = 50,
+                            Name = "Social psychology",
+                            StudyYearId = 382
+                        },
+                        new
+                        {
+                            Id = 3822,
+                            CourseworkPercent = 60,
+                            Name = "Victims",
+                            StudyYearId = 382
+                        },
+                        new
+                        {
+                            Id = 3823,
+                            CourseworkPercent = 60,
+                            Name = "Policing",
+                            StudyYearId = 382
+                        },
+                        new
+                        {
+                            Id = 3824,
+                            CourseworkPercent = 50,
+                            Name = "Mental health",
+                            StudyYearId = 382
+                        },
+                        new
+                        {
+                            Id = 3831,
+                            CourseworkPercent = 100,
+                            Name = "Dissertation",
+                            StudyYearId = 383
+                        },
+                        new
+                        {
+                            Id = 3832,
+                            CourseworkPercent = 50,
+                            Name = "Witnesses and memory (option)",
+                            StudyYearId = 383
+                        },
+                        new
+                        {
+                            Id = 3833,
+                            CourseworkPercent = 60,
+                            Name = "Prisons (option)",
+                            StudyYearId = 383
+                        },
+                        new
+                        {
+                            Id = 3834,
+                            CourseworkPercent = 60,
+                            Name = "Young people and crime (option)",
+                            StudyYearId = 383
                         });
                 });
 
@@ -219,49 +3872,701 @@ namespace Aldermouth.Web.Data.Migrations
                     b.Property<int>("CourseId")
                         .HasColumnType("int");
 
-                    b.Property<int>("LengthInYears")
+                    b.Property<int>("NearbyId")
                         .HasColumnType("int");
-
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(300)
-                        .HasColumnType("nvarchar(300)");
-
-                    b.Property<string>("Slug")
-                        .IsRequired()
-                        .HasMaxLength(300)
-                        .HasColumnType("nvarchar(300)");
 
                     b.HasKey("Id");
 
                     b.HasIndex("CourseId");
+
+                    b.HasIndex("NearbyId");
 
                     b.ToTable("NearbyCourses");
 
                     b.HasData(
                         new
                         {
-                            Id = 1,
+                            Id = 11,
                             CourseId = 1,
-                            LengthInYears = 4,
-                            Name = "Computer Science with a Year in Industry",
-                            Slug = "computer-science-with-a-year-in-industry"
+                            NearbyId = 10
                         },
                         new
                         {
-                            Id = 2,
+                            Id = 12,
                             CourseId = 1,
-                            LengthInYears = 3,
-                            Name = "Data Science",
-                            Slug = "data-science"
+                            NearbyId = 12
                         },
                         new
                         {
-                            Id = 3,
+                            Id = 13,
                             CourseId = 1,
-                            LengthInYears = 3,
-                            Name = "Mathematics and Computer Science",
-                            Slug = "mathematics-and-computer-science"
+                            NearbyId = 28
+                        },
+                        new
+                        {
+                            Id = 21,
+                            CourseId = 2,
+                            NearbyId = 13
+                        },
+                        new
+                        {
+                            Id = 22,
+                            CourseId = 2,
+                            NearbyId = 7
+                        },
+                        new
+                        {
+                            Id = 23,
+                            CourseId = 2,
+                            NearbyId = 27
+                        },
+                        new
+                        {
+                            Id = 31,
+                            CourseId = 3,
+                            NearbyId = 30
+                        },
+                        new
+                        {
+                            Id = 32,
+                            CourseId = 3,
+                            NearbyId = 34
+                        },
+                        new
+                        {
+                            Id = 33,
+                            CourseId = 3,
+                            NearbyId = 37
+                        },
+                        new
+                        {
+                            Id = 41,
+                            CourseId = 4,
+                            NearbyId = 1
+                        },
+                        new
+                        {
+                            Id = 42,
+                            CourseId = 4,
+                            NearbyId = 12
+                        },
+                        new
+                        {
+                            Id = 43,
+                            CourseId = 4,
+                            NearbyId = 28
+                        },
+                        new
+                        {
+                            Id = 51,
+                            CourseId = 5,
+                            NearbyId = 6
+                        },
+                        new
+                        {
+                            Id = 52,
+                            CourseId = 5,
+                            NearbyId = 26
+                        },
+                        new
+                        {
+                            Id = 53,
+                            CourseId = 5,
+                            NearbyId = 34
+                        },
+                        new
+                        {
+                            Id = 61,
+                            CourseId = 6,
+                            NearbyId = 26
+                        },
+                        new
+                        {
+                            Id = 62,
+                            CourseId = 6,
+                            NearbyId = 5
+                        },
+                        new
+                        {
+                            Id = 63,
+                            CourseId = 6,
+                            NearbyId = 17
+                        },
+                        new
+                        {
+                            Id = 71,
+                            CourseId = 7,
+                            NearbyId = 2
+                        },
+                        new
+                        {
+                            Id = 72,
+                            CourseId = 7,
+                            NearbyId = 13
+                        },
+                        new
+                        {
+                            Id = 73,
+                            CourseId = 7,
+                            NearbyId = 35
+                        },
+                        new
+                        {
+                            Id = 81,
+                            CourseId = 8,
+                            NearbyId = 9
+                        },
+                        new
+                        {
+                            Id = 82,
+                            CourseId = 8,
+                            NearbyId = 29
+                        },
+                        new
+                        {
+                            Id = 83,
+                            CourseId = 8,
+                            NearbyId = 20
+                        },
+                        new
+                        {
+                            Id = 91,
+                            CourseId = 9,
+                            NearbyId = 8
+                        },
+                        new
+                        {
+                            Id = 92,
+                            CourseId = 9,
+                            NearbyId = 31
+                        },
+                        new
+                        {
+                            Id = 93,
+                            CourseId = 9,
+                            NearbyId = 17
+                        },
+                        new
+                        {
+                            Id = 101,
+                            CourseId = 10,
+                            NearbyId = 1
+                        },
+                        new
+                        {
+                            Id = 102,
+                            CourseId = 10,
+                            NearbyId = 11
+                        },
+                        new
+                        {
+                            Id = 103,
+                            CourseId = 10,
+                            NearbyId = 12
+                        },
+                        new
+                        {
+                            Id = 111,
+                            CourseId = 11,
+                            NearbyId = 1
+                        },
+                        new
+                        {
+                            Id = 112,
+                            CourseId = 11,
+                            NearbyId = 10
+                        },
+                        new
+                        {
+                            Id = 113,
+                            CourseId = 11,
+                            NearbyId = 38
+                        },
+                        new
+                        {
+                            Id = 121,
+                            CourseId = 12,
+                            NearbyId = 1
+                        },
+                        new
+                        {
+                            Id = 122,
+                            CourseId = 12,
+                            NearbyId = 27
+                        },
+                        new
+                        {
+                            Id = 123,
+                            CourseId = 12,
+                            NearbyId = 4
+                        },
+                        new
+                        {
+                            Id = 131,
+                            CourseId = 13,
+                            NearbyId = 2
+                        },
+                        new
+                        {
+                            Id = 132,
+                            CourseId = 13,
+                            NearbyId = 35
+                        },
+                        new
+                        {
+                            Id = 133,
+                            CourseId = 13,
+                            NearbyId = 27
+                        },
+                        new
+                        {
+                            Id = 141,
+                            CourseId = 14,
+                            NearbyId = 29
+                        },
+                        new
+                        {
+                            Id = 142,
+                            CourseId = 14,
+                            NearbyId = 1
+                        },
+                        new
+                        {
+                            Id = 143,
+                            CourseId = 14,
+                            NearbyId = 32
+                        },
+                        new
+                        {
+                            Id = 151,
+                            CourseId = 15,
+                            NearbyId = 16
+                        },
+                        new
+                        {
+                            Id = 152,
+                            CourseId = 15,
+                            NearbyId = 22
+                        },
+                        new
+                        {
+                            Id = 153,
+                            CourseId = 15,
+                            NearbyId = 19
+                        },
+                        new
+                        {
+                            Id = 161,
+                            CourseId = 16,
+                            NearbyId = 15
+                        },
+                        new
+                        {
+                            Id = 162,
+                            CourseId = 16,
+                            NearbyId = 19
+                        },
+                        new
+                        {
+                            Id = 163,
+                            CourseId = 16,
+                            NearbyId = 22
+                        },
+                        new
+                        {
+                            Id = 171,
+                            CourseId = 17,
+                            NearbyId = 20
+                        },
+                        new
+                        {
+                            Id = 172,
+                            CourseId = 17,
+                            NearbyId = 31
+                        },
+                        new
+                        {
+                            Id = 173,
+                            CourseId = 17,
+                            NearbyId = 6
+                        },
+                        new
+                        {
+                            Id = 181,
+                            CourseId = 18,
+                            NearbyId = 21
+                        },
+                        new
+                        {
+                            Id = 182,
+                            CourseId = 18,
+                            NearbyId = 36
+                        },
+                        new
+                        {
+                            Id = 183,
+                            CourseId = 18,
+                            NearbyId = 15
+                        },
+                        new
+                        {
+                            Id = 191,
+                            CourseId = 19,
+                            NearbyId = 15
+                        },
+                        new
+                        {
+                            Id = 192,
+                            CourseId = 19,
+                            NearbyId = 25
+                        },
+                        new
+                        {
+                            Id = 193,
+                            CourseId = 19,
+                            NearbyId = 35
+                        },
+                        new
+                        {
+                            Id = 201,
+                            CourseId = 20,
+                            NearbyId = 17
+                        },
+                        new
+                        {
+                            Id = 202,
+                            CourseId = 20,
+                            NearbyId = 31
+                        },
+                        new
+                        {
+                            Id = 203,
+                            CourseId = 20,
+                            NearbyId = 22
+                        },
+                        new
+                        {
+                            Id = 211,
+                            CourseId = 21,
+                            NearbyId = 18
+                        },
+                        new
+                        {
+                            Id = 212,
+                            CourseId = 21,
+                            NearbyId = 36
+                        },
+                        new
+                        {
+                            Id = 213,
+                            CourseId = 21,
+                            NearbyId = 1
+                        },
+                        new
+                        {
+                            Id = 221,
+                            CourseId = 22,
+                            NearbyId = 23
+                        },
+                        new
+                        {
+                            Id = 222,
+                            CourseId = 22,
+                            NearbyId = 15
+                        },
+                        new
+                        {
+                            Id = 223,
+                            CourseId = 22,
+                            NearbyId = 35
+                        },
+                        new
+                        {
+                            Id = 231,
+                            CourseId = 23,
+                            NearbyId = 22
+                        },
+                        new
+                        {
+                            Id = 232,
+                            CourseId = 23,
+                            NearbyId = 35
+                        },
+                        new
+                        {
+                            Id = 233,
+                            CourseId = 23,
+                            NearbyId = 24
+                        },
+                        new
+                        {
+                            Id = 241,
+                            CourseId = 24,
+                            NearbyId = 25
+                        },
+                        new
+                        {
+                            Id = 242,
+                            CourseId = 24,
+                            NearbyId = 23
+                        },
+                        new
+                        {
+                            Id = 243,
+                            CourseId = 24,
+                            NearbyId = 35
+                        },
+                        new
+                        {
+                            Id = 251,
+                            CourseId = 25,
+                            NearbyId = 24
+                        },
+                        new
+                        {
+                            Id = 252,
+                            CourseId = 25,
+                            NearbyId = 19
+                        },
+                        new
+                        {
+                            Id = 253,
+                            CourseId = 25,
+                            NearbyId = 35
+                        },
+                        new
+                        {
+                            Id = 261,
+                            CourseId = 26,
+                            NearbyId = 6
+                        },
+                        new
+                        {
+                            Id = 262,
+                            CourseId = 26,
+                            NearbyId = 31
+                        },
+                        new
+                        {
+                            Id = 263,
+                            CourseId = 26,
+                            NearbyId = 17
+                        },
+                        new
+                        {
+                            Id = 271,
+                            CourseId = 27,
+                            NearbyId = 28
+                        },
+                        new
+                        {
+                            Id = 272,
+                            CourseId = 27,
+                            NearbyId = 32
+                        },
+                        new
+                        {
+                            Id = 273,
+                            CourseId = 27,
+                            NearbyId = 12
+                        },
+                        new
+                        {
+                            Id = 281,
+                            CourseId = 28,
+                            NearbyId = 1
+                        },
+                        new
+                        {
+                            Id = 282,
+                            CourseId = 28,
+                            NearbyId = 27
+                        },
+                        new
+                        {
+                            Id = 283,
+                            CourseId = 28,
+                            NearbyId = 12
+                        },
+                        new
+                        {
+                            Id = 291,
+                            CourseId = 29,
+                            NearbyId = 14
+                        },
+                        new
+                        {
+                            Id = 292,
+                            CourseId = 29,
+                            NearbyId = 8
+                        },
+                        new
+                        {
+                            Id = 293,
+                            CourseId = 29,
+                            NearbyId = 36
+                        },
+                        new
+                        {
+                            Id = 301,
+                            CourseId = 30,
+                            NearbyId = 3
+                        },
+                        new
+                        {
+                            Id = 302,
+                            CourseId = 30,
+                            NearbyId = 37
+                        },
+                        new
+                        {
+                            Id = 303,
+                            CourseId = 30,
+                            NearbyId = 34
+                        },
+                        new
+                        {
+                            Id = 311,
+                            CourseId = 31,
+                            NearbyId = 26
+                        },
+                        new
+                        {
+                            Id = 312,
+                            CourseId = 31,
+                            NearbyId = 17
+                        },
+                        new
+                        {
+                            Id = 313,
+                            CourseId = 31,
+                            NearbyId = 9
+                        },
+                        new
+                        {
+                            Id = 321,
+                            CourseId = 32,
+                            NearbyId = 33
+                        },
+                        new
+                        {
+                            Id = 322,
+                            CourseId = 32,
+                            NearbyId = 27
+                        },
+                        new
+                        {
+                            Id = 323,
+                            CourseId = 32,
+                            NearbyId = 14
+                        },
+                        new
+                        {
+                            Id = 331,
+                            CourseId = 33,
+                            NearbyId = 32
+                        },
+                        new
+                        {
+                            Id = 332,
+                            CourseId = 33,
+                            NearbyId = 27
+                        },
+                        new
+                        {
+                            Id = 333,
+                            CourseId = 33,
+                            NearbyId = 31
+                        },
+                        new
+                        {
+                            Id = 341,
+                            CourseId = 34,
+                            NearbyId = 3
+                        },
+                        new
+                        {
+                            Id = 342,
+                            CourseId = 34,
+                            NearbyId = 37
+                        },
+                        new
+                        {
+                            Id = 343,
+                            CourseId = 34,
+                            NearbyId = 6
+                        },
+                        new
+                        {
+                            Id = 351,
+                            CourseId = 35,
+                            NearbyId = 23
+                        },
+                        new
+                        {
+                            Id = 352,
+                            CourseId = 35,
+                            NearbyId = 13
+                        },
+                        new
+                        {
+                            Id = 353,
+                            CourseId = 35,
+                            NearbyId = 24
+                        },
+                        new
+                        {
+                            Id = 361,
+                            CourseId = 36,
+                            NearbyId = 18
+                        },
+                        new
+                        {
+                            Id = 362,
+                            CourseId = 36,
+                            NearbyId = 21
+                        },
+                        new
+                        {
+                            Id = 363,
+                            CourseId = 36,
+                            NearbyId = 29
+                        },
+                        new
+                        {
+                            Id = 371,
+                            CourseId = 37,
+                            NearbyId = 38
+                        },
+                        new
+                        {
+                            Id = 372,
+                            CourseId = 37,
+                            NearbyId = 30
+                        },
+                        new
+                        {
+                            Id = 373,
+                            CourseId = 37,
+                            NearbyId = 6
+                        },
+                        new
+                        {
+                            Id = 381,
+                            CourseId = 38,
+                            NearbyId = 37
+                        },
+                        new
+                        {
+                            Id = 382,
+                            CourseId = 38,
+                            NearbyId = 24
+                        },
+                        new
+                        {
+                            Id = 383,
+                            CourseId = 38,
+                            NearbyId = 35
                         });
                 });
 
@@ -305,7 +4610,7 @@ namespace Aldermouth.Web.Data.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
+                            Id = 11,
                             CourseId = 1,
                             Exam = "A levels",
                             Grades = "AAB, with an A in Maths",
@@ -314,7 +4619,7 @@ namespace Aldermouth.Web.Data.Migrations
                         },
                         new
                         {
-                            Id = 2,
+                            Id = 12,
                             CourseId = 1,
                             Exam = "BTEC",
                             Grades = "DD, plus an A in A level Maths",
@@ -323,7 +4628,7 @@ namespace Aldermouth.Web.Data.Migrations
                         },
                         new
                         {
-                            Id = 3,
+                            Id = 13,
                             CourseId = 1,
                             Exam = "International Baccalaureate",
                             Grades = "34 points, with 6 in Higher Level Maths",
@@ -332,10 +4637,1342 @@ namespace Aldermouth.Web.Data.Migrations
                         },
                         new
                         {
-                            Id = 4,
+                            Id = 14,
                             CourseId = 1,
                             Exam = "Scottish Highers",
                             Grades = "AAAAB, with Advanced Higher Maths at A",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            CourseId = 2,
+                            Exam = "A levels",
+                            Grades = "ABB, with a B in Maths",
+                            Note = "If you live in a priority area, or have been in care, the offer is BBB, still with a B in Maths.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            CourseId = 2,
+                            Exam = "BTEC",
+                            Grades = "DD, plus a B in A level Maths",
+                            Note = "We take the National Diploma in Business.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            CourseId = 2,
+                            Exam = "International Baccalaureate",
+                            Grades = "32 points, with 5 in Higher Level Maths",
+                            Note = "Either Maths course is fine, as long as it is at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 24,
+                            CourseId = 2,
+                            Exam = "Scottish Highers",
+                            Grades = "AAABB, with Advanced Higher Maths at B",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            CourseId = 3,
+                            Exam = "A levels",
+                            Grades = "BBB",
+                            Note = "If you live in a priority area, or have been in care, the offer is BBC.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            CourseId = 3,
+                            Exam = "BTEC",
+                            Grades = "DMM",
+                            Note = "We take the National Extended Diploma in Health and Social Care or Applied Science.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            CourseId = 3,
+                            Exam = "International Baccalaureate",
+                            Grades = "30 points",
+                            Note = "Any subjects count, as long as three are at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 34,
+                            CourseId = 3,
+                            Exam = "Scottish Highers",
+                            Grades = "AABBB",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 41,
+                            CourseId = 4,
+                            Exam = "A levels",
+                            Grades = "AAA, with an A in Maths",
+                            Note = "If you live in a priority area, or have been in care, the offer is AAB, still with an A in Maths.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 42,
+                            CourseId = 4,
+                            Exam = "BTEC",
+                            Grades = "D*D, plus an A in A level Maths",
+                            Note = "We take the National Diploma in Computing, Engineering or IT.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 43,
+                            CourseId = 4,
+                            Exam = "International Baccalaureate",
+                            Grades = "36 points, with 6 in Higher Level Maths",
+                            Note = "Either Maths course is fine, as long as it is at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 44,
+                            CourseId = 4,
+                            Exam = "Scottish Highers",
+                            Grades = "AAAAA, with Advanced Higher Maths at A",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 51,
+                            CourseId = 5,
+                            Exam = "A levels",
+                            Grades = "AAB, with an A in Chemistry",
+                            Note = "If you live in a priority area, or have been in care, the offer is ABB, still with an A in Chemistry.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 52,
+                            CourseId = 5,
+                            Exam = "BTEC",
+                            Grades = "DD, plus an A in A level Chemistry",
+                            Note = "We take the National Diploma in Applied Science.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 53,
+                            CourseId = 5,
+                            Exam = "International Baccalaureate",
+                            Grades = "34 points, with 6 in Higher Level Chemistry",
+                            Note = "Your other two Higher Level subjects can be anything.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 54,
+                            CourseId = 5,
+                            Exam = "Scottish Highers",
+                            Grades = "AAAAB, with Advanced Higher Chemistry at A",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 61,
+                            CourseId = 6,
+                            Exam = "A levels",
+                            Grades = "ABB, with a B in Biology",
+                            Note = "If you live in a priority area, or have been in care, the offer is BBB, still with a B in Biology.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 62,
+                            CourseId = 6,
+                            Exam = "BTEC",
+                            Grades = "DD, plus a B in A level Biology",
+                            Note = "We take the National Diploma in Applied Science.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 63,
+                            CourseId = 6,
+                            Exam = "International Baccalaureate",
+                            Grades = "32 points, with 5 in Higher Level Biology",
+                            Note = "Your other two Higher Level subjects can be anything.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 64,
+                            CourseId = 6,
+                            Exam = "Scottish Highers",
+                            Grades = "AAABB, with Advanced Higher Biology at B",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 71,
+                            CourseId = 7,
+                            Exam = "A levels",
+                            Grades = "ABB",
+                            Note = "If you live in a priority area, or have been in care, the offer is BBB.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 72,
+                            CourseId = 7,
+                            Exam = "BTEC",
+                            Grades = "DDM",
+                            Note = "We take the National Extended Diploma in Business.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 73,
+                            CourseId = 7,
+                            Exam = "International Baccalaureate",
+                            Grades = "32 points",
+                            Note = "Any subjects count, as long as three are at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 74,
+                            CourseId = 7,
+                            Exam = "Scottish Highers",
+                            Grades = "AAABB",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 81,
+                            CourseId = 8,
+                            Exam = "A levels",
+                            Grades = "ABB, with a B in Maths",
+                            Note = "If you live in a priority area, or have been in care, the offer is BBB, still with a B in Maths.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 82,
+                            CourseId = 8,
+                            Exam = "BTEC",
+                            Grades = "DD, plus a B in A level Maths",
+                            Note = "We take the National Diploma in Engineering.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 83,
+                            CourseId = 8,
+                            Exam = "International Baccalaureate",
+                            Grades = "32 points, with 5 in Higher Level Maths",
+                            Note = "Either Maths course is fine, as long as it is at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 84,
+                            CourseId = 8,
+                            Exam = "Scottish Highers",
+                            Grades = "AAABB, with Advanced Higher Maths at B",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 91,
+                            CourseId = 9,
+                            Exam = "A levels",
+                            Grades = "ABB, with a B in Maths",
+                            Note = "If you live in a priority area, or have been in care, the offer is BBB, still with a B in Maths.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 92,
+                            CourseId = 9,
+                            Exam = "BTEC",
+                            Grades = "DD, plus a B in A level Maths",
+                            Note = "We take the National Diploma in Engineering.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 93,
+                            CourseId = 9,
+                            Exam = "International Baccalaureate",
+                            Grades = "32 points, with 5 in Higher Level Maths",
+                            Note = "Either Maths course is fine, as long as it is at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 94,
+                            CourseId = 9,
+                            Exam = "Scottish Highers",
+                            Grades = "AAABB, with Advanced Higher Maths at B",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 101,
+                            CourseId = 10,
+                            Exam = "A levels",
+                            Grades = "AAB, with an A in Maths",
+                            Note = "If you live in a priority area, or have been in care, the offer is ABB, still with an A in Maths.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 102,
+                            CourseId = 10,
+                            Exam = "BTEC",
+                            Grades = "DD, plus an A in A level Maths",
+                            Note = "We take the National Diploma in Computing, Engineering or IT.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 103,
+                            CourseId = 10,
+                            Exam = "International Baccalaureate",
+                            Grades = "34 points, with 6 in Higher Level Maths",
+                            Note = "Either Maths course is fine, as long as it is at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 104,
+                            CourseId = 10,
+                            Exam = "Scottish Highers",
+                            Grades = "AAAAB, with Advanced Higher Maths at A",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 111,
+                            CourseId = 11,
+                            Exam = "A levels",
+                            Grades = "ABB",
+                            Note = "If you live in a priority area, or have been in care, the offer is BBB.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 112,
+                            CourseId = 11,
+                            Exam = "BTEC",
+                            Grades = "DDM",
+                            Note = "We take the National Extended Diploma in Computing, Engineering or IT.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 113,
+                            CourseId = 11,
+                            Exam = "International Baccalaureate",
+                            Grades = "32 points",
+                            Note = "Any subjects count, as long as three are at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 114,
+                            CourseId = 11,
+                            Exam = "Scottish Highers",
+                            Grades = "AAABB",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 121,
+                            CourseId = 12,
+                            Exam = "A levels",
+                            Grades = "AAB, with an A in Maths",
+                            Note = "If you live in a priority area, or have been in care, the offer is ABB, still with an A in Maths.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 122,
+                            CourseId = 12,
+                            Exam = "BTEC",
+                            Grades = "DD, plus an A in A level Maths",
+                            Note = "We take the National Diploma in Computing, Engineering or IT.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 123,
+                            CourseId = 12,
+                            Exam = "International Baccalaureate",
+                            Grades = "34 points, with 6 in Higher Level Maths",
+                            Note = "Either Maths course is fine, as long as it is at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 124,
+                            CourseId = 12,
+                            Exam = "Scottish Highers",
+                            Grades = "AAAAB, with Advanced Higher Maths at A",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 131,
+                            CourseId = 13,
+                            Exam = "A levels",
+                            Grades = "AAB, with an A in Maths",
+                            Note = "If you live in a priority area, or have been in care, the offer is ABB, still with an A in Maths.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 132,
+                            CourseId = 13,
+                            Exam = "BTEC",
+                            Grades = "DD, plus an A in A level Maths",
+                            Note = "We take the National Diploma in Business.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 133,
+                            CourseId = 13,
+                            Exam = "International Baccalaureate",
+                            Grades = "34 points, with 6 in Higher Level Maths",
+                            Note = "Either Maths course is fine, as long as it is at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 134,
+                            CourseId = 13,
+                            Exam = "Scottish Highers",
+                            Grades = "AAAAB, with Advanced Higher Maths at A",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 141,
+                            CourseId = 14,
+                            Exam = "A levels",
+                            Grades = "AAB, with an A in Maths",
+                            Note = "If you live in a priority area, or have been in care, the offer is ABB, still with an A in Maths.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 142,
+                            CourseId = 14,
+                            Exam = "BTEC",
+                            Grades = "DD, plus an A in A level Maths",
+                            Note = "We take the National Diploma in Engineering.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 143,
+                            CourseId = 14,
+                            Exam = "International Baccalaureate",
+                            Grades = "34 points, with 6 in Higher Level Maths",
+                            Note = "Either Maths course is fine, as long as it is at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 144,
+                            CourseId = 14,
+                            Exam = "Scottish Highers",
+                            Grades = "AAAAB, with Advanced Higher Maths at A",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 151,
+                            CourseId = 15,
+                            Exam = "A levels",
+                            Grades = "ABB, with a B in English Literature",
+                            Note = "If you live in a priority area, or have been in care, the offer is BBB, still with a B in English Literature.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 152,
+                            CourseId = 15,
+                            Exam = "BTEC",
+                            Grades = "DD, plus a B in A level English Literature",
+                            Note = "We take the National Diploma in any subject.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 153,
+                            CourseId = 15,
+                            Exam = "International Baccalaureate",
+                            Grades = "32 points, with 5 in Higher Level English",
+                            Note = "Your other two Higher Level subjects can be anything.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 154,
+                            CourseId = 15,
+                            Exam = "Scottish Highers",
+                            Grades = "AAABB, with Advanced Higher English at B",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 161,
+                            CourseId = 16,
+                            Exam = "A levels",
+                            Grades = "ABB, with a B in English Literature",
+                            Note = "If you live in a priority area, or have been in care, the offer is BBB, still with a B in English Literature.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 162,
+                            CourseId = 16,
+                            Exam = "BTEC",
+                            Grades = "DD, plus a B in A level English Literature",
+                            Note = "We take the National Diploma in any subject.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 163,
+                            CourseId = 16,
+                            Exam = "International Baccalaureate",
+                            Grades = "32 points, with 5 in Higher Level English",
+                            Note = "Your other two Higher Level subjects can be anything.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 164,
+                            CourseId = 16,
+                            Exam = "Scottish Highers",
+                            Grades = "AAABB, with Advanced Higher English at B",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 171,
+                            CourseId = 17,
+                            Exam = "A levels",
+                            Grades = "BBB",
+                            Note = "If you live in a priority area, or have been in care, the offer is BBC.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 172,
+                            CourseId = 17,
+                            Exam = "BTEC",
+                            Grades = "DMM",
+                            Note = "We take the National Extended Diploma in Applied Science.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 173,
+                            CourseId = 17,
+                            Exam = "International Baccalaureate",
+                            Grades = "30 points",
+                            Note = "Any subjects count, as long as three are at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 174,
+                            CourseId = 17,
+                            Exam = "Scottish Highers",
+                            Grades = "AABBB",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 181,
+                            CourseId = 18,
+                            Exam = "A levels",
+                            Grades = "BBC",
+                            Note = "If you live in a priority area, or have been in care, the offer is BCC.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 182,
+                            CourseId = 18,
+                            Exam = "BTEC",
+                            Grades = "MMM",
+                            Note = "We take the National Extended Diploma in Art and Design.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 183,
+                            CourseId = 18,
+                            Exam = "International Baccalaureate",
+                            Grades = "28 points",
+                            Note = "Any subjects count, as long as three are at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 184,
+                            CourseId = 18,
+                            Exam = "Scottish Highers",
+                            Grades = "ABBBB",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 191,
+                            CourseId = 19,
+                            Exam = "A levels",
+                            Grades = "BBB, with a B in French or Spanish",
+                            Note = "If you live in a priority area, or have been in care, the offer is BBC, still with a B in French or Spanish.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 192,
+                            CourseId = 19,
+                            Exam = "BTEC",
+                            Grades = "DM, plus a B in A level French or Spanish",
+                            Note = "We take the National Diploma in any subject.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 193,
+                            CourseId = 19,
+                            Exam = "International Baccalaureate",
+                            Grades = "30 points, with 5 in Higher Level French or Spanish",
+                            Note = "Your other two Higher Level subjects can be anything.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 194,
+                            CourseId = 19,
+                            Exam = "Scottish Highers",
+                            Grades = "AABBB, with Advanced Higher French or Spanish at B",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 201,
+                            CourseId = 20,
+                            Exam = "A levels",
+                            Grades = "ABB, with a B in Geography",
+                            Note = "If you live in a priority area, or have been in care, the offer is BBB, still with a B in Geography.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 202,
+                            CourseId = 20,
+                            Exam = "BTEC",
+                            Grades = "DD, plus a B in A level Geography",
+                            Note = "We take the National Diploma in Applied Science.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 203,
+                            CourseId = 20,
+                            Exam = "International Baccalaureate",
+                            Grades = "32 points, with 5 in Higher Level Geography",
+                            Note = "Your other two Higher Level subjects can be anything.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 204,
+                            CourseId = 20,
+                            Exam = "Scottish Highers",
+                            Grades = "AAABB, with Advanced Higher Geography at B",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 211,
+                            CourseId = 21,
+                            Exam = "A levels",
+                            Grades = "BBC",
+                            Note = "If you live in a priority area, or have been in care, the offer is BCC.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 212,
+                            CourseId = 21,
+                            Exam = "BTEC",
+                            Grades = "MMM",
+                            Note = "We take the National Extended Diploma in Art and Design.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 213,
+                            CourseId = 21,
+                            Exam = "International Baccalaureate",
+                            Grades = "28 points",
+                            Note = "Any subjects count, as long as three are at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 214,
+                            CourseId = 21,
+                            Exam = "Scottish Highers",
+                            Grades = "ABBBB",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 221,
+                            CourseId = 22,
+                            Exam = "A levels",
+                            Grades = "ABB, with a B in History",
+                            Note = "If you live in a priority area, or have been in care, the offer is BBB, still with a B in History.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 222,
+                            CourseId = 22,
+                            Exam = "BTEC",
+                            Grades = "DD, plus a B in A level History",
+                            Note = "We take the National Diploma in any subject.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 223,
+                            CourseId = 22,
+                            Exam = "International Baccalaureate",
+                            Grades = "32 points, with 5 in Higher Level History",
+                            Note = "Your other two Higher Level subjects can be anything.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 224,
+                            CourseId = 22,
+                            Exam = "Scottish Highers",
+                            Grades = "AAABB, with Advanced Higher History at B",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 231,
+                            CourseId = 23,
+                            Exam = "A levels",
+                            Grades = "ABB, with a B in History",
+                            Note = "If you live in a priority area, or have been in care, the offer is BBB, still with a B in History.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 232,
+                            CourseId = 23,
+                            Exam = "BTEC",
+                            Grades = "DD, plus a B in A level History",
+                            Note = "We take the National Diploma in any subject.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 233,
+                            CourseId = 23,
+                            Exam = "International Baccalaureate",
+                            Grades = "32 points, with 5 in Higher Level History",
+                            Note = "Your other two Higher Level subjects can be anything.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 234,
+                            CourseId = 23,
+                            Exam = "Scottish Highers",
+                            Grades = "AAABB, with Advanced Higher History at B",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 241,
+                            CourseId = 24,
+                            Exam = "A levels",
+                            Grades = "AAB",
+                            Note = "If you live in a priority area, or have been in care, the offer is ABB.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 242,
+                            CourseId = 24,
+                            Exam = "BTEC",
+                            Grades = "DDD",
+                            Note = "We take the National Extended Diploma in any subject.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 243,
+                            CourseId = 24,
+                            Exam = "International Baccalaureate",
+                            Grades = "34 points",
+                            Note = "Any subjects count, as long as three are at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 244,
+                            CourseId = 24,
+                            Exam = "Scottish Highers",
+                            Grades = "AAAAB",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 251,
+                            CourseId = 25,
+                            Exam = "A levels",
+                            Grades = "AAB, with an A in French",
+                            Note = "If you live in a priority area, or have been in care, the offer is ABB, still with an A in French.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 252,
+                            CourseId = 25,
+                            Exam = "BTEC",
+                            Grades = "DD, plus an A in A level French",
+                            Note = "We take the National Diploma in any subject.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 253,
+                            CourseId = 25,
+                            Exam = "International Baccalaureate",
+                            Grades = "34 points, with 6 in Higher Level French",
+                            Note = "Your other two Higher Level subjects can be anything.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 254,
+                            CourseId = 25,
+                            Exam = "Scottish Highers",
+                            Grades = "AAAAB, with Advanced Higher French at A",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 261,
+                            CourseId = 26,
+                            Exam = "A levels",
+                            Grades = "ABB, with a B in Biology",
+                            Note = "If you live in a priority area, or have been in care, the offer is BBB, still with a B in Biology.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 262,
+                            CourseId = 26,
+                            Exam = "BTEC",
+                            Grades = "DD, plus a B in A level Biology",
+                            Note = "We take the National Diploma in Applied Science.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 263,
+                            CourseId = 26,
+                            Exam = "International Baccalaureate",
+                            Grades = "32 points, with 5 in Higher Level Biology",
+                            Note = "Your other two Higher Level subjects can be anything.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 264,
+                            CourseId = 26,
+                            Exam = "Scottish Highers",
+                            Grades = "AAABB, with Advanced Higher Biology at B",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 271,
+                            CourseId = 27,
+                            Exam = "A levels",
+                            Grades = "AAA, with an A in Maths",
+                            Note = "If you live in a priority area, or have been in care, the offer is AAB, still with an A in Maths.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 272,
+                            CourseId = 27,
+                            Exam = "BTEC",
+                            Grades = "D*D, plus an A in A level Maths",
+                            Note = "We take the National Diploma in Engineering or Applied Science.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 273,
+                            CourseId = 27,
+                            Exam = "International Baccalaureate",
+                            Grades = "36 points, with 6 in Higher Level Maths",
+                            Note = "Either Maths course is fine, as long as it is at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 274,
+                            CourseId = 27,
+                            Exam = "Scottish Highers",
+                            Grades = "AAAAA, with Advanced Higher Maths at A",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 281,
+                            CourseId = 28,
+                            Exam = "A levels",
+                            Grades = "AAA, with an A in Maths",
+                            Note = "If you live in a priority area, or have been in care, the offer is AAB, still with an A in Maths.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 282,
+                            CourseId = 28,
+                            Exam = "BTEC",
+                            Grades = "D*D, plus an A in A level Maths",
+                            Note = "We take the National Diploma in Engineering or Applied Science.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 283,
+                            CourseId = 28,
+                            Exam = "International Baccalaureate",
+                            Grades = "36 points, with 6 in Higher Level Maths",
+                            Note = "Either Maths course is fine, as long as it is at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 284,
+                            CourseId = 28,
+                            Exam = "Scottish Highers",
+                            Grades = "AAAAA, with Advanced Higher Maths at A",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 291,
+                            CourseId = 29,
+                            Exam = "A levels",
+                            Grades = "AAB, with an A in Maths",
+                            Note = "If you live in a priority area, or have been in care, the offer is ABB, still with an A in Maths.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 292,
+                            CourseId = 29,
+                            Exam = "BTEC",
+                            Grades = "DD, plus an A in A level Maths",
+                            Note = "We take the National Diploma in Engineering.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 293,
+                            CourseId = 29,
+                            Exam = "International Baccalaureate",
+                            Grades = "34 points, with 6 in Higher Level Maths",
+                            Note = "Either Maths course is fine, as long as it is at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 294,
+                            CourseId = 29,
+                            Exam = "Scottish Highers",
+                            Grades = "AAAAB, with Advanced Higher Maths at A",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 301,
+                            CourseId = 30,
+                            Exam = "A levels",
+                            Grades = "BBB",
+                            Note = "If you live in a priority area, or have been in care, the offer is BBC.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 302,
+                            CourseId = 30,
+                            Exam = "BTEC",
+                            Grades = "DMM",
+                            Note = "We take the National Extended Diploma in Health and Social Care or Applied Science.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 303,
+                            CourseId = 30,
+                            Exam = "International Baccalaureate",
+                            Grades = "30 points",
+                            Note = "Any subjects count, as long as three are at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 304,
+                            CourseId = 30,
+                            Exam = "Scottish Highers",
+                            Grades = "AABBB",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 311,
+                            CourseId = 31,
+                            Exam = "A levels",
+                            Grades = "ABB, with a B in Maths or Physics",
+                            Note = "If you live in a priority area, or have been in care, the offer is BBB, still with a B in Maths or Physics.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 312,
+                            CourseId = 31,
+                            Exam = "BTEC",
+                            Grades = "DD, plus a B in A level Maths or Physics",
+                            Note = "We take the National Diploma in Applied Science.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 313,
+                            CourseId = 31,
+                            Exam = "International Baccalaureate",
+                            Grades = "32 points, with 5 in Higher Level Maths or Physics",
+                            Note = "Your other two Higher Level subjects can be anything.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 314,
+                            CourseId = 31,
+                            Exam = "Scottish Highers",
+                            Grades = "AAABB, with Advanced Higher Maths or Physics at B",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 321,
+                            CourseId = 32,
+                            Exam = "A levels",
+                            Grades = "AAB, with an A in Maths and in Physics",
+                            Note = "If you live in a priority area, or have been in care, the offer is ABB, with an A in either Maths or Physics.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 322,
+                            CourseId = 32,
+                            Exam = "BTEC",
+                            Grades = "D, plus an A in A level Maths and A level Physics",
+                            Note = "We take the National Extended Certificate in Engineering or Applied Science.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 323,
+                            CourseId = 32,
+                            Exam = "International Baccalaureate",
+                            Grades = "34 points, with 6 in Higher Level Maths and Physics",
+                            Note = "Your third Higher Level subject can be anything.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 324,
+                            CourseId = 32,
+                            Exam = "Scottish Highers",
+                            Grades = "AAAAB, with Advanced Higher Maths and Physics at A",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 331,
+                            CourseId = 33,
+                            Exam = "A levels",
+                            Grades = "AAA, with an A in Maths and in Physics",
+                            Note = "If you live in a priority area, or have been in care, the offer is AAB, still with an A in Maths and in Physics.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 332,
+                            CourseId = 33,
+                            Exam = "BTEC",
+                            Grades = "D, plus an A in A level Maths and A level Physics",
+                            Note = "We take the National Extended Certificate in Engineering or Applied Science.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 333,
+                            CourseId = 33,
+                            Exam = "International Baccalaureate",
+                            Grades = "36 points, with 6 in Higher Level Maths and Physics",
+                            Note = "Your third Higher Level subject can be anything.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 334,
+                            CourseId = 33,
+                            Exam = "Scottish Highers",
+                            Grades = "AAAAA, with Advanced Higher Maths and Physics at A",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 341,
+                            CourseId = 34,
+                            Exam = "A levels",
+                            Grades = "AAB, with an A in Biology",
+                            Note = "If you live in a priority area, or have been in care, the offer is ABB, still with an A in Biology.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 342,
+                            CourseId = 34,
+                            Exam = "BTEC",
+                            Grades = "DD, plus an A in A level Biology",
+                            Note = "We take the National Diploma in Health and Social Care or Applied Science.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 343,
+                            CourseId = 34,
+                            Exam = "International Baccalaureate",
+                            Grades = "34 points, with 6 in Higher Level Biology",
+                            Note = "Your other two Higher Level subjects can be anything.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 344,
+                            CourseId = 34,
+                            Exam = "Scottish Highers",
+                            Grades = "AAAAB, with Advanced Higher Biology at A",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 351,
+                            CourseId = 35,
+                            Exam = "A levels",
+                            Grades = "ABB",
+                            Note = "If you live in a priority area, or have been in care, the offer is BBB.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 352,
+                            CourseId = 35,
+                            Exam = "BTEC",
+                            Grades = "DDM",
+                            Note = "We take the National Extended Diploma in any subject.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 353,
+                            CourseId = 35,
+                            Exam = "International Baccalaureate",
+                            Grades = "32 points",
+                            Note = "Any subjects count, as long as three are at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 354,
+                            CourseId = 35,
+                            Exam = "Scottish Highers",
+                            Grades = "AAABB",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 361,
+                            CourseId = 36,
+                            Exam = "A levels",
+                            Grades = "BBC",
+                            Note = "If you live in a priority area, or have been in care, the offer is BCC.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 362,
+                            CourseId = 36,
+                            Exam = "BTEC",
+                            Grades = "MMM",
+                            Note = "We take the National Extended Diploma in Art and Design.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 363,
+                            CourseId = 36,
+                            Exam = "International Baccalaureate",
+                            Grades = "28 points",
+                            Note = "Any subjects count, as long as three are at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 364,
+                            CourseId = 36,
+                            Exam = "Scottish Highers",
+                            Grades = "ABBBB",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 371,
+                            CourseId = 37,
+                            Exam = "A levels",
+                            Grades = "AAB",
+                            Note = "If you live in a priority area, or have been in care, the offer is ABB.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 372,
+                            CourseId = 37,
+                            Exam = "BTEC",
+                            Grades = "DDD",
+                            Note = "We take the National Extended Diploma in any subject.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 373,
+                            CourseId = 37,
+                            Exam = "International Baccalaureate",
+                            Grades = "34 points",
+                            Note = "Any subjects count, as long as three are at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 374,
+                            CourseId = 37,
+                            Exam = "Scottish Highers",
+                            Grades = "AAAAB",
+                            Note = "You can take your Highers over two years.",
+                            ShortExam = "Scottish Highers"
+                        },
+                        new
+                        {
+                            Id = 381,
+                            CourseId = 38,
+                            Exam = "A levels",
+                            Grades = "ABB",
+                            Note = "If you live in a priority area, or have been in care, the offer is BBB.",
+                            ShortExam = "A levels"
+                        },
+                        new
+                        {
+                            Id = 382,
+                            CourseId = 38,
+                            Exam = "BTEC",
+                            Grades = "DDM",
+                            Note = "We take the National Extended Diploma in any subject.",
+                            ShortExam = "BTEC"
+                        },
+                        new
+                        {
+                            Id = 383,
+                            CourseId = 38,
+                            Exam = "International Baccalaureate",
+                            Grades = "32 points",
+                            Note = "Any subjects count, as long as three are at Higher Level.",
+                            ShortExam = "IB"
+                        },
+                        new
+                        {
+                            Id = 384,
+                            CourseId = 38,
+                            Exam = "Scottish Highers",
+                            Grades = "AAABB",
                             Note = "You can take your Highers over two years.",
                             ShortExam = "Scottish Highers"
                         });
@@ -1116,24 +6753,843 @@ namespace Aldermouth.Web.Data.Migrations
                     b.HasData(
                         new
                         {
-                            Id = 1,
+                            Id = 11,
                             CourseId = 1,
                             Number = 1,
                             Theme = "the foundations"
                         },
                         new
                         {
-                            Id = 2,
+                            Id = 12,
                             CourseId = 1,
                             Number = 2,
                             Theme = "working with others"
                         },
                         new
                         {
-                            Id = 3,
+                            Id = 13,
                             CourseId = 1,
                             Number = 3,
                             Theme = "your own question"
+                        },
+                        new
+                        {
+                            Id = 21,
+                            CourseId = 2,
+                            Number = 1,
+                            Theme = "keeping the books"
+                        },
+                        new
+                        {
+                            Id = 22,
+                            CourseId = 2,
+                            Number = 2,
+                            Theme = "advice and judgement"
+                        },
+                        new
+                        {
+                            Id = 23,
+                            CourseId = 2,
+                            Number = 3,
+                            Theme = "your own question"
+                        },
+                        new
+                        {
+                            Id = 31,
+                            CourseId = 3,
+                            Number = 1,
+                            Theme = "the basics of care"
+                        },
+                        new
+                        {
+                            Id = 32,
+                            CourseId = 3,
+                            Number = 2,
+                            Theme = "on the wards"
+                        },
+                        new
+                        {
+                            Id = 33,
+                            CourseId = 3,
+                            Number = 3,
+                            Theme = "ready to register"
+                        },
+                        new
+                        {
+                            Id = 41,
+                            CourseId = 4,
+                            Number = 1,
+                            Theme = "the foundations"
+                        },
+                        new
+                        {
+                            Id = 42,
+                            CourseId = 4,
+                            Number = 2,
+                            Theme = "machines that learn"
+                        },
+                        new
+                        {
+                            Id = 43,
+                            CourseId = 4,
+                            Number = 3,
+                            Theme = "your own question"
+                        },
+                        new
+                        {
+                            Id = 51,
+                            CourseId = 5,
+                            Number = 1,
+                            Theme = "the chemistry of life"
+                        },
+                        new
+                        {
+                            Id = 52,
+                            CourseId = 5,
+                            Number = 2,
+                            Theme = "inside the cell"
+                        },
+                        new
+                        {
+                            Id = 53,
+                            CourseId = 5,
+                            Number = 3,
+                            Theme = "your own experiment"
+                        },
+                        new
+                        {
+                            Id = 61,
+                            CourseId = 6,
+                            Number = 1,
+                            Theme = "the living world"
+                        },
+                        new
+                        {
+                            Id = 62,
+                            CourseId = 6,
+                            Number = 2,
+                            Theme = "how bodies work"
+                        },
+                        new
+                        {
+                            Id = 63,
+                            CourseId = 6,
+                            Number = 3,
+                            Theme = "your own experiment"
+                        },
+                        new
+                        {
+                            Id = 71,
+                            CourseId = 7,
+                            Number = 1,
+                            Theme = "how business works"
+                        },
+                        new
+                        {
+                            Id = 72,
+                            CourseId = 7,
+                            Number = 2,
+                            Theme = "making it run"
+                        },
+                        new
+                        {
+                            Id = 73,
+                            CourseId = 7,
+                            Number = 3,
+                            Theme = "making it last"
+                        },
+                        new
+                        {
+                            Id = 81,
+                            CourseId = 8,
+                            Number = 1,
+                            Theme = "forces and materials"
+                        },
+                        new
+                        {
+                            Id = 82,
+                            CourseId = 8,
+                            Number = 2,
+                            Theme = "ground, water and structures"
+                        },
+                        new
+                        {
+                            Id = 83,
+                            CourseId = 8,
+                            Number = 3,
+                            Theme = "a design of your own"
+                        },
+                        new
+                        {
+                            Id = 91,
+                            CourseId = 9,
+                            Number = 1,
+                            Theme = "forces and tides"
+                        },
+                        new
+                        {
+                            Id = 92,
+                            CourseId = 9,
+                            Number = 2,
+                            Theme = "rivers, sand and risk"
+                        },
+                        new
+                        {
+                            Id = 93,
+                            CourseId = 9,
+                            Number = 3,
+                            Theme = "a design of your own"
+                        },
+                        new
+                        {
+                            Id = 101,
+                            CourseId = 10,
+                            Number = 1,
+                            Theme = "the foundations"
+                        },
+                        new
+                        {
+                            Id = 102,
+                            CourseId = 10,
+                            Number = 2,
+                            Theme = "working with others"
+                        },
+                        new
+                        {
+                            Id = 103,
+                            CourseId = 10,
+                            Number = 3,
+                            Theme = "in industry"
+                        },
+                        new
+                        {
+                            Id = 104,
+                            CourseId = 10,
+                            Number = 4,
+                            Theme = "your own question"
+                        },
+                        new
+                        {
+                            Id = 111,
+                            CourseId = 11,
+                            Number = 1,
+                            Theme = "how systems work"
+                        },
+                        new
+                        {
+                            Id = 112,
+                            CourseId = 11,
+                            Number = 2,
+                            Theme = "how systems fail"
+                        },
+                        new
+                        {
+                            Id = 113,
+                            CourseId = 11,
+                            Number = 3,
+                            Theme = "an investigation of your own"
+                        },
+                        new
+                        {
+                            Id = 121,
+                            CourseId = 12,
+                            Number = 1,
+                            Theme = "numbers and code"
+                        },
+                        new
+                        {
+                            Id = 122,
+                            CourseId = 12,
+                            Number = 2,
+                            Theme = "patterns and models"
+                        },
+                        new
+                        {
+                            Id = 123,
+                            CourseId = 12,
+                            Number = 3,
+                            Theme = "your own question"
+                        },
+                        new
+                        {
+                            Id = 131,
+                            CourseId = 13,
+                            Number = 1,
+                            Theme = "how economies work"
+                        },
+                        new
+                        {
+                            Id = 132,
+                            CourseId = 13,
+                            Number = 2,
+                            Theme = "testing ideas"
+                        },
+                        new
+                        {
+                            Id = 133,
+                            CourseId = 13,
+                            Number = 3,
+                            Theme = "your own question"
+                        },
+                        new
+                        {
+                            Id = 141,
+                            CourseId = 14,
+                            Number = 1,
+                            Theme = "circuits and logic"
+                        },
+                        new
+                        {
+                            Id = 142,
+                            CourseId = 14,
+                            Number = 2,
+                            Theme = "signals and power"
+                        },
+                        new
+                        {
+                            Id = 143,
+                            CourseId = 14,
+                            Number = 3,
+                            Theme = "a project of your own"
+                        },
+                        new
+                        {
+                            Id = 144,
+                            CourseId = 14,
+                            Number = 4,
+                            Theme = "engineering in a team"
+                        },
+                        new
+                        {
+                            Id = 151,
+                            CourseId = 15,
+                            Number = 1,
+                            Theme = "ways of reading"
+                        },
+                        new
+                        {
+                            Id = 152,
+                            CourseId = 15,
+                            Number = 2,
+                            Theme = "writers in their time"
+                        },
+                        new
+                        {
+                            Id = 153,
+                            CourseId = 15,
+                            Number = 3,
+                            Theme = "your own question"
+                        },
+                        new
+                        {
+                            Id = 161,
+                            CourseId = 16,
+                            Number = 1,
+                            Theme = "reading and writing"
+                        },
+                        new
+                        {
+                            Id = 162,
+                            CourseId = 16,
+                            Number = 2,
+                            Theme = "finding a voice"
+                        },
+                        new
+                        {
+                            Id = 163,
+                            CourseId = 16,
+                            Number = 3,
+                            Theme = "abroad"
+                        },
+                        new
+                        {
+                            Id = 164,
+                            CourseId = 16,
+                            Number = 4,
+                            Theme = "your own book"
+                        },
+                        new
+                        {
+                            Id = 171,
+                            CourseId = 17,
+                            Number = 1,
+                            Theme = "air, land and water"
+                        },
+                        new
+                        {
+                            Id = 172,
+                            CourseId = 17,
+                            Number = 2,
+                            Theme = "damage and repair"
+                        },
+                        new
+                        {
+                            Id = 173,
+                            CourseId = 17,
+                            Number = 3,
+                            Theme = "your own question"
+                        },
+                        new
+                        {
+                            Id = 181,
+                            CourseId = 18,
+                            Number = 1,
+                            Theme = "trying everything"
+                        },
+                        new
+                        {
+                            Id = 182,
+                            CourseId = 18,
+                            Number = 2,
+                            Theme = "finding your subject"
+                        },
+                        new
+                        {
+                            Id = 183,
+                            CourseId = 18,
+                            Number = 3,
+                            Theme = "your own show"
+                        },
+                        new
+                        {
+                            Id = 191,
+                            CourseId = 19,
+                            Number = 1,
+                            Theme = "building fluency"
+                        },
+                        new
+                        {
+                            Id = 192,
+                            CourseId = 19,
+                            Number = 2,
+                            Theme = "language in use"
+                        },
+                        new
+                        {
+                            Id = 193,
+                            CourseId = 19,
+                            Number = 3,
+                            Theme = "abroad"
+                        },
+                        new
+                        {
+                            Id = 194,
+                            CourseId = 19,
+                            Number = 4,
+                            Theme = "working between languages"
+                        },
+                        new
+                        {
+                            Id = 201,
+                            CourseId = 20,
+                            Number = 1,
+                            Theme = "people and places"
+                        },
+                        new
+                        {
+                            Id = 202,
+                            CourseId = 20,
+                            Number = 2,
+                            Theme = "measuring the world"
+                        },
+                        new
+                        {
+                            Id = 203,
+                            CourseId = 20,
+                            Number = 3,
+                            Theme = "your own question"
+                        },
+                        new
+                        {
+                            Id = 211,
+                            CourseId = 21,
+                            Number = 1,
+                            Theme = "type and image"
+                        },
+                        new
+                        {
+                            Id = 212,
+                            CourseId = 21,
+                            Number = 2,
+                            Theme = "page and screen"
+                        },
+                        new
+                        {
+                            Id = 213,
+                            CourseId = 21,
+                            Number = 3,
+                            Theme = "your own show"
+                        },
+                        new
+                        {
+                            Id = 221,
+                            CourseId = 22,
+                            Number = 1,
+                            Theme = "reading the past"
+                        },
+                        new
+                        {
+                            Id = 222,
+                            CourseId = 22,
+                            Number = 2,
+                            Theme = "whose history"
+                        },
+                        new
+                        {
+                            Id = 223,
+                            CourseId = 22,
+                            Number = 3,
+                            Theme = "your own question"
+                        },
+                        new
+                        {
+                            Id = 231,
+                            CourseId = 23,
+                            Number = 1,
+                            Theme = "past and present"
+                        },
+                        new
+                        {
+                            Id = 232,
+                            CourseId = 23,
+                            Number = 2,
+                            Theme = "power and ideas"
+                        },
+                        new
+                        {
+                            Id = 233,
+                            CourseId = 23,
+                            Number = 3,
+                            Theme = "your own question"
+                        },
+                        new
+                        {
+                            Id = 241,
+                            CourseId = 24,
+                            Number = 1,
+                            Theme = "how law is made"
+                        },
+                        new
+                        {
+                            Id = 242,
+                            CourseId = 24,
+                            Number = 2,
+                            Theme = "rights and duties"
+                        },
+                        new
+                        {
+                            Id = 243,
+                            CourseId = 24,
+                            Number = 3,
+                            Theme = "law in practice"
+                        },
+                        new
+                        {
+                            Id = 251,
+                            CourseId = 25,
+                            Number = 1,
+                            Theme = "two legal systems"
+                        },
+                        new
+                        {
+                            Id = 252,
+                            CourseId = 25,
+                            Number = 2,
+                            Theme = "rights and duties"
+                        },
+                        new
+                        {
+                            Id = 253,
+                            CourseId = 25,
+                            Number = 3,
+                            Theme = "abroad"
+                        },
+                        new
+                        {
+                            Id = 254,
+                            CourseId = 25,
+                            Number = 4,
+                            Theme = "law in practice"
+                        },
+                        new
+                        {
+                            Id = 261,
+                            CourseId = 26,
+                            Number = 1,
+                            Theme = "life and water"
+                        },
+                        new
+                        {
+                            Id = 262,
+                            CourseId = 26,
+                            Number = 2,
+                            Theme = "the living coast"
+                        },
+                        new
+                        {
+                            Id = 263,
+                            CourseId = 26,
+                            Number = 3,
+                            Theme = "your own experiment"
+                        },
+                        new
+                        {
+                            Id = 271,
+                            CourseId = 27,
+                            Number = 1,
+                            Theme = "the foundations"
+                        },
+                        new
+                        {
+                            Id = 272,
+                            CourseId = 27,
+                            Number = 2,
+                            Theme = "proof and change"
+                        },
+                        new
+                        {
+                            Id = 273,
+                            CourseId = 27,
+                            Number = 3,
+                            Theme = "your own problem"
+                        },
+                        new
+                        {
+                            Id = 281,
+                            CourseId = 28,
+                            Number = 1,
+                            Theme = "proof and programs"
+                        },
+                        new
+                        {
+                            Id = 282,
+                            CourseId = 28,
+                            Number = 2,
+                            Theme = "structure and speed"
+                        },
+                        new
+                        {
+                            Id = 283,
+                            CourseId = 28,
+                            Number = 3,
+                            Theme = "your own problem"
+                        },
+                        new
+                        {
+                            Id = 291,
+                            CourseId = 29,
+                            Number = 1,
+                            Theme = "forces and heat"
+                        },
+                        new
+                        {
+                            Id = 292,
+                            CourseId = 29,
+                            Number = 2,
+                            Theme = "making things move"
+                        },
+                        new
+                        {
+                            Id = 293,
+                            CourseId = 29,
+                            Number = 3,
+                            Theme = "a design of your own"
+                        },
+                        new
+                        {
+                            Id = 301,
+                            CourseId = 30,
+                            Number = 1,
+                            Theme = "listening and learning"
+                        },
+                        new
+                        {
+                            Id = 302,
+                            CourseId = 30,
+                            Number = 2,
+                            Theme = "care in the community"
+                        },
+                        new
+                        {
+                            Id = 303,
+                            CourseId = 30,
+                            Number = 3,
+                            Theme = "ready to register"
+                        },
+                        new
+                        {
+                            Id = 311,
+                            CourseId = 31,
+                            Number = 1,
+                            Theme = "how the sea works"
+                        },
+                        new
+                        {
+                            Id = 312,
+                            CourseId = 31,
+                            Number = 2,
+                            Theme = "measuring the sea"
+                        },
+                        new
+                        {
+                            Id = 313,
+                            CourseId = 31,
+                            Number = 3,
+                            Theme = "your own question"
+                        },
+                        new
+                        {
+                            Id = 321,
+                            CourseId = 32,
+                            Number = 1,
+                            Theme = "matter and motion"
+                        },
+                        new
+                        {
+                            Id = 322,
+                            CourseId = 32,
+                            Number = 2,
+                            Theme = "the very small"
+                        },
+                        new
+                        {
+                            Id = 323,
+                            CourseId = 32,
+                            Number = 3,
+                            Theme = "your own project"
+                        },
+                        new
+                        {
+                            Id = 331,
+                            CourseId = 33,
+                            Number = 1,
+                            Theme = "matter and motion"
+                        },
+                        new
+                        {
+                            Id = 332,
+                            CourseId = 33,
+                            Number = 2,
+                            Theme = "light and stars"
+                        },
+                        new
+                        {
+                            Id = 333,
+                            CourseId = 33,
+                            Number = 3,
+                            Theme = "the wider universe"
+                        },
+                        new
+                        {
+                            Id = 334,
+                            CourseId = 33,
+                            Number = 4,
+                            Theme = "your own project"
+                        },
+                        new
+                        {
+                            Id = 341,
+                            CourseId = 34,
+                            Number = 1,
+                            Theme = "how bodies move"
+                        },
+                        new
+                        {
+                            Id = 342,
+                            CourseId = 34,
+                            Number = 2,
+                            Theme = "helping people recover"
+                        },
+                        new
+                        {
+                            Id = 343,
+                            CourseId = 34,
+                            Number = 3,
+                            Theme = "ready to register"
+                        },
+                        new
+                        {
+                            Id = 351,
+                            CourseId = 35,
+                            Number = 1,
+                            Theme = "who decides"
+                        },
+                        new
+                        {
+                            Id = 352,
+                            CourseId = 35,
+                            Number = 2,
+                            Theme = "ideas and nations"
+                        },
+                        new
+                        {
+                            Id = 353,
+                            CourseId = 35,
+                            Number = 3,
+                            Theme = "your own question"
+                        },
+                        new
+                        {
+                            Id = 361,
+                            CourseId = 36,
+                            Number = 1,
+                            Theme = "making and breaking"
+                        },
+                        new
+                        {
+                            Id = 362,
+                            CourseId = 36,
+                            Number = 2,
+                            Theme = "from idea to object"
+                        },
+                        new
+                        {
+                            Id = 363,
+                            CourseId = 36,
+                            Number = 3,
+                            Theme = "your own show"
+                        },
+                        new
+                        {
+                            Id = 371,
+                            CourseId = 37,
+                            Number = 1,
+                            Theme = "minds and methods"
+                        },
+                        new
+                        {
+                            Id = 372,
+                            CourseId = 37,
+                            Number = 2,
+                            Theme = "people and their lives"
+                        },
+                        new
+                        {
+                            Id = 373,
+                            CourseId = 37,
+                            Number = 3,
+                            Theme = "your own study"
+                        },
+                        new
+                        {
+                            Id = 381,
+                            CourseId = 38,
+                            Number = 1,
+                            Theme = "minds and methods"
+                        },
+                        new
+                        {
+                            Id = 382,
+                            CourseId = 38,
+                            Number = 2,
+                            Theme = "crime and its effects"
+                        },
+                        new
+                        {
+                            Id = 383,
+                            CourseId = 38,
+                            Number = 3,
+                            Theme = "your own study"
                         });
                 });
 
@@ -1153,6 +7609,14 @@ namespace Aldermouth.Web.Data.Migrations
                         .HasForeignKey("CourseId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.HasOne("Aldermouth.Web.Data.Course", "Nearby")
+                        .WithMany()
+                        .HasForeignKey("NearbyId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("Nearby");
                 });
 
             modelBuilder.Entity("Aldermouth.Web.Data.Offer", b =>

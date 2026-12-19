@@ -67,27 +67,54 @@ public class CoursePageTests(AldermouthSite site)
     {
         await site.WithCatalogue(async catalogue =>
         {
-            var law = new Course
+            var folklore = new Course
             {
-                Slug = "law",
-                Name = "Law",
-                Award = "LLB (Hons)",
-                Summary = "Learn how rules are made.",
+                Subject = "history",
+                Slug = "folklore",
+                Name = "Folklore",
+                Award = "BA (Hons)",
+                Summary = "Learn how stories travel.",
                 LengthInYears = 3,
                 Starts = "September 2027",
-                UcasCode = "M100",
-                Building = "Old Courthouse",
-                EntryNote = "You do not need A level Law.",
+                UcasCode = "V999",
+                Building = "Market Hall",
+                EntryNote = "You do not need to have studied Folklore before.",
             };
-            law.Offers.Add(new Offer { CourseId = 0, Exam = "A levels", ShortExam = "A levels", Grades = "AAB", Note = "Any subjects." });
-            catalogue.Add(law);
+            folklore.Offers.Add(new Offer { CourseId = 0, Exam = "A levels", ShortExam = "A levels", Grades = "AAB", Note = "Any subjects." });
+            catalogue.Add(folklore);
             await catalogue.SaveChangesAsync();
         });
 
-        var page = await site.CreateClient().Open("/courses/law");
+        var page = await site.CreateClient().Open("/courses/folklore");
 
-        Assert.Equal(["Law"], page.Texts("h1"));
+        Assert.Equal(["Folklore"], page.Texts("h1"));
         Assert.Equal(["AAB"], page.Texts(".offer strong"));
+    }
+
+    [Fact]
+    public async Task Every_course_has_a_full_page()
+    {
+        foreach (var course in CatalogueContent.Courses)
+        {
+            var page = await site.CreateClient().Open($"/courses/{course.Slug}");
+
+            Assert.Equal([course.Name], page.Texts("h1"));
+            Assert.Equal(4, page.QuerySelectorAll(".offer").Length);
+            Assert.Equal(course.LengthInYears, page.QuerySelectorAll(".modules").Length);
+            Assert.Equal(3, page.QuerySelectorAll(".near a").Length);
+            Assert.Single(page.QuerySelectorAll(".map .here"));
+        }
+    }
+
+    [Fact]
+    public async Task Closed_course_says_so_and_offers_others()
+    {
+        var page = await site.CreateClient().Open("/courses/ceramics");
+
+        Assert.Equal("Ceramics BA (Hons), closed to new students, University of Aldermouth", page.Title);
+        Assert.Equal(["/courses/fine-art", "/courses/product-design"], page.QuerySelectorAll(".near a").Select(link => link.GetAttribute("href")));
+        Assert.Equal(["Offer BBC", "Offer BBC"], page.Texts(".near .grades"));
+        Assert.Empty(page.QuerySelectorAll(".map .here"));
     }
 
     [Fact]

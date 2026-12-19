@@ -9,11 +9,11 @@
 }
 
 <div class="hero">
-    <div class="map" aria-hidden="true"><partial name="_Map" /></div>
+    <div class="map @course.Subject" aria-hidden="true"><partial name="_Map" model="course.Subject" /></div>
     <partial name="_Masthead" />
     <article class="course" id="content">
         <p class="trail"><a href="/courses">All courses</a></p>
-        <h1>@course.Name</h1>
+        <h1 class="@(course.Name.Length > 30 ? "long" : null)">@course.Name</h1>
         <p class="award">@course.Award</p>
         <p class="lede">@course.Summary</p>
         <dl class="facts">
@@ -83,7 +83,7 @@
 <section class="section">
     <div><h2>Courses close to this one</h2></div>
     <ul class="near">
-        @foreach (var nearby in course.NearbyCourses)
+        @foreach (var nearby in course.NearbyCourses.Select(link => link.Nearby!))
         {
             <li><a href="/courses/@nearby.Slug"><b>@nearby.Name</b><span>@nearby.LengthInYears&nbsp;years</span></a></li>
         }

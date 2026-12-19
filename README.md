@@ -2,7 +2,7 @@
 
 Replacing an old university website without breaking its links.
 
-The university is invented. Work has just started, and AI is helping to design and build it. So far there is the old site, in PHP with deliberate faults, and one page of the new site, in C#. Both read the same SQL Server database.
+The university is invented. Work has just started, and AI is helping to design and build it. So far there is the old site, in PHP with deliberate faults, and the new site's course pages, in C#. Both read the same SQL Server database.
 
 ## Run it
 

@@ -23,6 +23,7 @@ a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--magenta);outline-offset:3px;border-radius:var(--r)}
 h1,h2{font-family:var(--display);text-wrap:balance;margin:0}
 h1{font-weight:760;font-size:clamp(2.9rem,1.75rem + 4.4vw,5.9rem);line-height:.94;letter-spacing:-.04em}
+h1.long{font-size:clamp(2.1rem,1.5rem + 1.8vw,3.1rem);line-height:1}
 h2{font-weight:700;font-size:clamp(1.9rem,1.5rem + 1.5vw,2.75rem);line-height:1.06;letter-spacing:-.03em}
 h3{font-size:20px;line-height:1.3;font-weight:680;margin:0}
 p{margin:0;text-wrap:pretty}
@@ -33,7 +34,7 @@ p{margin:0;text-wrap:pretty}
 .map :is(.hill,.sand,.low,.fathom,.coast,.road,.rail,.sleepers){fill:none}
 .hill{stroke:var(--hill)}.sand{stroke:var(--sand);stroke-width:1.3}.low{stroke:var(--sand);stroke-width:.8}.fathom{stroke:var(--fathom);stroke-width:.9}.coast{stroke:var(--ink);stroke-width:1.5}
 .road{stroke:var(--road);stroke-width:6}.terrace{fill:var(--terrace);stroke:var(--terrace-line);stroke-width:.4}
-.green{fill:var(--green)}.tree{fill:var(--tree)}.hall{fill:var(--hall)}.here{fill:var(--magenta)}.plain .here{fill:var(--hall)}
+.green{fill:var(--green)}.tree{fill:var(--tree)}.hall{fill:var(--hall)}.here{fill:var(--magenta)}.apart{stroke:var(--land);stroke-width:10;paint-order:stroke}
 .rail{stroke:var(--ink);stroke-width:1.4}.sleepers{stroke:var(--ink);stroke-width:7;stroke-dasharray:1.2 7}
 .deck{stroke:var(--ink);stroke-width:10}.deck-top{stroke:var(--road);stroke-width:7}
 .sound{font:12.5px var(--text);fill:var(--ink-2)}
@@ -88,13 +89,23 @@ table.modules{width:100%;border-collapse:collapse;font-variant-numeric:tabular-n
 .near{list-style:none;margin:0;padding:0}
 .near a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s1) var(--s6);padding:var(--s4) 0;border-top:1px solid var(--line)}
 .near a{text-decoration:none}.near b{font:700 23px/1.2 var(--display);letter-spacing:-.02em}.near a:hover b{text-decoration:underline;text-decoration-thickness:2px}.near span{color:var(--ink-2)}
+.list .grades{grid-area:1/2;text-align:right;color:var(--ink);font-weight:640}
+.list .where{grid-column:1/-1;font-size:16px;margin-top:var(--s1)}
 .foot{background:var(--land);padding:var(--s8) var(--edge);font-size:16px;display:flex;flex-wrap:wrap;gap:var(--s3) var(--s8)}
 .foot p{margin-right:auto;max-width:60ch}
 @media(max-width:1180px){.find{display:none}.menu .narrow{display:block}}
+/* A building near the edge of the map would be cut off or sit under the menu, so these move the map to show it. */
+@media(min-width:861px){.map.history svg{overflow:visible;transform:translateY(44px)}}
+@media(min-width:861px) and (max-width:1160px){.map svg{width:calc(100% + 140px);margin-left:-140px}}
+@media(min-width:861px) and (max-width:1300px){
+  .hero:has(.art,.geography){min-height:0;padding-bottom:420px}
+  .map:is(.art,.geography){top:auto;height:420px;overflow:hidden}.map:is(.art,.geography) svg{width:1440px;height:820px;margin:-20px 0 0 calc(100vw - 1440px)}
+}
 @media(max-width:860px){
   :root{--edge:var(--s4)}
   .hero{min-height:0;padding-bottom:400px}
   .map{top:auto;height:400px;overflow:hidden}.map svg{width:1080px;height:615px;margin:-135px 0 0 -478px}
+  .map:is(.business,.english,.history) svg{margin:-20px 0 0 -450px}.map:is(.art,.geography) svg{margin:-20px 0 0 -640px}
   .sound{font-size:15px}.place{font-size:20px}.water{font-size:31px}
   .masthead{flex-wrap:wrap;padding-block:var(--s4)}.name{width:100%}.menu{width:100%;justify-content:space-between}.menu a{padding-inline:11px}.menu .wide{display:none}
   .course{width:auto;padding:var(--s3) var(--edge) var(--s8)}

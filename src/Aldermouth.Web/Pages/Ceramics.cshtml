@@ -1,0 +1,40 @@
+@page "/courses/ceramics"
+@model Aldermouth.Web.Pages.CeramicsModel
+@{
+    ViewData["InCourses"] = true;
+    ViewData["Title"] = "Ceramics BA (Hons), closed to new students";
+    ViewData["Description"] = "Ceramics at Aldermouth has closed to new students. See the courses most like it.";
+}
+
+<div class="hero">
+    <div class="map" aria-hidden="true"><partial name="_Map" model="null" /></div>
+    <partial name="_Masthead" />
+    <article class="course" id="content">
+        <p class="trail"><a href="/courses">All courses</a></p>
+        <h1>Ceramics</h1>
+        <p class="award">BA (Hons), closed to new students</p>
+        <p class="lede">This course took its last new students in September 2024. If you are on it now, nothing changes and you will finish it here.</p>
+        <a class="go" href="#instead">See courses like it</a>
+    </article>
+</div>
+<div class="scale" aria-hidden="true"></div>
+
+<section class="section" id="instead">
+    <div>
+        <h2>Courses like it</h2>
+        <p class="aside">Both use the same kilns and workshops.</p>
+    </div>
+    <ul class="near list">
+        @foreach (var course in Model.Instead)
+        {
+            <li>
+                <a href="/courses/@course.Slug">
+                    <b>@course.Name</b>
+                    <span class="grades">Offer @course.Offers[0].Grades</span>
+                    <span>@course.Award, @course.LengthInYears&nbsp;years</span>
+                    <span class="where">@course.Building</span>
+                </a>
+            </li>
+        }
+    </ul>
+</section>
