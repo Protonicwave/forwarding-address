@@ -1,0 +1,17 @@
+@page "/old-site-down"
+@{
+    ViewData["Title"] = "This page is not answering";
+    ViewData["Description"] = "This page is on the old Aldermouth website, which is not answering at the moment.";
+}
+
+<div class="hero">
+    <div class="map plain" aria-hidden="true"><partial name="_Map" /></div>
+    <partial name="_Masthead" />
+    <article class="course" id="content">
+        <h1>This page is not answering</h1>
+        <p class="lede after">It is still on our old website, which has stopped responding. Please try again later.</p>
+        <p class="lede">Pages that have moved to the new site are working as usual.</p>
+        <a class="go" href="/courses/computer-science">See Computer Science</a>
+    </article>
+</div>
+<div class="scale" aria-hidden="true"></div>

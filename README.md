@@ -15,6 +15,6 @@ dotnet ef database update --project src/Aldermouth.Web
 dotnet run --project src/Aldermouth.Web
 ```
 
-The old site is at http://localhost:5272 and the new page at http://localhost:5271/courses/computer-science. Run the tests with `dotnet test`.
+Open http://localhost:5271. The new app answers for the pages that have moved, such as http://localhost:5271/courses/computer-science, and passes everything else to the old site. Run the tests with `dotnet test`.
 
 The main choices are in [docs/decisions.md](docs/decisions.md).
