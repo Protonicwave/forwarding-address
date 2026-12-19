@@ -1,0 +1,94 @@
+@page "/courses/{slug}"
+@model Aldermouth.Web.Pages.CourseModel
+@{
+    var course = Model.Course;
+    var typicalOffer = course.Offers[0].Grades;
+    ViewData["Title"] = $"{course.Name} {course.Award}";
+    ViewData["Description"] = $"Study {course.Name} at Aldermouth. Typical offer {typicalOffer}. {course.LengthInYears} years full time, starting {course.Starts}.";
+}
+
+<div class="hero">
+    <div class="map" aria-hidden="true"><partial name="_Map" /></div>
+    <partial name="_Masthead" />
+    <article class="course" id="content">
+        <p class="trail"><a href="/courses">All courses</a></p>
+        <h1>@course.Name</h1>
+        <p class="award">@course.Award</p>
+        <p class="lede">@course.Summary</p>
+        <dl class="facts">
+            <dt>Typical offer</dt><dd>@typicalOffer</dd>
+            <dt>Length</dt><dd>@course.LengthInYears&nbsp;years, full time</dd>
+            <dt>Starts</dt><dd>@course.Starts</dd>
+            <dt>UCAS code</dt><dd>@course.UcasCode</dd>
+            <dt>Taught at</dt><dd><span class="key" aria-hidden="true"></span>@course.Building</dd>
+        </dl>
+        <a class="go" href="#study">See what you will study</a>
+    </article>
+</div>
+<div class="scale" aria-hidden="true"></div>
+
+<section class="section" id="entry">
+    <div>
+        <h2>Can you get in?</h2>
+        <p class="aside">@course.EntryNote</p>
+    </div>
+    <div>
+        <fieldset class="pick" hidden>
+            <legend>I am taking</legend>
+            <div>
+                @foreach (var offer in course.Offers)
+                {
+                    <label><input type="radio" name="exam" value="@offer.Id" checked="@(offer == course.Offers[0])"><span>@offer.ShortExam</span></label>
+                }
+            </div>
+        </fieldset>
+        <div aria-live="polite">
+            @foreach (var offer in course.Offers)
+            {
+                <div class="offer" data-exam="@offer.Id">
+                    <h3>@offer.Exam</h3>
+                    <strong>@offer.Grades</strong>
+                    <p>@offer.Note</p>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section" id="study">
+    <div>
+        <h2>What you will study</h2>
+        <p class="aside">The figures show how much of each mark comes from coursework and how much from exams.</p>
+    </div>
+    <div>
+        @foreach (var year in course.StudyYears)
+        {
+            <table class="modules">
+                <caption>Year&nbsp;@year.Number: @year.Theme</caption>
+                <thead>
+                    <tr><th scope="col">Module</th><th scope="col">Coursework</th><th scope="col">Exam</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var module in year.Modules)
+                    {
+                        <tr><th scope="row">@module.Name</th><td>@module.CourseworkPercent%</td><td>@module.ExamPercent%</td></tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</section>
+
+<section class="section">
+    <div><h2>Courses close to this one</h2></div>
+    <ul class="near">
+        @foreach (var nearby in course.NearbyCourses)
+        {
+            <li><a href="/courses/@nearby.Slug"><b>@nearby.Name</b><span>@nearby.LengthInYears&nbsp;years</span></a></li>
+        }
+    </ul>
+</section>
+
+@section Scripts {
+    <script src="~/course.js" asp-append-version="true"></script>
+}
