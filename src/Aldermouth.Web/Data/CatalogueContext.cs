@@ -1,0 +1,25 @@
+using Microsoft.EntityFrameworkCore;
+
+namespace Aldermouth.Web.Data;
+
+/// <summary>The app's way into the database. Each DbSet is a table.</summary>
+public class CatalogueContext(DbContextOptions<CatalogueContext> options) : DbContext(options)
+{
+    public DbSet<Course> Courses => Set<Course>();
+    public DbSet<Offer> Offers => Set<Offer>();
+    public DbSet<StudyYear> StudyYears => Set<StudyYear>();
+    public DbSet<Module> Modules => Set<Module>();
+    public DbSet<NearbyCourse> NearbyCourses => Set<NearbyCourse>();
+
+    protected override void ConfigureConventions(ModelConfigurationBuilder conventions) =>
+        conventions.Properties<string>().HaveMaxLength(300);
+
+    protected override void OnModelCreating(ModelBuilder model)
+    {
+        model.Entity<Course>().HasData(CatalogueContent.Courses);
+        model.Entity<Offer>().HasData(CatalogueContent.Offers);
+        model.Entity<StudyYear>().HasData(CatalogueContent.StudyYears);
+        model.Entity<Module>().HasData(CatalogueContent.Modules);
+        model.Entity<NearbyCourse>().HasData(CatalogueContent.NearbyCourses);
+    }
+}
