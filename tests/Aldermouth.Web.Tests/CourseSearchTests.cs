@@ -17,6 +17,8 @@ public class CourseSearchTests
     [InlineData("marine biolgy", "Marine Biology", "marine biology")]
     [InlineData("mech eng", "Mechanical Engineering", "mechanical engineering")]
     [InlineData("programmer", "Computer Science", "programming")]
+    [InlineData("software engineer", "Computer Science", "programming")]
+    [InlineData("hacker", "Cyber Security", "cyber security")]
     public void Short_names_and_typing_mistakes_are_read_as_what_was_meant(string query, string first, string read)
     {
         var result = Find(query);

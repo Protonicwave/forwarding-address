@@ -20,7 +20,7 @@ public class SearchScoreTests(OldSite site) : IClassFixture<OldSite>
     {
         Assert.Equal(37, (await SearchScore.MissesAsync(Queries.Practice, OnOldSite)).Count);
         Assert.Equal(37, (await SearchScore.MissesAsync(Queries.HeldBack, OnOldSite)).Count);
-        Assert.InRange((await SearchScore.MissesAsync(Queries.Practice, SearchScore.FirstOnNewSiteAsync)).Count, 0, 6);
+        Assert.Empty(await SearchScore.MissesAsync(Queries.Practice, SearchScore.FirstOnNewSiteAsync));
         Assert.InRange((await SearchScore.MissesAsync(Queries.HeldBack, SearchScore.FirstOnNewSiteAsync)).Count, 0, 7);
     }
 

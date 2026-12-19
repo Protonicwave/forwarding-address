@@ -13,6 +13,9 @@ public static class ShortNames
         ("civ eng", "civil engineering"),
         ("eng lit", "english literature"),
         ("pol sci", "politics"),
+        ("software engineering", "programming"),
+        ("software engineer", "programming"),
+        ("criminal psychology", "psychology criminology"),
         ("compsci", "computer science"),
         ("cs", "computer science"),
         ("coding", "programming"),
@@ -20,6 +23,7 @@ public static class ShortNames
         ("programmer", "programming"),
         ("developer", "programming"),
         ("engineer", "engineering"),
+        ("eee", "electrical electronic engineering"),
         ("ai", "artificial intelligence"),
         ("ml", "machine learning"),
         ("maths", "mathematics"),
@@ -27,6 +31,10 @@ public static class ShortNames
         ("physio", "physiotherapy"),
         ("nurse", "nursing"),
         ("lawyer", "law"),
+        ("solicitor", "law"),
         ("accountant", "accounting"),
+        ("hacking", "cyber security"),
+        ("hacker", "cyber security"),
+        ("flooding", "flood"),
     ];
 }
