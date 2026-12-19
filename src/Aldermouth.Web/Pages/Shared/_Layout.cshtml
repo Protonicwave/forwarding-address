@@ -1,0 +1,28 @@
+@* The frame around every page. A page sets Title and Description, and marks where its content starts with id="content". *@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>@ViewData["Title"], University of Aldermouth</title>
+    <meta name="description" content="@ViewData["Description"]">
+    <meta property="og:title" content="@ViewData["Title"], University of Aldermouth">
+    <meta property="og:description" content="@ViewData["Description"]">
+    <meta property="og:type" content="website">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="~/site.css" asp-append-version="true">
+</head>
+<body>
+    <a class="skip" href="#content">Skip to the page</a>
+    <main>
+        @RenderBody()
+    </main>
+    <footer class="foot">
+        <p>The University of Aldermouth is invented, and so are its courses, grades and map. AI helped to design and build this page.</p>
+        <a href="/the-move">How the site is moving</a>
+        <a href="/accessibility">Accessibility</a>
+    </footer>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
