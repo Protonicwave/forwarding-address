@@ -10,3 +10,5 @@
 | 19 December 2026 | The old site has its own tables in the shared database | They hold the abbreviated wording of 2006. A course joins the new tables when it moves, and the old ones go when the old site does |
 | 19 December 2026 | Each old course answers at two addresses, `/course.php?id=214` and `/courses/computer-science` | The move has to keep the good address and forward the ugly one |
 | 19 December 2026 | The old site's faults are in its design, not its security | Queries use parameters and output is escaped, because the site will be public |
+| 19 December 2026 | `old-site/baseline.json` records every old address before anything moves | A check written from the new site cannot notice a page that nobody listed. It also records headings, because 78 pages share the title "Course Details" |
+| 19 December 2026 | The baseline is made by `dotnet run --project tools/Baseline` and only changes when the old site does | Recording it again to make a failing check pass would hide the loss it exists to show |

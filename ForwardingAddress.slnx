@@ -5,4 +5,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/Aldermouth.Web.Tests/Aldermouth.Web.Tests.csproj" />
   </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/Baseline/Baseline.csproj" />
+  </Folder>
 </Solution>

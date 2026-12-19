@@ -21,7 +21,12 @@
   </ItemGroup>
 
   <ItemGroup>
+    <None Include="..\..\old-site\baseline.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\..\src\Aldermouth.Web\Aldermouth.Web.csproj" />
+    <ProjectReference Include="..\..\tools\Baseline\Baseline.csproj" />
   </ItemGroup>
 
 </Project>
