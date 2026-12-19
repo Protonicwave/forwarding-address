@@ -3,6 +3,7 @@
 @{
     var course = Model.Course;
     var typicalOffer = course.Offers[0].Grades;
+    ViewData["InCourses"] = true;
     ViewData["Title"] = $"{course.Name} {course.Award}";
     ViewData["Description"] = $"Study {course.Name} at Aldermouth. Typical offer {typicalOffer}. {course.LengthInYears} years full time, starting {course.Starts}.";
 }

@@ -1,7 +1,7 @@
 <header class="masthead">
     <a class="name" href="/">University of Aldermouth</a>
     <nav class="menu" aria-label="Main">
-        <a href="/courses" aria-current="true">Courses</a>
+        <a href="/courses" aria-current="@(ViewData["InCourses"] is true ? "true" : null)">Courses</a>
         <a href="/visit">Visit</a>
         <a href="/research">Research</a>
         <a class="wide" href="/about">About</a>

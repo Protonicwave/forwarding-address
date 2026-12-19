@@ -12,3 +12,5 @@
 | 19 December 2026 | The old site's faults are in its design, not its security | Queries use parameters and output is escaped, because the site will be public |
 | 19 December 2026 | `old-site/baseline.json` records every old address before anything moves | A check written from the new site cannot notice a page that nobody listed. It also records headings, because 78 pages share the title "Course Details" |
 | 19 December 2026 | The baseline is made by `dotnet run --project tools/Baseline` and only changes when the old site does | Recording it again to make a failing check pass would hide the loss it exists to show |
+| 19 December 2026 | The new app sits in front and passes on whatever it has no page for, using YARP's forwarder | One address serves both sites, so a page can move without its visitors noticing. YARP's route files are not needed for a single old site |
+| 19 December 2026 | A course has moved when it has a row in the new `Courses` table | There is no second list of moved pages to keep in step |

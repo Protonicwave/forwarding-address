@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Aldermouth.Web.Pages;
 
-public class CourseModel(CatalogueContext catalogue) : PageModel
+public class CourseModel(CatalogueContext catalogue, OldSiteForwarder oldSite) : PageModel
 {
     public required Course Course { get; set; }
 
@@ -22,7 +22,8 @@ public class CourseModel(CatalogueContext catalogue) : PageModel
 
         if (course is null)
         {
-            return NotFound();
+            await oldSite.AnswerAsync(HttpContext);
+            return new EmptyResult();
         }
 
         Course = course;
