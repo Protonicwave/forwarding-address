@@ -39,11 +39,11 @@ public class ForwardingTests(AldermouthSite site) : IClassFixture<OldSite>
     }
 
     [Theory]
-    [InlineData("/course.php?id=110", HttpStatusCode.OK, "B.Sc. (Hons.) Mathematics")]
-    [InlineData("/courses/mathematics", HttpStatusCode.OK, "B.Sc. (Hons.) Mathematics")]
+    [InlineData("/dept.php?code=MATH", HttpStatusCode.OK, "Undergraduate Courses")]
+    [InlineData("/search.php?q=Law", HttpStatusCode.OK, "Search Results")]
     [InlineData("/course.php?id=nonsense", HttpStatusCode.NotFound, "Record not found")]
     [InlineData("/course.php", HttpStatusCode.NotFound, "Record not found")]
-    public async Task Courses_that_have_not_moved_are_answered_by_the_old_site(string address, HttpStatusCode status, string heading)
+    public async Task Whatever_has_not_moved_is_answered_by_the_old_site(string address, HttpStatusCode status, string heading)
     {
         var response = await WithoutFollowing().GetAsync(address);
 
@@ -62,7 +62,7 @@ public class ForwardingTests(AldermouthSite site) : IClassFixture<OldSite>
         Assert.Equal(["Computer Science"], moved.Texts("h1"));
         Assert.Equal(["Courses"], moved.Texts(".menu [aria-current]"));
 
-        foreach (var address in new[] { "/research", "/courses/mathematics" })
+        foreach (var address in new[] { "/research", "/dept.php?code=MATH" })
         {
             var response = await client.GetAsync(address);
 

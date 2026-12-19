@@ -67,26 +67,26 @@ public class CoursePageTests(AldermouthSite site)
     {
         await site.WithCatalogue(async catalogue =>
         {
-            var law = new Course
+            var folklore = new Course
             {
-                Slug = "law",
-                Name = "Law",
-                Award = "LLB (Hons)",
-                Summary = "Learn how rules are made.",
+                Slug = "folklore",
+                Name = "Folklore",
+                Award = "BA (Hons)",
+                Summary = "Learn how stories travel.",
                 LengthInYears = 3,
                 Starts = "September 2027",
-                UcasCode = "M100",
-                Building = "Old Courthouse",
-                EntryNote = "You do not need A level Law.",
+                UcasCode = "V999",
+                Building = "Market Hall",
+                EntryNote = "You do not need to have studied Folklore before.",
             };
-            law.Offers.Add(new Offer { CourseId = 0, Exam = "A levels", ShortExam = "A levels", Grades = "AAB", Note = "Any subjects." });
-            catalogue.Add(law);
+            folklore.Offers.Add(new Offer { CourseId = 0, Exam = "A levels", ShortExam = "A levels", Grades = "AAB", Note = "Any subjects." });
+            catalogue.Add(folklore);
             await catalogue.SaveChangesAsync();
         });
 
-        var page = await site.CreateClient().Open("/courses/law");
+        var page = await site.CreateClient().Open("/courses/folklore");
 
-        Assert.Equal(["Law"], page.Texts("h1"));
+        Assert.Equal(["Folklore"], page.Texts("h1"));
         Assert.Equal(["AAB"], page.Texts(".offer strong"));
     }
 
