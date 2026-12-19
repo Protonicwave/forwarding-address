@@ -11,11 +11,11 @@ public class AldermouthSite : WebApplicationFactory<Program>, IAsyncLifetime
 {
     public AldermouthSite() => UseKestrel(0);
 
-    public static string TestDatabase(string name) =>
+    public static string ConnectionTo(string name) =>
         $"Server=127.0.0.1,1433;Database={name};User Id=sa;Password=Aldermouth-local-1;TrustServerCertificate=True";
 
     protected override void ConfigureWebHost(IWebHostBuilder builder) =>
-        builder.UseSetting("ConnectionStrings:Aldermouth", TestDatabase("AldermouthTests"));
+        builder.UseSetting("ConnectionStrings:Aldermouth", ConnectionTo("AldermouthTests"));
 
     public async Task WithCatalogue(Func<CatalogueContext, Task> work)
     {

@@ -7,3 +7,6 @@
 | 19 December 2026 | Course content lives in C# and reaches the database through migrations | Every change to the content is in the git history |
 | 19 December 2026 | The database password is in the repository | It only opens an invented catalogue on a port that other machines cannot reach. A hosted database will need a secret one |
 | 19 December 2026 | Links to unbuilt pages use their final addresses | They return 404 until the page exists, then work with no edit |
+| 19 December 2026 | The old site has its own tables in the shared database | They hold the abbreviated wording of 2006. A course joins the new tables when it moves, and the old ones go when the old site does |
+| 19 December 2026 | Each old course answers at two addresses, `/course.php?id=214` and `/courses/computer-science` | The move has to keep the good address and forward the ugly one |
+| 19 December 2026 | The old site's faults are in its design, not its security | Queries use parameters and output is escaped, because the site will be public |

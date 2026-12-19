@@ -1,0 +1,3 @@
+Header set X-Robots-Tag noindex
+RewriteEngine On
+RewriteRule ^courses/([a-z-]+)$ /course.php?slug=$1 [L]
