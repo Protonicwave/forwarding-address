@@ -23,10 +23,13 @@ public class ForwardingTests(AldermouthSite site) : IClassFixture<OldSite>
             var page = await client.Open(oldPage.Address);
             var heading = Assert.Single(page.Texts(".h, h1"));
 
+            // Departments and search share the new course list.
+            var expected = oldPage.Address.StartsWith("/dept.php") || oldPage.Address.StartsWith("/search.php") ? "Courses" : oldPage.Heading!;
+
             // The old heading has the degree in front, as in "B.Sc. (Hons.) Computer Science".
             Assert.True(
-                heading == oldPage.Heading || oldPage.Heading!.EndsWith($") {heading}"),
-                $"{oldPage.Address} was \"{oldPage.Heading}\" and is now \"{heading}\"");
+                heading == expected || expected.EndsWith($") {heading}"),
+                $"{oldPage.Address} should be \"{expected}\" and is \"{heading}\"");
         }
     }
 
@@ -52,8 +55,8 @@ public class ForwardingTests(AldermouthSite site) : IClassFixture<OldSite>
     }
 
     [Theory]
-    [InlineData("/dept.php?code=MATH", HttpStatusCode.OK, "Undergraduate Courses")]
-    [InlineData("/search.php?q=Law", HttpStatusCode.OK, "Search Results")]
+    [InlineData("/", HttpStatusCode.OK, "Welcome to the University of Aldermouth Web Site")]
+    [InlineData("/dept.php?code=NONE", HttpStatusCode.NotFound, "Record not found")]
     [InlineData("/course.php?id=nonsense", HttpStatusCode.NotFound, "Record not found")]
     [InlineData("/course.php", HttpStatusCode.NotFound, "Record not found")]
     public async Task Whatever_has_not_moved_is_answered_by_the_old_site(string address, HttpStatusCode status, string heading)
@@ -75,7 +78,7 @@ public class ForwardingTests(AldermouthSite site) : IClassFixture<OldSite>
         Assert.Equal(["Computer Science"], moved.Texts("h1"));
         Assert.Equal(["Courses"], moved.Texts(".menu [aria-current]"));
 
-        foreach (var address in new[] { "/research", "/dept.php?code=MATH" })
+        foreach (var address in new[] { "/research", "/" })
         {
             var response = await client.GetAsync(address);
 
