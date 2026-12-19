@@ -1,0 +1,13 @@
+@* One course in a list. Number is its building on the numbered map, or null where the page has no such map. *@
+@model (Aldermouth.Web.Data.Course Course, int? Number)
+@{
+    var course = Model.Course;
+}
+<li>
+    <a href="/courses/@course.Slug">
+        <b>@course.Name</b>
+        <span class="grades">Offer @course.Offers[0].Grades.Split(',')[0]</span>
+        <span>@course.Award, @course.LengthInYears&nbsp;years</span>
+        <span class="where">@if (Model.Number is { } number) {<i>@number</i>}@course.Building</span>
+    </a>
+</li>

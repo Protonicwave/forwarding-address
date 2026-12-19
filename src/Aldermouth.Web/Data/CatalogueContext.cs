@@ -5,6 +5,7 @@ namespace Aldermouth.Web.Data;
 /// <summary>The app's way into the database. Each DbSet is a table.</summary>
 public class CatalogueContext(DbContextOptions<CatalogueContext> options) : DbContext(options)
 {
+    public DbSet<Subject> Subjects => Set<Subject>();
     public DbSet<Course> Courses => Set<Course>();
     public DbSet<Offer> Offers => Set<Offer>();
     public DbSet<StudyYear> StudyYears => Set<StudyYear>();
@@ -18,6 +19,8 @@ public class CatalogueContext(DbContextOptions<CatalogueContext> options) : DbCo
 
     protected override void OnModelCreating(ModelBuilder model)
     {
+        model.Entity<Subject>().HasData(CatalogueContent.Subjects);
+        model.Entity<Subject>().HasMany<Course>().WithOne().HasForeignKey(course => course.Subject);
         model.Entity<Course>().HasData(CatalogueContent.Courses);
         model.Entity<Offer>().HasData(CatalogueContent.Offers);
         model.Entity<StudyYear>().HasData(CatalogueContent.StudyYears);

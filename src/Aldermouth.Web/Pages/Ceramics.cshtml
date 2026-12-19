@@ -27,14 +27,7 @@
     <ul class="near list">
         @foreach (var course in Model.Instead)
         {
-            <li>
-                <a href="/courses/@course.Slug">
-                    <b>@course.Name</b>
-                    <span class="grades">Offer @course.Offers[0].Grades</span>
-                    <span>@course.Award, @course.LengthInYears&nbsp;years</span>
-                    <span class="where">@course.Building</span>
-                </a>
-            </li>
+            <partial name="_ListedCourse" model="(course, (int?)null)" />
         }
     </ul>
 </section>

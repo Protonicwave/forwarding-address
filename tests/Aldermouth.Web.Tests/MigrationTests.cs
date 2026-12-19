@@ -19,6 +19,7 @@ public class MigrationTests
             Assert.False(catalogue.Database.HasPendingModelChanges());
 
             await catalogue.Database.MigrateAsync();
+            Assert.Equivalent(CatalogueContent.Subjects, await catalogue.Subjects.AsNoTracking().ToArrayAsync(), strict: true);
             Assert.Equivalent(CatalogueContent.Courses, await catalogue.Courses.AsNoTracking().ToArrayAsync(), strict: true);
             Assert.Equivalent(CatalogueContent.Offers, await catalogue.Offers.AsNoTracking().ToArrayAsync(), strict: true);
             Assert.Equivalent(CatalogueContent.StudyYears, await catalogue.StudyYears.AsNoTracking().ToArrayAsync(), strict: true);

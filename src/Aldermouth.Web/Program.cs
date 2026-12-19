@@ -13,7 +13,9 @@ var app = builder.Build();
 app.UseStatusCodePagesWithReExecute("/old-site-down");
 app.MapStaticAssets();
 app.MapRazorPages();
-app.Map("/course.php", OldCourseLinks.AnswerAsync);
+app.Map("/course.php", OldLinks.AnswerCourseAsync);
+app.Map("/dept.php", OldLinks.AnswerDepartmentAsync);
+app.Map("/search.php", OldLinks.AnswerSearch);
 
 // Anything the new site has no page for is still on the old one.
 app.Map("/{**path}", (HttpContext context, OldSiteForwarder oldSite) => oldSite.AnswerAsync(context));

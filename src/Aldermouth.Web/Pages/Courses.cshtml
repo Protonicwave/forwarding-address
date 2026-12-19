@@ -1,0 +1,100 @@
+@page "/courses"
+@model Aldermouth.Web.Pages.CoursesModel
+@{
+    var narrowed = Model.Result is not null || Model.Subject is not null;
+    var lit = narrowed ? Model.Shown.Select(course => course.Subject).ToHashSet() : [];
+    var numbers = Model.Subjects.ToDictionary(subject => subject.Id, subject => subject.Number);
+    ViewData["InCourses"] = true;
+    ViewData["HasOwnSearch"] = true;
+    ViewData["Title"] = narrowed
+        ? $"{(Model.Result is null ? Model.Subject!.Name : Model.Query)}: {Model.Count.ToLowerInvariant()}"
+        : "Courses";
+    ViewData["Description"] = "Every undergraduate course at Aldermouth, with typical offers. Short names and spelling mistakes work.";
+}
+
+<div class="hero town found">
+    <div class="map" aria-hidden="true"><partial name="_Town" model="new Aldermouth.Web.Town(Model.Subjects, lit)" /></div>
+    <partial name="_Masthead" />
+    <div class="intro" id="content">
+        <h1>Courses</h1>
+        <form class="ask" role="search" action="/courses">
+            <label for="q">Course, subject or job</label>
+            <div><input id="q" type="search" name="q" value="@Model.Query" autocomplete="off"><button>Search courses</button></div>
+        </form>
+        <p class="said">
+            @if (Model.Result is { } result)
+            {
+                if (result.Found.Count == 0)
+                {
+                    <text>Nothing here matches <strong>@Model.Query</strong>.</text>
+                }
+                else
+                {
+                    if (result.Changed)
+                    {
+                        <text>You typed <strong>@Model.Query</strong>, so we searched for <strong>@result.Read</strong>.
+                        <a asp-page="/Courses" asp-route-q="@Model.Query" asp-route-subject="@Model.Subject?.Id" asp-route-exactly="true">Search for exactly “@Model.Query”</a></text>
+                    }
+                    else if (Model.Exactly)
+                    {
+                        <text>Searched for exactly <strong>@Model.Query</strong>.</text>
+                    }
+
+                    if (result.LeftOut.Count > 0)
+                    {
+                        <text>No course mentions @string.Join(" or ", result.LeftOut.Select(word => $"“{word}”")), so we left that out.</text>
+                    }
+                }
+            }
+        </p>
+    </div>
+</div>
+<div class="scale" aria-hidden="true"></div>
+
+<section class="section">
+    <div>
+        <h2>@Model.Count</h2>
+        <form class="narrow-by" action="/courses">
+            <label for="subject">Subject</label>
+            <select id="subject" name="subject">
+                <option value="">All subjects</option>
+                @foreach (var subject in Model.Subjects)
+                {
+                    <option value="@subject.Id" selected="@(subject == Model.Subject)">@subject.Name</option>
+                }
+            </select>
+            @if (Model.Result is not null)
+            {
+                <input type="hidden" name="q" value="@Model.Query">
+            }
+            @if (Model.Exactly)
+            {
+                <input type="hidden" name="exactly" value="true">
+            }
+            <button>Show</button>
+        </form>
+        <p class="aside">Each number is a building on the map.</p>
+    </div>
+    <div>
+        @if (Model.Shown.Count == 0)
+        {
+            <div class="nothing">
+                <h3>Try one of these instead</h3>
+                <ul>
+                    <li>Use a subject name, such as <a href="/courses?subject=biology">biology</a> or <a href="/courses?subject=law">law</a>.</li>
+                    <li>Use fewer words. One is often enough.</li>
+                    <li>Look through <a href="/courses">all @Model.Total courses</a>.</li>
+                </ul>
+            </div>
+        }
+        else
+        {
+            <ul class="near list">
+                @foreach (var course in Model.Shown)
+                {
+                    <partial name="_ListedCourse" model="(course, (int?)numbers[course.Subject])" />
+                }
+            </ul>
+        }
+    </div>
+</section>

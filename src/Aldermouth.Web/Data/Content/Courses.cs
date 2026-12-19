@@ -24,6 +24,7 @@ public static partial class CatalogueContent
             UcasCode = "G40A",
             Building = "Computing building",
             EntryNote = "You do not need to have studied Computer Science before.",
+            SearchTerms = "software programming",
         },
         new()
         {
@@ -38,6 +39,7 @@ public static partial class CatalogueContent
             UcasCode = "N420",
             Building = "Station Road, Old town",
             EntryNote = "You do not need to have studied Accounting before.",
+            SearchTerms = "money",
         },
         new()
         {
@@ -66,6 +68,7 @@ public static partial class CatalogueContent
             UcasCode = "G700",
             Building = "Computing building",
             EntryNote = "You do not need to have studied Computer Science before.",
+            SearchTerms = "computer science machine learning",
         },
         new()
         {
@@ -80,6 +83,7 @@ public static partial class CatalogueContent
             UcasCode = "C700",
             Building = "Quayside campus",
             EntryNote = "Biology helps, but you can catch up in the first term.",
+            SearchTerms = "chemistry",
         },
         new()
         {
@@ -108,6 +112,7 @@ public static partial class CatalogueContent
             UcasCode = "N200",
             Building = "Station Road, Old town",
             EntryNote = "You do not need to have studied Business before.",
+            SearchTerms = "marketing",
         },
         new()
         {
@@ -122,6 +127,7 @@ public static partial class CatalogueContent
             UcasCode = "H200",
             Building = "Quayside campus",
             EntryNote = "Physics helps, but we do not ask for it.",
+            SearchTerms = "bridges",
         },
         new()
         {
@@ -136,6 +142,7 @@ public static partial class CatalogueContent
             UcasCode = "H250",
             Building = "Quayside campus",
             EntryNote = "Geography or Physics helps, but we do not ask for either.",
+            SearchTerms = "water",
         },
         new()
         {
@@ -150,6 +157,7 @@ public static partial class CatalogueContent
             UcasCode = "G40B",
             Building = "Computing building",
             EntryNote = "You do not need to have studied Computer Science before.",
+            SearchTerms = "software programming placement",
         },
         new()
         {
@@ -164,6 +172,7 @@ public static partial class CatalogueContent
             UcasCode = "G550",
             Building = "Computing building",
             EntryNote = "You do not need to have studied Computer Science before.",
+            SearchTerms = "computer science networks",
         },
         new()
         {
@@ -178,6 +187,7 @@ public static partial class CatalogueContent
             UcasCode = "G300",
             Building = "Computing building",
             EntryNote = "You do not need to have studied Statistics or Computer Science before.",
+            SearchTerms = "computer science statistics",
         },
         new()
         {
@@ -220,6 +230,7 @@ public static partial class CatalogueContent
             UcasCode = "Q320",
             Building = "Bridge Street, Old town",
             EntryNote = "English Language and Literature counts as English Literature.",
+            SearchTerms = "books",
         },
         new()
         {
@@ -234,6 +245,7 @@ public static partial class CatalogueContent
             UcasCode = "QW38",
             Building = "Bridge Street, Old town",
             EntryNote = "You can start a language from scratch. We teach French, Spanish and German.",
+            SearchTerms = "french spanish german",
         },
         new()
         {
@@ -248,6 +260,7 @@ public static partial class CatalogueContent
             UcasCode = "F750",
             Building = "Tidal Laboratory, Ferry Bank",
             EntryNote = "One science subject helps, but we do not ask for it.",
+            SearchTerms = "climate",
         },
         new()
         {
@@ -262,6 +275,7 @@ public static partial class CatalogueContent
             UcasCode = "W100",
             Building = "Boat Sheds, Ferry Bank",
             EntryNote = "We will ask to see ten pieces of your work.",
+            SearchTerms = "painting sculpture",
         },
         new()
         {
@@ -276,6 +290,7 @@ public static partial class CatalogueContent
             UcasCode = "RR14",
             Building = "Bridge Street, Old town",
             EntryNote = "You need one of the two languages. You can start the other from scratch.",
+            SearchTerms = "modern languages",
         },
         new()
         {
@@ -332,6 +347,7 @@ public static partial class CatalogueContent
             UcasCode = "VL12",
             Building = "Market Hall, Old town",
             EntryNote = "You do not need to have studied Politics before.",
+            SearchTerms = "government",
         },
         new()
         {
@@ -346,6 +362,7 @@ public static partial class CatalogueContent
             UcasCode = "M100",
             Building = "Old Courthouse, Old town",
             EntryNote = "You do not need to have studied Law before.",
+            SearchTerms = "legal",
         },
         new()
         {
@@ -360,6 +377,7 @@ public static partial class CatalogueContent
             UcasCode = "M1R1",
             Building = "Old Courthouse, Old town",
             EntryNote = "You do not need to have studied Law before.",
+            SearchTerms = "legal languages",
         },
         new()
         {
@@ -374,6 +392,7 @@ public static partial class CatalogueContent
             UcasCode = "C160",
             Building = "Quayside campus",
             EntryNote = "You do not need to be able to dive.",
+            SearchTerms = "ocean sea",
         },
         new()
         {
@@ -388,6 +407,7 @@ public static partial class CatalogueContent
             UcasCode = "G100",
             Building = "Quayside campus",
             EntryNote = "Further Maths helps, but we do not ask for it.",
+            SearchTerms = "statistics",
         },
         new()
         {
@@ -402,6 +422,7 @@ public static partial class CatalogueContent
             UcasCode = "GG14",
             Building = "Quayside campus",
             EntryNote = "You do not need to have studied Computer Science before.",
+            SearchTerms = "software programming",
         },
         new()
         {
@@ -444,6 +465,7 @@ public static partial class CatalogueContent
             UcasCode = "F700",
             Building = "Tidal Laboratory, Ferry Bank",
             EntryNote = "You do not need any experience with boats.",
+            SearchTerms = "sea marine oceanography",
         },
         new()
         {
@@ -472,6 +494,7 @@ public static partial class CatalogueContent
             UcasCode = "F3F5",
             Building = "Quayside campus",
             EntryNote = "Any third subject is fine alongside Maths and Physics.",
+            SearchTerms = "space",
         },
         new()
         {
@@ -500,6 +523,7 @@ public static partial class CatalogueContent
             UcasCode = "L290",
             Building = "Market Hall, Old town",
             EntryNote = "You do not need to have studied Politics before.",
+            SearchTerms = "government",
         },
         new()
         {
@@ -514,6 +538,7 @@ public static partial class CatalogueContent
             UcasCode = "W240",
             Building = "Boat Sheds, Ferry Bank",
             EntryNote = "We will ask to see ten pieces of your work.",
+            SearchTerms = "furniture ceramics",
         },
         new()
         {
@@ -542,6 +567,7 @@ public static partial class CatalogueContent
             UcasCode = "C8M9",
             Building = "Quayside campus",
             EntryNote = "You do not need to have studied Psychology or Sociology before.",
+            SearchTerms = "crime",
         },
     ];
 }

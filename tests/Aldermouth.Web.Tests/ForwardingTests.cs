@@ -54,6 +54,37 @@ public class ForwardingTests(AldermouthSite site) : IClassFixture<OldSite>
         }
     }
 
+    [Fact]
+    public async Task Every_department_forwards_to_the_same_courses()
+    {
+        foreach (var department in OldCatalogueContent.Departments)
+        {
+            var address = $"/dept.php?code={department.Code}";
+            Assert.Equal(HttpStatusCode.MovedPermanently, (await WithoutFollowing().GetAsync(address)).StatusCode);
+
+            var page = await site.CreateClient().Open(address);
+
+            var courses = OldCatalogueContent.Courses
+                .Where(course => course.DepartmentCode == department.Code && course.Slug != "ceramics")
+                .Select(course => $"/courses/{course.Slug}");
+            Assert.Subset(page.QuerySelectorAll(".list a").Select(link => link.GetAttribute("href")!).ToHashSet(), courses.ToHashSet());
+            Assert.Single(page.QuerySelectorAll(".spot.on"));
+        }
+    }
+
+    [Theory]
+    [InlineData("/search.php?q=Law", "/courses?q=Law")]
+    [InlineData("/search.php?q=law+%26+french", "/courses?q=law%20%26%20french")]
+    [InlineData("/search.php?q=", "/courses")]
+    [InlineData("/search.php", "/courses")]
+    public async Task Old_searches_forward_for_good_with_their_words(string address, string tidy)
+    {
+        var response = await WithoutFollowing().GetAsync(address);
+
+        Assert.Equal(HttpStatusCode.MovedPermanently, response.StatusCode);
+        Assert.Equal(tidy, response.Headers.Location!.OriginalString);
+    }
+
     [Theory]
     [InlineData("/", HttpStatusCode.OK, "Welcome to the University of Aldermouth Web Site")]
     [InlineData("/dept.php?code=NONE", HttpStatusCode.NotFound, "Record not found")]
