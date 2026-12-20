@@ -88,15 +88,20 @@ public class CoursePageInBrowserTests(AldermouthSite site) : IAsyncLifetime
     }
 
     [Theory]
-    [InlineData(375)]
-    [InlineData(861)]
-    [InlineData(1241)]
-    [InlineData(1440)]
-    [InlineData(1920)]
-    public async Task Numbered_buildings_are_always_in_view(int width)
+    [InlineData("/courses", 375)]
+    [InlineData("/", 375)]
+    [InlineData("/courses", 861)]
+    [InlineData("/", 861)]
+    [InlineData("/courses", 1241)]
+    [InlineData("/", 1241)]
+    [InlineData("/courses", 1440)]
+    [InlineData("/", 1440)]
+    [InlineData("/courses", 1920)]
+    [InlineData("/", 1920)]
+    public async Task Numbered_buildings_are_always_in_view(string address, int width)
     {
         await page.SetViewportSizeAsync(width, 900);
-        await page.GotoAsync(new Uri(site.ClientOptions.BaseAddress, "/courses").ToString());
+        await page.GotoAsync(new Uri(site.ClientOptions.BaseAddress, address).ToString());
 
         Assert.Equal(0, await page.EvaluateAsync<int>("document.documentElement.scrollWidth - innerWidth"));
         var outOfView = await page.EvaluateAsync<string[]>("""
