@@ -90,6 +90,24 @@ public class ForwardingTests(AldermouthSite site) : IClassFixture<OldSite>
         Assert.Equal(tidy, response.Headers.Location!.OriginalString);
     }
 
+    [Fact]
+    public async Task The_old_name_of_the_home_page_forwards_for_good()
+    {
+        var response = await WithoutFollowing().GetAsync("/index.php");
+
+        Assert.Equal(HttpStatusCode.MovedPermanently, response.StatusCode);
+        Assert.Equal("/", response.Headers.Location!.OriginalString);
+    }
+
+    [Fact]
+    public async Task The_old_site_still_supplies_the_styles_for_its_own_pages()
+    {
+        var response = await WithoutFollowing().GetAsync("/style.css");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("text/css", response.Content.Headers.ContentType!.MediaType);
+    }
+
     [Theory]
     [InlineData("/dept.php?code=NONE", HttpStatusCode.NotFound, "Record not found")]
     [InlineData("/course.php?id=nonsense", HttpStatusCode.NotFound, "Record not found")]

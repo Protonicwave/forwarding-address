@@ -4,7 +4,7 @@
     void Building(string id, int x, int y, string outline)
     {
         var subject = Model.Subjects.Single(subject => subject.Id == id);
-        <a class="spot @(Model.Lit.Contains(id) ? "on" : null)" href="/courses?subject=@id" tabindex="-1">
+        <a class="spot @(Model.Lit.Contains(id) ? "on" : null)" href="/courses?subject=@id" tabindex="-1" data-subject="@id">
             <title>@subject.Name</title>
             <path d="@outline" />
             <text x="@x" y="@y" dy=".36em">@subject.Number</text>

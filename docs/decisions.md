@@ -19,3 +19,5 @@
 | 19 December 2026 | Search is scored on two sets of queries, and only one may be used to improve it | A score on queries the search was tuned for would flatter it. The results are in [search-scores.md](search-scores.md) |
 | 19 December 2026 | Old department pages forward to the course list for their subject | The department pages only listed courses |
 | 19 December 2026 | The subject menu has a Show button instead of acting on every change | On Windows, arrow keys change a closed menu one step at a time, so a keyboard user would be sent to the first subject they passed |
+| 20 December 2026 | The old site stays running after its last page moved | It answers for addresses the new site does not know |
+| 20 December 2026 | The home page does not yet say that bad releases are stopped | The release checks are not built, so it would not be true |

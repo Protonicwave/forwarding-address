@@ -1,12 +1,15 @@
-@* The frame around every page. A page sets Title and Description, and marks where its content starts with id="content". *@
+@* The frame around every page. A page sets Title, or WholeTitle to leave the university off the end, and Description, and marks where its content starts with id="content". *@
+@{
+    var title = ViewData["WholeTitle"] ?? $"{ViewData["Title"]}, University of Aldermouth";
+}
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>@ViewData["Title"], University of Aldermouth</title>
+    <title>@title</title>
     <meta name="description" content="@ViewData["Description"]">
-    <meta property="og:title" content="@ViewData["Title"], University of Aldermouth">
+    <meta property="og:title" content="@title">
     <meta property="og:description" content="@ViewData["Description"]">
     <meta property="og:type" content="website">
     <meta name="robots" content="noindex">

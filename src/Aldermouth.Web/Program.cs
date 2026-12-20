@@ -13,6 +13,7 @@ var app = builder.Build();
 app.UseStatusCodePagesWithReExecute("/old-site-down");
 app.MapStaticAssets();
 app.MapRazorPages();
+app.MapGet("/index.php", () => Results.Redirect("/", permanent: true));
 app.Map("/course.php", OldLinks.AnswerCourseAsync);
 app.Map("/dept.php", OldLinks.AnswerDepartmentAsync);
 app.Map("/search.php", OldLinks.AnswerSearch);
