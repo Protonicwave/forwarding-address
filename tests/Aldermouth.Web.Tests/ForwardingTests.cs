@@ -23,8 +23,13 @@ public class ForwardingTests(AldermouthSite site) : IClassFixture<OldSite>
             var page = await client.Open(oldPage.Address);
             var heading = Assert.Single(page.Texts(".h, h1"));
 
-            // Departments and search share the new course list.
-            var expected = oldPage.Address.StartsWith("/dept.php") || oldPage.Address.StartsWith("/search.php") ? "Courses" : oldPage.Heading!;
+            // Departments and search share the new course list, and the home page no longer says welcome.
+            var expected = oldPage.Address switch
+            {
+                "/" => "Find your course",
+                var address when address.StartsWith("/dept.php") || address.StartsWith("/search.php") => "Courses",
+                _ => oldPage.Heading!,
+            };
 
             // The old heading has the degree in front, as in "B.Sc. (Hons.) Computer Science".
             Assert.True(
@@ -85,8 +90,25 @@ public class ForwardingTests(AldermouthSite site) : IClassFixture<OldSite>
         Assert.Equal(tidy, response.Headers.Location!.OriginalString);
     }
 
+    [Fact]
+    public async Task The_old_name_of_the_home_page_forwards_for_good()
+    {
+        var response = await WithoutFollowing().GetAsync("/index.php");
+
+        Assert.Equal(HttpStatusCode.MovedPermanently, response.StatusCode);
+        Assert.Equal("/", response.Headers.Location!.OriginalString);
+    }
+
+    [Fact]
+    public async Task The_old_site_still_supplies_the_styles_for_its_own_pages()
+    {
+        var response = await WithoutFollowing().GetAsync("/style.css");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("text/css", response.Content.Headers.ContentType!.MediaType);
+    }
+
     [Theory]
-    [InlineData("/", HttpStatusCode.OK, "Welcome to the University of Aldermouth Web Site")]
     [InlineData("/dept.php?code=NONE", HttpStatusCode.NotFound, "Record not found")]
     [InlineData("/course.php?id=nonsense", HttpStatusCode.NotFound, "Record not found")]
     [InlineData("/course.php", HttpStatusCode.NotFound, "Record not found")]
@@ -109,7 +131,7 @@ public class ForwardingTests(AldermouthSite site) : IClassFixture<OldSite>
         Assert.Equal(["Computer Science"], moved.Texts("h1"));
         Assert.Equal(["Courses"], moved.Texts(".menu [aria-current]"));
 
-        foreach (var address in new[] { "/research", "/" })
+        foreach (var address in new[] { "/research", "/dept.php?code=NONE" })
         {
             var response = await client.GetAsync(address);
 

@@ -1,0 +1,52 @@
+@page
+@model Aldermouth.Web.Pages.IndexModel
+@{
+    ViewData["WholeTitle"] = "University of Aldermouth: find your course";
+    ViewData["HasOwnSearch"] = true;
+    ViewData["Description"] = "Search or browse undergraduate courses at the University of Aldermouth, an invented university whose old website is being replaced.";
+}
+
+<div class="hero town">
+    <div class="map" aria-hidden="true"><partial name="_Town" model="new Aldermouth.Web.Town(Model.Subjects, new HashSet<string>())" /></div>
+    <partial name="_Masthead" />
+    <div class="intro" id="content">
+        <h1>Find your course</h1>
+        <form class="ask" role="search" action="/courses">
+            <label for="q">Course, subject or job</label>
+            <div><input id="q" type="search" name="q" autocomplete="off"><button>Search courses</button></div>
+            <p>Short names like <a href="/courses?q=compsci">compsci</a> work, and so do spelling mistakes.</p>
+        </form>
+        <h2 class="small">Or choose a subject</h2>
+        <ol class="subjects">
+            @foreach (var subject in Model.Subjects)
+            {
+                <li data-subject="@subject.Id"><a href="/courses?subject=@subject.Id">@subject.Name</a></li>
+            }
+        </ol>
+    </div>
+</div>
+<div class="scale" aria-hidden="true"></div>
+
+<section class="section">
+    <div><h2>Old site, new site, same links</h2></div>
+    <div class="told">
+        <p>This website is replacing one from 2006, a section at a time. Addresses printed in old prospectuses still work.</p>
+        <p><a class="go quiet" href="/the-move">See how it is moving</a></p>
+    </div>
+</section>
+
+<section class="section">
+    <div>
+        <h2>Where you will study</h2>
+        <p class="aside">You can walk between all three in under half an hour.</p>
+    </div>
+    <dl class="places">
+        <div><dt>Quayside campus</dt><dd>Six subjects, the main library and the students’ union, on the south bank.</dd></div>
+        <div><dt>Old town</dt><dd>Law is taught in the old courthouse, and history above the market hall. The railway station is here too.</dd></div>
+        <div><dt>Ferry Bank</dt><dd>Art and design has the boat sheds. Ocean science has a laboratory beside the mud flats, and works around the tide.</dd></div>
+    </dl>
+</section>
+
+@section Scripts {
+    <script src="~/home.js" asp-append-version="true"></script>
+}

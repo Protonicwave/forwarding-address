@@ -88,15 +88,20 @@ public class CoursePageInBrowserTests(AldermouthSite site) : IAsyncLifetime
     }
 
     [Theory]
-    [InlineData(375)]
-    [InlineData(861)]
-    [InlineData(1241)]
-    [InlineData(1440)]
-    [InlineData(1920)]
-    public async Task Numbered_buildings_are_always_in_view(int width)
+    [InlineData("/courses", 375)]
+    [InlineData("/", 375)]
+    [InlineData("/courses", 861)]
+    [InlineData("/", 861)]
+    [InlineData("/courses", 1241)]
+    [InlineData("/", 1241)]
+    [InlineData("/courses", 1440)]
+    [InlineData("/", 1440)]
+    [InlineData("/courses", 1920)]
+    [InlineData("/", 1920)]
+    public async Task Numbered_buildings_are_always_in_view(string address, int width)
     {
         await page.SetViewportSizeAsync(width, 900);
-        await page.GotoAsync(new Uri(site.ClientOptions.BaseAddress, "/courses").ToString());
+        await page.GotoAsync(new Uri(site.ClientOptions.BaseAddress, address).ToString());
 
         Assert.Equal(0, await page.EvaluateAsync<int>("document.documentElement.scrollWidth - innerWidth"));
         var outOfView = await page.EvaluateAsync<string[]>("""
@@ -125,6 +130,40 @@ public class CoursePageInBrowserTests(AldermouthSite site) : IAsyncLifetime
 
         Assert.Equal(["Mathematics and Computer Science"], await page.Locator(".list b").AllInnerTextsAsync());
         Assert.EndsWith("/courses?subject=maths&q=compsci", page.Url);
+    }
+
+    [Fact]
+    public async Task Home_lights_a_subject_in_the_list_and_on_the_map_together()
+    {
+        await page.SetViewportSizeAsync(1440, 900);
+        await page.GotoAsync(site.ClientOptions.BaseAddress.ToString());
+        var lit = page.Locator(".on[data-subject=law]");
+
+        await page.GetByRole(AriaRole.Link, new() { Name = "Law" }).HoverAsync();
+        await Assertions.Expect(lit).ToHaveCountAsync(2);
+
+        await page.GetByRole(AriaRole.Heading, new() { Name = "Find your course" }).HoverAsync();
+        await Assertions.Expect(page.Locator(".on")).ToHaveCountAsync(0);
+
+        await page.GetByRole(AriaRole.Link, new() { Name = "Law" }).FocusAsync();
+        await Assertions.Expect(lit).ToHaveCountAsync(2);
+
+        await page.GetByLabel("Course, subject or job").FocusAsync();
+        await Assertions.Expect(page.Locator(".on")).ToHaveCountAsync(0);
+
+        await page.Locator(".spot[data-subject=law]").HoverAsync();
+        await Assertions.Expect(lit).ToHaveCountAsync(2);
+    }
+
+    [Fact]
+    public async Task Home_leads_to_a_course_by_search()
+    {
+        await page.GotoAsync(site.ClientOptions.BaseAddress.ToString());
+        await page.GetByLabel("Course, subject or job").FillAsync("compsci");
+        await page.GetByRole(AriaRole.Button, new() { Name = "Search courses" }).ClickAsync();
+        await page.Locator(".list a").First.ClickAsync();
+
+        Assert.EndsWith("/courses/computer-science", page.Url);
     }
 
     [Fact]
