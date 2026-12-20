@@ -27,6 +27,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\Aldermouth.Web\Aldermouth.Web.csproj" />
     <ProjectReference Include="..\..\tools\Baseline\Baseline.csproj" />
+    <ProjectReference Include="..\..\tools\SearchScores\SearchScores.csproj" />
   </ItemGroup>
 
 </Project>

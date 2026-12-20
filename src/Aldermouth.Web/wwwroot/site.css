@@ -90,7 +90,8 @@ table.modules{width:100%;border-collapse:collapse;font-variant-numeric:tabular-n
 .near a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s1) var(--s6);padding:var(--s4) 0;border-top:1px solid var(--line)}
 .near a{text-decoration:none}.near b{font:700 23px/1.2 var(--display);letter-spacing:-.02em}.near a:hover b{text-decoration:underline;text-decoration-thickness:2px}.near span{color:var(--ink-2)}
 .list .grades{grid-area:1/2;text-align:right;color:var(--ink);font-weight:640}
-.list .where{grid-column:1/-1;font-size:16px;margin-top:var(--s1)}
+.list .where{grid-column:1/-1;display:flex;align-items:center;gap:var(--s2);font-size:16px;margin-top:var(--s1)}
+.where i{flex:none;display:grid;place-items:center;width:28px;height:26px;background:var(--hall);color:var(--land-pale);font:700 15px/1 var(--text);font-variant-numeric:tabular-nums}
 .foot{background:var(--land);padding:var(--s8) var(--edge);font-size:16px;display:flex;flex-wrap:wrap;gap:var(--s3) var(--s8)}
 .foot p{margin-right:auto;max-width:60ch}
 @media(max-width:1180px){.find{display:none}.menu .narrow{display:block}}
@@ -112,3 +113,33 @@ table.modules{width:100%;border-collapse:collapse;font-variant-numeric:tabular-n
   .section{grid-template-columns:minmax(0,1fr);padding-top:var(--s16)}.section:last-of-type{padding-bottom:var(--s16)}.aside{max-width:none}
   .modules :is(th,td):nth-child(n+2){width:5.6em}.near a{grid-template-columns:1fr}
 }
+/* The town map, with a numbered building for each subject */
+.other{fill:var(--terrace-line)}
+.spot path{fill:var(--hall);transition:fill var(--fast)}.spot text{font:700 21px var(--text);fill:var(--land-pale);text-anchor:middle}
+.spot:hover path,.spot.on path{fill:var(--magenta)}
+.intro{padding:var(--s8) 0 var(--s12) var(--edge);width:min(600px,46vw)}
+.intro h1{font-size:clamp(2.9rem,1.75rem + 3.6vw,5rem)}
+.ask{margin-top:var(--s6)}.ask label{display:block;font-weight:640;margin-bottom:var(--s2)}.ask>div{display:flex}
+.ask input{font:inherit;font-size:20px;flex:1;min-width:0;height:56px;padding:0 var(--s4);border:1.5px solid var(--ink);border-right:0;border-radius:var(--r) 0 0 var(--r);background:var(--deep);color:var(--ink)}
+.ask button{font:660 18px var(--text);padding:0 var(--s6);border:0;border-radius:0 var(--r) var(--r) 0;background:var(--magenta);color:var(--on-magenta);cursor:pointer;transition:background var(--fast),transform var(--fast)}
+.ask button:hover{background:var(--magenta-dark)}.ask button:active{transform:scale(.97)}
+/* Search: the whole town at a smaller scale, pushed to the right */
+.found{min-height:500px}.found .map{left:auto;bottom:auto;height:580px;aspect-ratio:1440/820}
+.found .spot text{font-size:25px}.found :is(.sound,.place,.water){display:none}
+.said{margin-top:var(--s4);min-height:3em;overflow-wrap:anywhere}.said strong{font-weight:700}
+.narrow-by{margin:var(--s6) 0}.narrow-by label{display:block;font-weight:640;margin-bottom:var(--s2)}
+.narrow-by select{font:inherit;width:100%;max-width:300px;height:48px;padding:0 var(--s3);border:1.5px solid var(--ink-2);border-radius:var(--r);background:var(--deep);color:var(--ink)}
+.narrow-by button{font:640 17px var(--text);height:48px;cursor:pointer;margin-top:var(--s2);padding:0 var(--s4);border:0;border-radius:var(--r);background:var(--ink);color:var(--deep)}
+.nothing h3{margin-bottom:var(--s3)}.nothing ul{margin:0;padding-left:1.2em}.nothing li{margin-bottom:var(--s2)}
+@media(min-width:1441px){.town .map{left:auto;aspect-ratio:1440/820}}
+@media(max-width:1240px){
+  .town{display:flex;flex-direction:column;min-height:0;padding-bottom:0}
+  .town .map{position:relative;inset:auto;height:auto;aspect-ratio:1440/820;order:2}.town .map svg{width:100%;margin:0}
+  .town .intro{width:auto;padding-right:var(--edge);padding-bottom:var(--s8)}
+  .ask{max-width:640px}
+}
+@media(max-width:860px){
+  .town .spot text{font-size:27px}
+  .town .map{aspect-ratio:640/690}.town .map svg{width:225%;height:auto;margin:-9% 0 0 -97%}
+}
+@media(max-width:480px){.ask button{padding-inline:var(--s4)}}

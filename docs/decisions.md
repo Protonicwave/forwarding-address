@@ -15,3 +15,7 @@
 | 19 December 2026 | The new app sits in front and passes on whatever it has no page for, using YARP's forwarder | One address serves both sites, so a page can move without its visitors noticing. YARP's route files are not needed for a single old site |
 | 19 December 2026 | Every course page moved together | The section is then finished, and all the numbered addresses forward. A test checks that names, lengths and grades match the old site |
 | 19 December 2026 | Ceramics is a page of its own, not a row in `Courses` | It is the only closed course, and has no offer or modules to show |
+| 19 December 2026 | Search reads all the courses and scores them in C# | There are only 38, and typing mistakes are easier to score and test in C# than in SQL |
+| 19 December 2026 | Search is scored on two sets of queries, and only one may be used to improve it | A score on queries the search was tuned for would flatter it. The results are in [search-scores.md](search-scores.md) |
+| 19 December 2026 | Old department pages forward to the course list for their subject | The department pages only listed courses |
+| 19 December 2026 | The subject menu has a Show button instead of acting on every change | On Windows, arrow keys change a closed menu one step at a time, so a keyboard user would be sent to the first subject they passed |

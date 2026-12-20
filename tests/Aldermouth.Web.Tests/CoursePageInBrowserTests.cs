@@ -87,6 +87,46 @@ public class CoursePageInBrowserTests(AldermouthSite site) : IAsyncLifetime
         }
     }
 
+    [Theory]
+    [InlineData(375)]
+    [InlineData(861)]
+    [InlineData(1241)]
+    [InlineData(1440)]
+    [InlineData(1920)]
+    public async Task Numbered_buildings_are_always_in_view(int width)
+    {
+        await page.SetViewportSizeAsync(width, 900);
+        await page.GotoAsync(new Uri(site.ClientOptions.BaseAddress, "/courses").ToString());
+
+        Assert.Equal(0, await page.EvaluateAsync<int>("document.documentElement.scrollWidth - innerWidth"));
+        var outOfView = await page.EvaluateAsync<string[]>("""
+            () => {
+              const map = document.querySelector(".map").getBoundingClientRect();
+              const menu = document.querySelector(".menu").getBoundingClientRect();
+              const hidden = (number) => {
+                const box = number.getBoundingClientRect();
+                const covered = box.top < menu.bottom && box.right > menu.left && box.left < menu.right;
+                return covered || box.left < 0 || box.right > innerWidth || box.top < map.top || box.bottom > map.bottom;
+              };
+              return [...document.querySelectorAll(".spot text")].filter(hidden).map((number) => number.textContent);
+            }
+            """);
+        Assert.Empty(outOfView);
+    }
+
+    [Fact]
+    public async Task Searching_then_choosing_a_subject_narrows_the_list()
+    {
+        await page.GotoAsync(new Uri(site.ClientOptions.BaseAddress, "/courses").ToString());
+        await page.GetByLabel("Course, subject or job").FillAsync("compsci");
+        await page.Keyboard.PressAsync("Enter");
+        await page.GetByLabel("Subject", new() { Exact = true }).SelectOptionAsync("maths");
+        await page.GetByRole(AriaRole.Button, new() { Name = "Show" }).ClickAsync();
+
+        Assert.Equal(["Mathematics and Computer Science"], await page.Locator(".list b").AllInnerTextsAsync());
+        Assert.EndsWith("/courses?subject=maths&q=compsci", page.Url);
+    }
+
     [Fact]
     public async Task Styles_and_fonts_load()
     {
